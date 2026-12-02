@@ -17,6 +17,8 @@ interface SegmentedProps<T extends string> {
   onChange: (value: T) => void;
   ariaLabel: string;
   size?: "sm" | "md";
+  block?: boolean;
+  tone?: "primary";
   /** Icon-only items get a square shape. */
   iconOnly?: boolean;
   class?: string;
@@ -32,6 +34,8 @@ export const Segmented = <T extends string>(props: SegmentedProps<T>) => (
     aria-label={props.ariaLabel}
     class={cx("ot-segmented", props.class)}
     data-size={props.size === "sm" ? "sm" : undefined}
+    data-block={props.block ? "" : undefined}
+    data-tone={props.tone}
   >
     <For each={props.items}>
       {(item) => {

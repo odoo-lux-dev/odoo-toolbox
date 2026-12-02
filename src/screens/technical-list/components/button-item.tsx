@@ -9,6 +9,7 @@ import type { ButtonInfo } from "../types";
 import {
   ConditionalHint,
   DebugInfoList,
+  HiddenBadge,
   InvisibleBadge,
   TechnicalBadge,
   TechnicalCard,
@@ -16,6 +17,7 @@ import {
 
 export const ButtonItem = (props: { button: ButtonInfo; selected?: boolean }) => {
   const debugInfo = () => props.button.debugInfo;
+  const invisible = () => debugInfo()?.invisible ?? props.button.invisibleCondition;
 
   return (
     <TechnicalCard
@@ -41,13 +43,14 @@ export const ButtonItem = (props: { button: ButtonInfo; selected?: boolean }) =>
         <p class="m-0 mt-1.5 text-xs text-ink-2">{props.button.label}</p>
       </Show>
 
-      <Show when={debugInfo()?.invisible}>
+      <Show when={invisible()}>
         <div class="mt-2 flex flex-wrap gap-1">
-          <InvisibleBadge value={debugInfo()?.invisible} />
+          <HiddenBadge reason={props.button.hiddenReason} />
+          <InvisibleBadge value={invisible()} />
         </div>
       </Show>
 
-      <Show when={isDynamicCondition(debugInfo()?.invisible)}>
+      <Show when={isDynamicCondition(invisible())}>
         <ConditionalHint>{t("technical_list.button_item.conditional_hint")}</ConditionalHint>
       </Show>
 

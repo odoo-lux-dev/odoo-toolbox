@@ -103,6 +103,8 @@ export interface OdooWebClient {
   info?: OdooSessionInfo;
   session_info?: OdooSessionInfo;
   csrf_token?: string;
+  /** Odoo 17+ only; `modules` is keyed by module name (`@web/...`). */
+  loader?: { modules?: Map<string, unknown> };
   debug?: "1" | "disabled" | "assets" | "assets,tests";
   __WOWL_DEBUG__?: { root?: OdooWebClientRoot };
   /** Legacy (Odoo <= 16) service registry. */
