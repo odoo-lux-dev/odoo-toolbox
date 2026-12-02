@@ -14,21 +14,27 @@ import {
   type TechnicalListAction,
 } from "@/services/extension-messages";
 import { Logger } from "@/services/logger";
+import { isOdooError } from "@/services/odoo-error";
 import { errorMessage } from "@/utils/error-message";
 import { t } from "@/utils/i18n-page";
 import { readDatasetSetting } from "@/utils/settings-schema";
 
-import { DEFAULT_FILTERS, filterElements, type ElementFilters } from "./filter-elements";
+import {
+  DEFAULT_FILTERS,
+  elementPool,
+  fieldTypesOf,
+  filterElements,
+  type ElementFilters,
+} from "./filter-elements";
 import { HIGHLIGHT_CLASSES, createHighlighter, scrollIntoViewIfHidden } from "./highlighter";
-import { readControllerInfo, readDatabaseInfo } from "./page-info";
-import type { DatabaseInfo, ElementTarget, ViewInfo } from "./types";
+import { readDatabaseInfo } from "./page-info";
+import type { DatabaseInfo, ElementTarget, FieldInfo, ViewInfo } from "./types";
+import { loadOutsideFields, outsideFieldsKey, readViewInfo } from "./view-info";
 import {
   findPickTarget,
   findTargetElements,
   isScannedNode,
   readPickedElement,
-  readWebsiteInfo,
-  scanElements,
 } from "./view-scanner";
 
 export interface FieldDetailsTarget {
@@ -56,6 +62,14 @@ const createSidebarStore = () => {
   const [fieldDetails, setFieldDetails] = createSignal<FieldDetailsTarget | null>(null);
 
   const [filters, setFilters] = createSignal<ElementFilters>(DEFAULT_FILTERS);
+  const [outsideFields, setOutsideFields] = createSignal<FieldInfo[]>([]);
+  const [outsideKey, setOutsideKey] = createSignal<string | null>(null);
+  const [outsideLoading, setOutsideLoading] = createSignal(false);
+  const [outsideError, setOutsideError] = createSignal<string | null>(null);
+  const [outsideValuesError, setOutsideValuesError] = createSignal<{
+    name: string;
+    message: string;
+  } | null>(null);
   const [expandedSections, setExpandedSections] = createSignal<ReadonlySet<string>>(new Set());
 
   const cardHighlight = createHighlighter(HIGHLIGHT_CLASSES.card);
@@ -66,8 +80,59 @@ const createSidebarStore = () => {
   const canSelect = () => !isWebsite() && !!viewInfo()?.technicalFields.length;
   const elementCount = () =>
     (viewInfo()?.technicalFields.length ?? 0) + (viewInfo()?.technicalButtons.length ?? 0);
+  const hiddenCount = () =>
+    (viewInfo()?.hidden?.fields.length ?? 0) + (viewInfo()?.hidden?.buttons.length ?? 0);
 
-  const filtered = createMemo(() => filterElements(viewInfo(), filters()));
+  const filtered = createMemo(() => filterElements(viewInfo(), outsideFields(), filters()));
+  const poolCount = () => {
+    const pool = elementPool(viewInfo(), outsideFields(), filters());
+    return pool.fields.length + pool.buttons.length;
+  };
+  const fieldTypes = createMemo(() => fieldTypesOf(viewInfo(), outsideFields()));
+  const countWith = (patch: Partial<ElementFilters>) => {
+    const result = filterElements(viewInfo(), outsideFields(), { ...filters(), ...patch });
+    return result.fields.length + result.buttons.length;
+  };
+
+  const forgetOutsideFields = () => {
+    setOutsideKey(null);
+    setOutsideFields([]);
+    setOutsideError(null);
+    setOutsideValuesError(null);
+    setFilters((current) => ({ ...current, showOutside: false }));
+  };
+
+  const showOutsideFields = async (show: boolean) => {
+    setFilters((current) => ({ ...current, showOutside: show }));
+    const info = viewInfo();
+    const key = outsideFieldsKey(info);
+    if (!show || !info?.currentModel || !key || key === outsideKey() || outsideLoading()) return;
+    setOutsideLoading(true);
+    setOutsideError(null);
+    setOutsideValuesError(null);
+    try {
+      const { fields, valuesError } = await loadOutsideFields({
+        ...info,
+        currentModel: info.currentModel,
+      });
+      if (outsideFieldsKey(viewInfo()) !== key) return;
+      setOutsideFields(fields);
+      setOutsideKey(key);
+      if (valuesError) {
+        Logger.warn("Failed to read the values of the fields outside the view:", valuesError);
+        const message = errorMessage(valuesError, t("technical_list.side_panel.outside_error"));
+        const name = isOdooError(valuesError)
+          ? valuesError.odooError.exceptionName?.split(".").pop()
+          : undefined;
+        setOutsideValuesError({ name: name ?? message, message });
+      }
+    } catch (err) {
+      Logger.error("Failed to load the fields outside the view:", err);
+      setOutsideError(errorMessage(err, t("technical_list.side_panel.outside_error")));
+    } finally {
+      setOutsideLoading(false);
+    }
+  };
 
   const picked = createMemo(() => {
     const element = selectedElement();
@@ -82,11 +147,9 @@ const createSidebarStore = () => {
   const refresh = () => {
     setError(null);
     try {
-      setViewInfo({
-        ...readControllerInfo(),
-        ...scanElements(),
-        websiteInfo: readWebsiteInfo() ?? undefined,
-      });
+      const info = readViewInfo();
+      setViewInfo(info);
+      if (outsideKey() && outsideKey() !== outsideFieldsKey(info)) forgetOutsideFields();
     } catch (err) {
       Logger.error("Failed to get view info:", err);
       setError(errorMessage(err, t("technical_list.errors.failed_view")));
@@ -223,13 +286,24 @@ const createSidebarStore = () => {
     isWebsite,
     canSelect,
     elementCount,
+    hiddenCount,
     filtered,
+    poolCount,
+    fieldTypes,
+    countWith,
+    outsideLoading,
+    outsideLoaded: () => outsideKey() !== null,
+    outsideCount: () => outsideFields().length,
+    outsideError,
+    outsideValuesError,
+    showOutsideFields,
     picked,
     fieldDetails,
 
     filters,
     setFilter: <K extends keyof ElementFilters>(key: K, value: ElementFilters[K]) =>
       setFilters((current) => ({ ...current, [key]: value })),
+    setFilters,
     resetFilters: () => setFilters(DEFAULT_FILTERS),
 
     isSectionExpanded: (id: string) => expandedSections().has(id),

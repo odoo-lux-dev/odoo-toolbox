@@ -70,7 +70,7 @@ const readTooltips = (root: ParentNode): TooltipIndex => {
   return index;
 };
 
-const shortType = (type: string) => TYPE_ALIASES[type] ?? type;
+export const shortType = (type: string) => TYPE_ALIASES[type] ?? type;
 
 const typeFromClasses = (element: Element): string => {
   const classes = Array.from(element.classList);
@@ -96,6 +96,9 @@ const labelFromDom = (element: Element): string => {
   return label?.textContent?.trim() ?? "";
 };
 
+export const previewValue = (value: string) =>
+  value.length > VALUE_PREVIEW_LENGTH ? `${value.slice(0, VALUE_PREVIEW_LENGTH)}...` : value;
+
 const valueFromDom = (element: Element): string => {
   const input = element.querySelector<HTMLInputElement>(
     'input:not([type="hidden"]), textarea, select',
@@ -105,16 +108,11 @@ const valueFromDom = (element: Element): string => {
     : element.classList.contains("o_field_cell")
       ? (element.textContent?.trim() ?? "")
       : (element.querySelector("span:not(.fa), div:last-child")?.textContent?.trim() ?? "");
-  return value.length > VALUE_PREVIEW_LENGTH ? `${value.slice(0, VALUE_PREVIEW_LENGTH)}...` : value;
+  return previewValue(value);
 };
 
-/**
- * `is`: the modifier applies now; `can`: it may apply (always, or under a condition).
- * The `o_*_modifier` class reflects the current state when the debug value is missing,
- * false, or a condition.
- */
 /** A modifier can apply when always on, conditional, or applied right now (class only). */
-const canApply = (value: Modifier, appliedNow: boolean) =>
+export const canApply = (value: Modifier, appliedNow = false) =>
   isDebugTrue(value) || (!!value && isDynamicCondition(value)) || appliedNow;
 
 const readField = (element: Element, tooltips: TooltipIndex): FieldInfo => {
@@ -135,6 +133,7 @@ const readField = (element: Element, tooltips: TooltipIndex): FieldInfo => {
     value: valueFromDom(element),
     canBeRequired,
     canBeReadonly,
+    canBeInvisible: canApply(debugInfo?.invisible) || canApply(debugInfo?.column_invisible),
     debugInfo,
   };
 };
@@ -150,6 +149,7 @@ const readButton = (element: Element, tooltips: TooltipIndex): ButtonInfo => {
       ? (debugInfo.string ?? "")
       : (element.querySelector("span")?.textContent?.trim() ?? ""),
     hotkey: element.getAttribute("data-hotkey") ?? undefined,
+    canBeInvisible: canApply(debugInfo?.invisible),
     debugInfo,
   };
 };

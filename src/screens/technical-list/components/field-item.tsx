@@ -13,6 +13,7 @@ import {
   CardActions,
   ConditionalHint,
   DebugInfoList,
+  HiddenBadge,
   InvisibleBadge,
   TechnicalBadge,
   TechnicalCard,
@@ -38,7 +39,10 @@ export const FieldItem = (props: { field: FieldInfo; selected?: boolean }) => {
   const sidebar = useSidebar();
   const [showValue, setShowValue] = createSignal(false);
   const debugInfo = () => props.field.debugInfo;
+  const invisible = () => debugInfo()?.invisible ?? props.field.invisibleCondition;
   const hasBadge = () =>
+    props.field.hiddenReason ||
+    props.field.canBeInvisible ||
     props.field.canBeRequired ||
     props.field.canBeReadonly ||
     debugInfo()?.invisible ||
@@ -75,6 +79,7 @@ export const FieldItem = (props: { field: FieldInfo; selected?: boolean }) => {
 
       <Show when={hasBadge()}>
         <div class="mt-2 flex flex-wrap gap-1">
+          <HiddenBadge reason={props.field.hiddenReason} />
           <FieldBadge
             kind="required"
             possible={props.field.canBeRequired}
@@ -85,7 +90,7 @@ export const FieldItem = (props: { field: FieldInfo; selected?: boolean }) => {
             possible={props.field.canBeReadonly}
             modifier={debugInfo()?.readonly}
           />
-          <InvisibleBadge value={debugInfo()?.invisible} />
+          <InvisibleBadge value={invisible()} />
           <Show when={debugInfo()?.compute}>
             <TechnicalBadge tone="accent">{t("technical_list.field_item.compute")}</TechnicalBadge>
           </Show>
@@ -102,7 +107,7 @@ export const FieldItem = (props: { field: FieldInfo; selected?: boolean }) => {
         when={
           isDynamicCondition(debugInfo()?.required) ||
           isDynamicCondition(debugInfo()?.readonly) ||
-          isDynamicCondition(debugInfo()?.invisible)
+          isDynamicCondition(invisible())
         }
       >
         <ConditionalHint>{t("technical_list.field_item.conditional_hint")}</ConditionalHint>

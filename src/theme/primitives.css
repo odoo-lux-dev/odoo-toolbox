@@ -220,6 +220,74 @@
     opacity: 0.4;
   }
 
+  .ot-segmented[data-block] {
+    display: flex;
+  }
+
+  .ot-segmented[data-block] .ot-segment {
+    flex: 1;
+  }
+
+  .ot-segmented[data-tone="primary"] .ot-segment[aria-pressed="true"],
+  [data-color-scheme="dark"] .ot-segmented[data-tone="primary"] .ot-segment[aria-pressed="true"] {
+    background-color: var(--ot-primary-soft);
+    box-shadow: inset 0 0 0 var(--ot-border-w)
+      color-mix(in oklab, var(--color-primary) 35%, transparent);
+    color: var(--color-primary);
+  }
+
+  /* ------------------------------------------------------------
+     Filter chip
+     ------------------------------------------------------------ */
+  .ot-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing);
+    height: var(--ot-target-sm);
+    padding-inline: calc(var(--spacing) * 2.5);
+    border: var(--ot-border-w) solid var(--ot-line);
+    border-radius: 999px;
+    background-color: var(--ot-surface);
+    color: var(--ot-ink-2);
+    font-size: var(--ot-text-note);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 150ms var(--ot-ease),
+      border-color 150ms var(--ot-ease),
+      color 150ms var(--ot-ease);
+  }
+
+  .ot-filter-chip:hover {
+    border-color: var(--ot-line-strong);
+    color: var(--ot-ink);
+  }
+
+  .ot-filter-chip:focus-visible {
+    outline: var(--ot-focus-width) solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Two digits wide, so the chips do not move when a count changes */
+  .ot-filter-chip-count {
+    min-inline-size: 2ch;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+  }
+
+  .ot-filter-chip[data-state="only"] {
+    border-color: color-mix(in oklab, var(--color-primary) 40%, transparent);
+    background-color: var(--ot-primary-soft);
+    color: var(--color-primary);
+  }
+
+  .ot-filter-chip[data-state="exclude"] {
+    border-color: color-mix(in oklab, var(--color-error) 40%, transparent);
+    background-color: var(--ot-error-soft);
+    color: var(--ot-error-ink);
+  }
+
   /* ------------------------------------------------------------
      List row (popup projects, favorites, history)
      ------------------------------------------------------------ */

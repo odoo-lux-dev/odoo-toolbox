@@ -9,7 +9,7 @@ import { isDynamicCondition } from "@/utils/field-utils";
 import { t } from "@/utils/i18n-page";
 
 import { useSidebar } from "../sidebar-store";
-import type { ElementTarget, Modifier } from "../types";
+import type { ElementTarget, HiddenReason, Modifier } from "../types";
 
 interface TechnicalCardProps {
   /** Page element(s) highlighted while the card is hovered. */
@@ -144,6 +144,27 @@ export const CardAction = (props: CardActionProps) => (
     <HugeiconsIcon icon={props.icon} size={12} strokeWidth={1.6} />
     {props.label}
   </Button>
+);
+
+const HIDDEN_BADGES: Record<HiddenReason, { label: () => string; hint: () => string }> = {
+  invisible: {
+    label: () => t("technical_list.field_item.hidden_now"),
+    hint: () => t("technical_list.field_item.hidden_now_hint"),
+  },
+  outside: {
+    label: () => t("technical_list.field_item.outside_view"),
+    hint: () => t("technical_list.field_item.outside_view_hint"),
+  },
+};
+
+export const HiddenBadge = (props: { reason?: HiddenReason }) => (
+  <Show when={props.reason && HIDDEN_BADGES[props.reason]}>
+    {(badge) => (
+      <TechnicalBadge tone="warning" title={badge().hint()}>
+        {badge().label()}
+      </TechnicalBadge>
+    )}
+  </Show>
 );
 
 /** "Invisible" badge, marked conditional when `invisible` is a Python expression. */
