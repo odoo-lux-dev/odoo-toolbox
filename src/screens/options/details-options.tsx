@@ -45,6 +45,7 @@ export const OdooShEnhancementsOption: SettingCard = {
     booleanSwitch("renameShProjectPage", "sh-page-rename", "options.settings.tab_title"),
     booleanSwitch("colorBlindMode", "colorblind-mode", "options.settings.color_blind"),
     booleanSwitch("downloadFullLog", "sh-download-full-log", "options.settings.download_full_log"),
+    booleanSwitch("copyBuildUrl", "sh-copy-build-url", "options.settings.copy_build_url"),
     booleanSwitch(
       "showOdooShLoginButton",
       "odoosh-login-button",
