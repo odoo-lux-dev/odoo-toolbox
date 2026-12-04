@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/odoo-lux-dev/odoo-toolbox/discussions
+    about: Ask how to use the extension, or discuss an idea before opening an issue.
+  - name: Bug in Odoo itself
+    url: https://www.odoo.com/help
+    about: If it also happens with the extension disabled, report it to Odoo.

@@ -1,162 +1,78 @@
-name: Bug Report
-description: Report a bug or issue with Odoo Toolbox extension
-title: "[BUG] "
+name: Bug report
+description: Something in Odoo Toolbox does not work as expected
 labels: ["bug"]
-assignees: []
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Thanks for taking the time to fill out this bug report!
-
   - type: textarea
-    id: bug-description
+    id: description
     attributes:
-      label: Describe the bug
-      description: A clear and concise description of what the bug is.
-      placeholder: Tell us what you see!
+      label: What happened, and what did you expect?
+      description: If the problem also happens with the extension disabled, it comes from Odoo, not from the extension.
     validations:
       required: true
 
-  - type: dropdown
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a sale order in form view
+        2. Open the technical sidebar
+        3. Click on ...
+    validations:
+      required: true
+
+  - type: input
     id: odoo-version
     attributes:
-      label: Odoo Version
-      description: What version of Odoo are you running?
-      options:
-        - "16.0"
-        - "17.0"
-        - "18.0"
-        - "Other (specify in additional context)"
+      label: Odoo version
+      placeholder: "e.g. 17.0, saas-18.3, 20.0"
     validations:
       required: true
 
   - type: dropdown
-    id: odoo-environment
+    id: hosting
     attributes:
-      label: Odoo Environment
-      description: What type of Odoo environment are you using?
+      label: Hosting
+      multiple: true
       options:
-        - "Odoo.sh"
-        - "On-premise"
-        - "Local development"
-        - "Other (specify in additional context)"
+        - Odoo.sh
+        - Odoo Online
+        - On-premise
+        - Local
+        - Runbot
     validations:
       required: true
 
   - type: input
-    id: browser
+    id: extension-browser
     attributes:
-      label: Browser
-      description: What browser are you using?
-      placeholder: "e.g. Chrome 120, Firefox 119, Edge 118"
+      label: Extension version and browser
+      placeholder: "e.g. 1.8.20, Chrome 131"
     validations:
       required: true
 
-  - type: input
-    id: extension-version
+  - type: dropdown
+    id: feature
     attributes:
-      label: Extension Version
-      description: What version of Odoo Toolbox are you using? (Check in chrome://extensions)
-      placeholder: "e.g. 1.1.0"
-    validations:
-      required: true
-
-  - type: input
-    id: operating-system
-    attributes:
-      label: Operating System
-      description: What operating system are you using?
-      placeholder: "e.g. Windows 11, macOS 14, Ubuntu 22.04"
-    validations:
-      required: true
+      label: Feature
+      options:
+        - DevTools panel
+        - Technical sidebar
+        - Debug mode
+        - Odoo.sh
+        - Print options or file preview
+        - Chatter
+        - Popup or options page
+        - Other
 
   - type: textarea
-    id: reproduce-steps
+    id: console-errors
     attributes:
-      label: Steps to Reproduce
-      description: Tell us how to reproduce this bug
-      placeholder: |
-        1. Open DevTools on an Odoo page
-        2. Navigate to '...' tab in Odoo Toolbox
-        3. Click on '....'
-        4. See error
-      value: |
-        1. 
-        2. 
-        3. 
-        4.
-    validations:
-      required: true
-
-  - type: textarea
-    id: expected-behavior
-    attributes:
-      label: Expected Behavior
-      description: A clear and concise description of what you expected to happen.
-    validations:
-      required: true
-
-  - type: textarea
-    id: error-details
-    attributes:
-      label: Error Details
-      description: If there are console errors, please include them here
+      label: Console errors
       render: shell
 
-  - type: input
-    id: odoo-model
-    attributes:
-      label: Odoo Model (if applicable)
-      description: What Odoo model is involved?
-      placeholder: "e.g. sale.order, res.partner"
-
-  - type: dropdown
-    id: view-type
-    attributes:
-      label: View Type (if applicable)
-      description: What type of view were you using?
-      options:
-        - "form"
-        - "list"
-        - "kanban"
-        - "graph"
-        - "pivot"
-        - "calendar"
-        - "Other"
-
-  - type: input
-    id: record-ids
-    attributes:
-      label: Record ID(s) (if applicable)
-      description: What record(s) were you working with?
-      placeholder: "e.g. #1234 or multiple records"
-
-  - type: checkboxes
-    id: features-affected
-    attributes:
-      label: Extension Features Affected
-      description: Which features of Odoo Toolbox are affected?
-      options:
-        - label: Technical List
-        - label: Record Inspector
-        - label: Field Metadata
-        - label: RPC Operations (Read/Write/Create)
-        - label: Context Menu actions
-        - label: Other (specify in additional context)
-
   - type: textarea
-    id: screenshots
+    id: context
     attributes:
-      label: Screenshots
-      description: If applicable, add screenshots to help explain your problem
-
-  - type: textarea
-    id: additional-context
-    attributes:
-      label: Additional Context
-      description: |
-        Add any other context about the problem here, such as:
-        - Does this happen with specific Odoo modules?
-        - Is it related to specific user permissions?
-        - Does it work in other browsers?
+      label: Screenshots or additional context
+      description: Model, view type, operating system, anything that helps to reproduce.
