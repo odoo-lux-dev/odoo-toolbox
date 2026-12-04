@@ -634,6 +634,8 @@ options:
     regex_incorrect: La regex semble incorrecte. Veuillez vérifier.
     download_full_log: Télécharger les journaux complets
     download_full_log_desc: Ajouter un bouton sur les pages de visionneuse de journaux d'Odoo.sh pour télécharger le fichier journal brut complet au lieu de se fier à la visionneuse intégrée (qui n'affiche qu'une partie à la fois).
+    copy_build_url: "Bouton de copie de l'URL du build"
+    copy_build_url_desc: "Ajouter un bouton à côté du bouton Connect des builds Odoo.sh pour copier leur URL sans se connecter. Maj+clic copie plutôt le lien Connect."
     odoosh_login_button: Afficher le bouton de connexion Odoo.sh
     odoosh_login_button_desc: Ajoute un bouton "Se connecter avec Odoo.sh" sur la page de connexion. Il n'apparaît que sur les bases hébergées sur Odoo.sh et vous connecte via votre session Odoo.sh.
     runbot_auto_login: Connexion rapide Runbot
@@ -914,6 +916,9 @@ page_features:
     status: Statut
     audit_logs: Journaux d'audit
     settings: Paramètres
+  sh_build_url:
+    copy_hint: "Copier l'URL (Maj+clic : lien Connect)"
+
   sh_download_log:
     download: Télécharger le journal complet
     download_hint: Télécharger le fichier journal brut complet

@@ -634,6 +634,8 @@ options:
     regex_incorrect: Regex lijkt onjuist. Controleer a.u.b.
     download_full_log: Volledige logs downloaden
     download_full_log_desc: Voegt een knop toe op Odoo.sh-logviewerpagina's om het volledige ruwe logbestand te downloaden in plaats van te vertrouwen op de ingebouwde viewer (die slechts één blok tegelijk toont).
+    copy_build_url: "Knop om de build-URL te kopiëren"
+    copy_build_url_desc: "Voegt naast de Connect-knop van Odoo.sh-builds een knop toe om hun URL te kopiëren zonder verbinding te maken. Shift+klik kopieert in plaats daarvan de Connect-link."
     odoosh_login_button: Odoo.sh-loginknop tonen
     odoosh_login_button_desc: Voegt een "Inloggen met Odoo.sh"-knop toe op de inlogpagina. Deze verschijnt alleen op databases die op Odoo.sh worden gehost en logt u in via uw Odoo.sh-sessie.
     runbot_auto_login: Snel inloggen op Runbot
@@ -914,6 +916,9 @@ page_features:
     status: Status
     audit_logs: Audit Logs
     settings: Instellingen
+  sh_build_url:
+    copy_hint: "URL kopiëren (Shift+klik: Connect-link)"
+
   sh_download_log:
     download: Volledig log downloaden
     download_hint: Het volledige ruwe logbestand downloaden

@@ -634,6 +634,8 @@ options:
     regex_incorrect: Regex गलत प्रतीत होता है। कृपया सत्यापित करें।
     download_full_log: पूर्ण लॉग डाउनलोड करें
     download_full_log_desc: Odoo.sh लॉग व्यूअर पेजों पर एक बटन जोड़ता है ताकि बिल्ट-इन व्यूअर (जो एक बार में केवल एक भाग दिखाता है) पर निर्भर रहने के बजाय पूरी रॉ लॉग फ़ाइल डाउनलोड की जा सके।
+    copy_build_url: "बिल्ड URL कॉपी बटन"
+    copy_build_url_desc: "Odoo.sh बिल्ड के Connect बटन के पास एक बटन जोड़ता है ताकि कनेक्ट किए बिना उनका URL कॉपी किया जा सके। Shift+क्लिक इसके बजाय Connect लिंक कॉपी करता है।"
     odoosh_login_button: Odoo.sh लॉगिन बटन दिखाएं
     odoosh_login_button_desc: लॉगिन पृष्ठ पर "Odoo.sh से लॉगिन करें" बटन जोड़ता है। यह केवल Odoo.sh पर होस्ट किए गए डेटाबेस पर दिखाई देता है और आपके Odoo.sh सत्र से लॉगिन करता है।
     runbot_auto_login: Runbot त्वरित लॉगिन
@@ -914,6 +916,9 @@ page_features:
     status: स्थिति
     audit_logs: Audit Logs
     settings: सेटिंग्स
+  sh_build_url:
+    copy_hint: "URL कॉपी करें (Shift+क्लिक: Connect लिंक)"
+
   sh_download_log:
     download: पूर्ण लॉग डाउनलोड करें
     download_hint: पूरी रॉ लॉग फ़ाइल डाउनलोड करें

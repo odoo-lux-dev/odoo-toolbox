@@ -2,6 +2,7 @@ import {
   addCopyIconToBranchTitle,
   addCopyIconToBranchTitleBuildPage,
 } from "@/page-features/odoo-sh/handle-sh-branch-name-copy";
+import { syncBuildUrlCopyButtons } from "@/page-features/odoo-sh/handle-sh-build-url-copy";
 import { updateProjectList } from "@/page-features/odoo-sh/handle-sh-project-menu";
 import {
   addProjectTaskLinkBranchTitle,
@@ -14,13 +15,6 @@ import { settingsService } from "@/services/settings-service";
 const REGEX_CURRENT_PROJECT_NAME = /\/project\/(?<project_name>[^/?#&=;]+)/;
 const COLORBLIND_CLASS = "x-odoo-options-colorblind-mode";
 
-/**
- * Enhances an Odoo.sh project page as the SPA renders it: favorites in the project menu,
- * branch name copy and task links on the branch and builds views, colorblind palette and
- * page title.
- *
- * @returns A teardown function disconnecting the observer (SPA navigation).
- */
 const handleProjectPage = async (): Promise<() => void> => {
   const wrapper = document.querySelector(".odoo_sh_app_body");
   if (!wrapper) return () => {};
@@ -29,6 +23,7 @@ const handleProjectPage = async (): Promise<() => void> => {
     renameShProjectPage,
     taskUrl: globalTaskUrl,
     colorBlindMode,
+    copyBuildUrl,
   } = await settingsService.getSettings();
 
   const getCurrentProject = () => {
@@ -68,8 +63,10 @@ const handleProjectPage = async (): Promise<() => void> => {
         if (node.nodeName === "DIV") handleAddedElement(node as Element);
       }
     }
+    if (copyBuildUrl) syncBuildUrlCopyButtons(wrapper);
   });
 
+  if (copyBuildUrl) syncBuildUrlCopyButtons(wrapper);
   observer.observe(wrapper, {
     attributes: true,
     childList: true,
