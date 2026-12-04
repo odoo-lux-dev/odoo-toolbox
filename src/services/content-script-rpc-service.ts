@@ -92,6 +92,40 @@ const ofModel = (model: string): Domain => [["model_id.model", "=", model]];
 export const searchIds = async (model: string, domain: Domain): Promise<number[]> =>
   (await searchRead<{ id: number }>(model, domain, ["id"])).map((record) => record.id);
 
+export interface ModelField {
+  type: string;
+  string?: string;
+  readonly?: boolean;
+  required?: boolean;
+  related?: string | false;
+  store?: boolean;
+  relation?: string | false;
+  selection?: Array<[string, string]> | false;
+}
+
+const MODEL_FIELD_ATTRIBUTES = [
+  "type",
+  "string",
+  "readonly",
+  "required",
+  "related",
+  "store",
+  "relation",
+  "selection",
+];
+
+export const getModelFields = (model: string) =>
+  call<Record<string, ModelField>>(model, "fields_get", [], {
+    attributes: MODEL_FIELD_ATTRIBUTES,
+  });
+
+export const readFieldValues = async (
+  model: string,
+  id: number,
+  fields: string[],
+): Promise<Record<string, unknown>> =>
+  (await call<Record<string, unknown>[]>(model, "read", [[id], fields]))[0] ?? {};
+
 export const readRecord = async (
   model: string,
   id: number,

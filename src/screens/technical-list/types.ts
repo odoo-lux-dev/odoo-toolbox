@@ -34,6 +34,8 @@ export interface DebugButtonInfo {
   icon?: string;
 }
 
+export type HiddenReason = "invisible" | "outside";
+
 export interface FieldInfo {
   name: string;
   type: string;
@@ -41,6 +43,10 @@ export interface FieldInfo {
   value: string;
   canBeRequired: boolean;
   canBeReadonly: boolean;
+  canBeInvisible: boolean;
+  /** `invisible` expression read in the arch, when the debug tooltip does not give it. */
+  invisibleCondition?: string;
+  hiddenReason?: HiddenReason;
   debugInfo?: DebugFieldInfo;
 }
 
@@ -49,7 +55,21 @@ export interface ButtonInfo {
   type: ButtonType;
   label: string;
   hotkey?: string;
+  canBeInvisible: boolean;
+  invisibleCondition?: string;
+  hiddenReason?: HiddenReason;
   debugInfo?: DebugButtonInfo;
+}
+
+export interface HiddenElements {
+  fields: FieldInfo[];
+  buttons: ButtonInfo[];
+  /** Every field of the view, rendered or not. */
+  viewFieldNames: string[];
+  /** Own or container `invisible` expression, by field name and by `type:name` of button. */
+  invisibleConditions: { fields: Map<string, string>; buttons: Map<string, string> };
+  /** Record whose values are shown: the form record, or the first row of a list. */
+  recordId?: number;
 }
 
 export interface WebsiteInfo {
@@ -76,6 +96,7 @@ export interface ControllerInfo {
 export interface ViewInfo extends ControllerInfo {
   technicalFields: FieldInfo[];
   technicalButtons: ButtonInfo[];
+  hidden?: HiddenElements;
   websiteInfo?: WebsiteInfo;
 }
 

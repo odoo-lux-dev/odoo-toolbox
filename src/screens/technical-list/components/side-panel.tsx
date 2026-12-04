@@ -5,23 +5,21 @@ import {
   InformationCircleIcon,
   InputShortTextIcon,
   MouseLeftClick06Icon,
-  Search01Icon,
   Select02Icon,
   ZoomInAreaIcon,
 } from "@hugeicons/core-free-icons";
-import { For, Index, Match, Show, Switch, type JSX } from "solid-js";
+import { For, Match, Show, Switch, type JSX } from "solid-js";
 
 import { Button, IconButton } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { cx } from "@/components/ui/cx";
 import { HugeiconsIcon } from "@/components/ui/hugeicons-icon";
-import { Input } from "@/components/ui/input";
 import { StateMessage } from "@/components/ui/status";
 import { getDir, t } from "@/utils/i18n-page";
 
 import { PANEL_ATTRIBUTE, useSidebar } from "../sidebar-store";
 import { ButtonItem } from "./button-item";
 import { DatabaseInfoSection } from "./database-info";
+import { ElementFiltersCard } from "./element-filters";
 import { FieldDetailsModal } from "./field-details-modal";
 import { FieldItem } from "./field-item";
 import { RecordInfoSection } from "./record-info";
@@ -45,73 +43,6 @@ const ErrorState = (props: { message: string; onRetry: () => void }) => (
     }
   />
 );
-
-const FieldFilters = () => {
-  const sidebar = useSidebar();
-  const filters = sidebar.filters;
-  const checks = () => [
-    {
-      label: t("technical_list.side_panel.required_only"),
-      checked: filters().onlyRequired,
-      onChange: (checked: boolean) => sidebar.setFilter("onlyRequired", checked),
-    },
-    {
-      label: t("technical_list.side_panel.readonly_only"),
-      checked: filters().onlyReadonly,
-      onChange: (checked: boolean) => sidebar.setFilter("onlyReadonly", checked),
-    },
-    {
-      label: t("technical_list.side_panel.fields_only"),
-      checked: filters().kind === "fields",
-      onChange: (checked: boolean) => sidebar.setFilter("kind", checked ? "fields" : "all"),
-    },
-    {
-      label: t("technical_list.side_panel.buttons_only"),
-      checked: filters().kind === "buttons",
-      onChange: (checked: boolean) => sidebar.setFilter("kind", checked ? "buttons" : "all"),
-    },
-  ];
-  const visibleCount = () => sidebar.filtered().fields.length + sidebar.filtered().buttons.length;
-
-  return (
-    <div class="ot-card bg-surface-2 px-3 py-2.5">
-      <Input
-        type="search"
-        size="sm"
-        placeholder={t("technical_list.side_panel.search_placeholder")}
-        aria-label={t("technical_list.side_panel.search_placeholder")}
-        value={filters().searchTerm}
-        onInput={(event) =>
-          sidebar.setFilter("searchTerm", (event.target as HTMLInputElement).value)
-        }
-        fullWidth
-        class="h-control text-xs"
-        affixStyle="plain"
-        prefix={<HugeiconsIcon icon={Search01Icon} size={14} {...iconProps} />}
-      />
-      <div class="mt-2.5 grid grid-cols-2 gap-x-2 gap-y-1.5">
-        <Index each={checks()}>
-          {(check) => (
-            <Checkbox
-              checked={check().checked}
-              onCheckedChange={check().onChange}
-              label={<span class="text-xs text-ink-2">{check().label}</span>}
-            />
-          )}
-        </Index>
-      </div>
-      <div class="mt-2.5 flex items-center justify-between gap-2 border-t border-solid border-line pt-2">
-        {/* Always rendered: announces the result of the search and filters */}
-        <span class="font-mono text-ui text-ink-3" aria-live="polite" aria-atomic="true">
-          {t("technical_list.side_panel.visible_count", [visibleCount(), sidebar.elementCount()])}
-        </span>
-        <Button variant="link" size="xs" class="h-auto px-0 text-xs" onClick={sidebar.resetFilters}>
-          {t("technical_list.side_panel.reset_filters")}
-        </Button>
-      </div>
-    </div>
-  );
-};
 
 const SidePanelHeader = () => {
   const sidebar = useSidebar();
@@ -242,7 +173,7 @@ const PanelContent = () => {
       </Show>
 
       <Switch>
-        <Match when={sidebar.elementCount() === 0}>
+        <Match when={sidebar.elementCount() + sidebar.hiddenCount() === 0}>
           <Show when={!sidebar.isWebsite()}>
             <StateMessage
               icon={<HugeiconsIcon icon={InformationCircleIcon} size={20} {...iconProps} />}
@@ -252,7 +183,7 @@ const PanelContent = () => {
           </Show>
         </Match>
         <Match when={true}>
-          <FieldFilters />
+          <ElementFiltersCard />
           <Show when={fields().length > 0}>
             <ListSection
               icon={<HugeiconsIcon icon={InputShortTextIcon} size={14} {...iconProps} />}

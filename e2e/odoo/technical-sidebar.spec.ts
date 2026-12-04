@@ -4,10 +4,19 @@ import { expect, openFirstRecord, test } from "../fixtures";
 
 const panel = (page: Page) => page.getByRole("dialog", { name: "Technical List" });
 
+const fieldNames = (page: Page) => panel(page).getByTitle("Click to copy field name");
+const fieldName = (page: Page, name: string) =>
+  fieldNames(page).filter({ hasText: new RegExp(`^${name}$`) });
+
 const openPanel = async (page: Page) => {
   await page.getByRole("button", { name: "Show technical information" }).click();
   await expect(panel(page)).toBeVisible();
 };
+
+const expandOffPage = (page: Page) =>
+  panel(page)
+    .getByRole("button", { name: /^Off-page elements/ })
+    .click();
 
 test.beforeEach(async ({ extension, odoo }) => {
   await odoo.login();
@@ -38,15 +47,112 @@ test("shows the record, its fields and its buttons", async ({ page, odoo }) => {
 test("filters the fields by name", async ({ page, odoo }) => {
   await openFirstRecord(page, odoo, "/odoo/sales");
   await openPanel(page);
-  const fieldNames = panel(page).getByTitle("Click to copy field name");
-  await expect(fieldNames.first()).toBeVisible();
+  await expect(fieldNames(page).first()).toBeVisible();
 
   await panel(page)
-    .getByRole("searchbox", { name: "Search fields and buttons..." })
+    .getByRole("combobox", { name: "Search fields and buttons..." })
     .fill("partner_id");
 
-  await expect(fieldNames.filter({ hasText: /^partner_id$/ })).toBeVisible();
-  for (const name of await fieldNames.allTextContents()) expect(name).toContain("partner_id");
+  await expect(fieldName(page, "partner_id")).toBeVisible();
+  for (const name of await fieldNames(page).allTextContents()) expect(name).toContain("partner_id");
+});
+
+test("keeps the elements that can be invisible, like the readonly filter", async ({
+  page,
+  odoo,
+}) => {
+  await openFirstRecord(page, odoo, "/odoo/sales");
+  await openPanel(page);
+  await expect(fieldName(page, "partner_id")).toBeVisible();
+
+  await panel(page).getByRole("button", { name: "Invisible", exact: true }).click();
+
+  await expect(panel(page).getByRole("button", { name: "Invisible: only" })).toBeVisible();
+  await expect(fieldName(page, "partner_id")).toBeHidden();
+  await expect(
+    panel(page)
+      .getByText(/^Invisible\*?$/)
+      .first(),
+  ).toBeVisible();
+  await expect(fieldName(page, "currency_id")).toBeHidden();
+});
+
+test("adds the hidden elements to the page elements", async ({ page, odoo }) => {
+  await openFirstRecord(page, odoo, "/odoo/sales");
+  await openPanel(page);
+  await expect(fieldName(page, "currency_id")).toBeHidden();
+
+  await expandOffPage(page);
+  await panel(page)
+    .getByRole("switch", { name: /^Not displayed/ })
+    .check();
+
+  await expect(fieldName(page, "currency_id")).toBeVisible();
+  await expect(fieldName(page, "partner_id")).toBeVisible();
+});
+
+test("applies a filter typed in the search", async ({ page, odoo }) => {
+  await openFirstRecord(page, odoo, "/odoo/sales");
+  await openPanel(page);
+  const search = panel(page).getByRole("combobox", { name: "Search fields and buttons..." });
+
+  await search.fill("is:invis");
+  await expect(panel(page).getByRole("option", { name: /is:invisible/ })).toBeVisible();
+  await search.press("Enter");
+
+  await expect(search).toHaveValue("");
+  await expect(panel(page).getByRole("button", { name: "Remove is:invisible" })).toBeVisible();
+  await expect(panel(page).getByRole("button", { name: "Invisible: only" })).toBeVisible();
+  await expect(fieldName(page, "partner_id")).toBeHidden();
+
+  await search.press("Backspace");
+
+  await expect(panel(page).getByRole("button", { name: "Remove is:invisible" })).toBeHidden();
+  await expect(fieldName(page, "partner_id")).toBeVisible();
+});
+
+test("shows the active filters as tags in the search", async ({ page, odoo }) => {
+  await openFirstRecord(page, odoo, "/odoo/sales");
+  await openPanel(page);
+
+  await panel(page).getByRole("button", { name: "Readonly", exact: true }).click();
+  await panel(page).getByRole("button", { name: "Readonly: only" }).click();
+  const tag = panel(page).getByRole("button", { name: "Remove -is:readonly" });
+  await expect(tag).toBeVisible();
+
+  await tag.click();
+
+  await expect(tag).toBeHidden();
+  await expect(panel(page).getByRole("button", { name: "Readonly", exact: true })).toBeVisible();
+});
+
+test("clears the search text and the filters at once", async ({ page, odoo }) => {
+  await openFirstRecord(page, odoo, "/odoo/sales");
+  await openPanel(page);
+  const search = panel(page).getByRole("combobox", { name: "Search fields and buttons..." });
+  await panel(page).getByRole("button", { name: "Invisible", exact: true }).click();
+  await search.fill("partner");
+
+  await panel(page).getByRole("button", { name: "Clear the search and filters" }).click();
+
+  await expect(search).toHaveValue("");
+  await expect(panel(page).getByRole("button", { name: "Remove is:invisible" })).toBeHidden();
+  await expect(panel(page).getByRole("button", { name: "Invisible", exact: true })).toBeVisible();
+});
+
+test("loads the fields outside the view only when asked", async ({ page, odoo }) => {
+  await openFirstRecord(page, odoo, "/odoo/sales");
+  await openPanel(page);
+  await expect(fieldName(page, "access_token")).toBeHidden();
+
+  await expandOffPage(page);
+  await panel(page)
+    .getByRole("switch", { name: /^Outside view/ })
+    .check();
+
+  await expect(fieldName(page, "access_token")).toBeVisible();
+  await expect(fieldName(page, "partner_id")).toBeVisible();
+  await expect(panel(page).getByText("Outside view", { exact: true }).nth(1)).toBeVisible();
 });
 
 test("selects a field by clicking it in the form", async ({ page, odoo }) => {
