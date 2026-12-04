@@ -634,6 +634,8 @@ options:
     regex_incorrect: Regex scheint falsch zu sein. Bitte überprüfen.
     download_full_log: Vollständige Logs herunterladen
     download_full_log_desc: Fügt auf Odoo.sh-Logansichtsseiten eine Schaltfläche hinzu, um die vollständige Roh-Logdatei herunterzuladen, anstatt sich auf die integrierte Anzeige zu verlassen (die jeweils nur einen Abschnitt rendert).
+    copy_build_url: "Schaltfläche zum Kopieren der Build-URL"
+    copy_build_url_desc: "Fügt neben der Connect-Schaltfläche von Odoo.sh-Builds eine Schaltfläche hinzu, um deren URL ohne Verbindung zu kopieren. Umschalt+Klick kopiert stattdessen den Connect-Link."
     odoosh_login_button: Odoo.sh-Anmeldebutton anzeigen
     odoosh_login_button_desc: Fügt einen "Mit Odoo.sh anmelden"-Button auf der Anmeldeseite hinzu. Er erscheint nur bei Datenbanken, die auf Odoo.sh gehostet werden, und meldet Sie über Ihre Odoo.sh-Sitzung an.
     runbot_auto_login: Runbot-Schnellanmeldung
@@ -914,6 +916,9 @@ page_features:
     status: Status
     audit_logs: Audit-Logs
     settings: Einstellungen
+  sh_build_url:
+    copy_hint: "URL kopieren (Umschalt+Klick: Connect-Link)"
+
   sh_download_log:
     download: Vollständiges Log herunterladen
     download_hint: Die vollständige Roh-Logdatei herunterladen

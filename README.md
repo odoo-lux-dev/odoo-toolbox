@@ -47,6 +47,7 @@ This extension aims to enhance the experience of Odoo developers and Odoo.SH use
 - **Rename tab's title of Odoo.sh project to includes current project's name**
 - **Add task links to branch names with custom URL patterns and regex support**
 - **Copy branch name with a single click on Odoo.sh**
+- **Copy the URL of an Odoo.sh build without connecting (Shift+click for the Connect link)**
 - **Enable colorblind mode for better accessibility on Odoo.sh build statuses**
 - **Toggle between light and dark themes for the extension interface**
 - **Nostalgia mode with retro monkey icons for debug toggles**

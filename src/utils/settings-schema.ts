@@ -108,6 +108,7 @@ const SETTINGS = {
     "ignoredDebugPaths",
   ),
   downloadFullLog: bool(false),
+  copyBuildUrl: bool(false),
   showOdooShLoginButton: bool(false, "showOdooShLoginButton"),
   runbotAutoLogin: bool(false, "runbotAutoLogin"),
   hideHomeMenuBackground: bool(false, "hideHomeMenuBackground"),
