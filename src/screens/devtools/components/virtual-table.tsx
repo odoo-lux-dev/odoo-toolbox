@@ -193,7 +193,7 @@ export const VirtualTable = (props: {
               >
                 {t("devtools.virtual_table.show_totals")}
               </ToggleRow>
-              <div class="divider my-1 text-small font-medium tracking-wider text-base-content/50 uppercase">
+              <div class="divider my-1 text-small font-medium text-ink-3">
                 {t("devtools.virtual_table.fields_header")}
               </div>
             </Show>

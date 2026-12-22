@@ -78,7 +78,6 @@ devtools:
     on_odoo_instance: أنت على مثيل Odoo
     inside_backend: أنت داخل واجهة Odoo الخلفية (وليس على الموقع الإلكتروني)
   sidebar:
-    query_builder: "منشئ الاستعلام"
     optional: "اختياري"
     model: النموذج
     model_fetch_error: تعذّر جلب النماذج. يرجى إدخال اسم النموذج يدويًا.
@@ -88,14 +87,12 @@ devtools:
     fields: الحقول
     fields_placeholder: جميع الحقول
     domain: النطاق
-    domain_help: "شروط التصفية بصيغة نطاق Odoo، بصياغة JSON أو Python."
     domain_placeholder: '["field", "=", "value"]'
     limit: الحد
     limit_placeholder: "80"
     offset: الإزاحة
     offset_placeholder: "0"
     context: السياق
-    context_help: سياق إضافي لنداءات RPC بصيغة JSON.
     context_placeholder: '{ "lang": "fr_BE" }'
     set_default_context: تعيين السياق الافتراضي
     order_by: الترتيب حسب
@@ -105,11 +102,10 @@ devtools:
     execute_query: تنفيذ الاستعلام
     get_current: جلب الحالي
     get_current_hint: جلب المعلومات من الصفحة الحالية
-    record_ids_search_help: معرّفات مفصولة بفواصل أو مصفوفة. اتركه فارغًا لكل السجلات.
+    domain_syntax: "JSON أو Python"
   write:
     title: تحديث البيانات (صيغة JSON)
-    warning: "تحذير: تعديل البيانات"
-    warning_desc: عمليات الكتابة ستعدّل السجلات المحددة بشكل دائم. يرجى التحقق من البيانات والسجلات المستهدفة قبل التنفيذ.
+    warning_desc: "الكتابة تغيّر السجلات المحددة بشكل دائم"
     format_json: تنسيق JSON
     placeholder: |
       أدخل البيانات للتحديث بصيغة JSON، مثلاً:
@@ -120,7 +116,6 @@ devtools:
       }
     updating: جارٍ التحديث...
     update_records: تحديث السجلات
-    record_ids_help: معرّفات مفصولة بفواصل أو مصفوفة JSON للسجلات المراد تحديثها.
     load_records: تحميل السجلات
     confirm_title: تنفيذ عملية الكتابة
     confirm_message: هل أنت متأكد من أنك تريد تحديث $1 سجل/سجلات؟ سيقوم هذا الإجراء بتعديل السجلات المحددة بشكل دائم.
@@ -135,8 +130,7 @@ devtools:
     result_many_suffix: السجلات سيتم تحديثها
   create:
     title: بيانات السجل (صيغة JSON)
-    warning: "تحذير: تعديل قاعدة البيانات"
-    warning_desc: إنشاء سجل سيضيف بيانات جديدة بشكل دائم إلى قاعدة بيانات Odoo لديك. يرجى التحقق من إدخالك قبل المتابعة.
+    warning_desc: "الإنشاء يضيف سجلًا جديدًا إلى قاعدة البيانات"
     placeholder: |
       أدخل بيانات السجل الجديد بصيغة JSON، مثلاً:
       {
@@ -157,11 +151,9 @@ devtools:
   call_method:
     title: الدالة المطلوب استدعاؤها
     placeholder: action_confirm
-    warning: "تحذير: عملية لا يمكن التراجع عنها"
-    warning_desc: يرجى التحقق بعناية من النموذج والسجلات والدالة قبل التنفيذ. التغييرات دائمة ولا يمكن التراجع عنها.
+    warning_desc: "تُنفَّذ الدالة على السجلات المحددة وقد تكون تغييراتها دائمة"
     executing: جارٍ التنفيذ...
     call_method: استدعاء الدالة
-    record_ids_help: معرّفات مفصولة بفواصل أو مصفوفة JSON للسجلات المراد استدعاء الدالة عليها.
     load_records: تحميل السجلات
     confirm_title: استدعاء الدالة
     confirm_message: هل أنت متأكد من أنك تريد استدعاء الدالة "$1" على $2 سجل/سجلات؟ قد يقوم هذا الإجراء بتعديل البيانات.
@@ -170,9 +162,7 @@ devtools:
     failed: فشل استدعاء الدالة
     failed_detail: "فشل استدعاء الدالة: $1"
   unlink:
-    warning: "تحذير: عمليات مدمرة"
-    warning_desc: ستقوم هذه العمليات بتعديل أو حذف السجلات بشكل دائم. عمليات الأرشفة قابلة للعكس، لكن عمليات الحذف لا يمكن التراجع عنها.
-    record_ids_help: معرّفات مفصولة بفواصل أو مصفوفة JSON للسجلات المراد حذفها/أرشفتها.
+    warning_desc: "لا يمكن التراجع عن الحذف، أما الأرشفة فيمكن"
     load_records: تحميل السجلات
     archive:
       archiving: جارٍ الأرشفة...
@@ -229,7 +219,6 @@ devtools:
     remove_confirm_desc: هل أنت متأكد من أنك تريد إزالة هذا الإجراء من السجل؟ لا يمكن التراجع عن ذلك.
     parameters: "المعاملات:"
     filters:
-      title: عوامل التصفية
       all_actions: كل الإجراءات
       search: بحث
       write: كتابة
@@ -270,7 +259,7 @@ devtools:
     common_operators: "عوامل التشغيل الشائعة: "
     loading_domains: جارٍ تحميل النطاقات...
     manage_domains: إدارة النطاقات
-    no_domain: لا يوجد نطاق سريع متاح
+    no_domain: "لا توجد نطاقات سريعة"
     show_more: عرض $1 نطاقات إضافية
     manager_title: مدير النطاقات السريعة
     add_domain: إضافة نطاق
@@ -286,6 +275,7 @@ devtools:
     use_hint: استخدام هذا النطاق
     edit_hint: تعديل النطاق
     delete_hint: حذف النطاق
+    manage: "إدارة"
   result_viewer:
     records: "السجلات"
     context_menu_hint: "انقر بزر الماوس الأيمن على خلية لإجراءات الحقل"
@@ -345,7 +335,7 @@ devtools:
     page_of: الصفحة $1 من $2
     records_range: "$1-$2 / $3 سجل/سجلات"
     records_found: تم العثور على $1 سجل/سجلات
-    records_fields_found: "تم العثور على $1 سجل/سجلات · $2 حقل/حقول"
+    records_fields_found: "$1 سجل/سجلات · $2 حقل/حقول"
   field_rendering:
     loading_relational: جارٍ تحميل البيانات العلائقية...
     error_prefix: "خطأ: "
@@ -441,18 +431,16 @@ options:
     backup_title: "الإعدادات المحفوظة"
     backup_desc: "صدّر إعداداتك أو استعدها"
   search:
-    settings_placeholder: "ابحث في الإعدادات…"
-    favorites_placeholder: "ابحث في المفضلة…"
+    settings_placeholder: "ابحث في الإعدادات"
+    favorites_placeholder: "ابحث في المفضلة"
     no_settings_title: "لا يوجد إعداد مطابق"
     no_settings_desc: "لا شيء يطابق «$1». جرّب كلمة أخرى."
     no_favorites_title: "لا توجد مفضلة مطابقة"
     no_favorites_desc: "لا شيء يطابق «$1». جرّب اسم مشروع آخر."
     clear: "مسح البحث"
   page:
-    settings_eyebrow: "تفضيلات الإضافة"
     settings_title: "الإعدادات"
-    settings_desc: "اضبط سلوك Odoo Toolbox. تُحفظ المفاتيح فورًا، وتُحفظ الحقول النصية عند الضغط على حفظ."
-    favorites_eyebrow: "مساحة Odoo.sh"
+    settings_desc: "تُطبَّق المفاتيح فورًا. وللحقول النصية زر حفظ خاص بها."
     favorites_title: "المفضلة"
     favorites_desc: "ميّز المشاريع بنجمة على Odoo.sh، ثم أعد ترتيبها وسمّها واربطها برابط مهمة هنا."
     favorites_count_one: "مشروع واحد"
@@ -460,13 +448,13 @@ options:
     open_odoo_sh: "فتح Odoo.sh"
   sections:
     appearance_desc: "سمة صفحات الإضافة وإمكانية الوصول إليها"
-    odoo_desc: "أدوات مساعدة للواجهة الخلفية وأدوات للمطورين."
-    odoosh_desc: "روابط الفروع وإمكانية الوصول وأدوات السجلات."
-    shortcuts_desc: "اختصارات لوحة المفاتيح لأوامر الإضافة."
+    odoo_desc: "أدوات مساعدة للواجهة الخلفية وأدوات للمطورين"
+    odoosh_desc: "روابط الفروع وإمكانية الوصول وأدوات السجلات"
+    shortcuts_desc: "اختصارات لوحة المفاتيح لأوامر الإضافة"
     interface_title: "تفاصيل الواجهة"
-    interface_desc: "خيارات عرض اختيارية لا تغيّر طريقة عمل Odoo."
+    interface_desc: "خيارات عرض اختيارية لا تغيّر طريقة عمل Odoo"
     odoosh_enhancements_title: "تحسينات Odoo.sh"
-    odoosh_enhancements_desc: "أدوات صغيرة لصفحات الفروع والحالات والسجلات."
+    odoosh_enhancements_desc: "أدوات صغيرة لصفحات الفروع والحالات والسجلات"
   choices:
     color_none_hint: "يقرر Odoo"
     color_system_hint: "حسب النظام"
@@ -562,7 +550,7 @@ options:
     language_auto: تلقائي (المتصفح)
     language_desc: اختر لغة الإضافة
     print_options: خيارات الطباعة
-    print_options_desc: سيسمح لك هذا بطباعة الصفحة بصيغة PDF أو HTML دون تنزيلها
+    print_options_desc: "طباعة تقرير بصيغة PDF أو HTML دون تنزيله"
     pdf: PDF
     html: HTML
     color_blind: تفعيل وضع عمى الألوان
@@ -578,9 +566,9 @@ options:
     odoo_version_badge: "عرض إصدار Odoo على أيقونة الإضافة"
     odoo_version_badge_desc: "يعرض إصدار Odoo للصفحة الحالية كشارة على أيقونة شريط الأدوات"
     color_scheme: نظام الألوان الافتراضي
-    color_scheme_desc: اختر نظام الألوان الافتراضي لـ Odoo 16 وما فوق.
-    color_scheme_warning: هذه الميزة تجريبية وقد تسبب مشاكل في بعض إصدارات Odoo. إذا واجهت مشاكل، أعد التعيين إلى "لا شيء".
-    color_none: لا شيء (الافتراضي)
+    color_scheme_desc: "نظام ألوان Odoo 16 وما فوق"
+    color_scheme_warning: "ميزة تجريبية. أعد التعيين إلى لا شيء إذا ظهرت صفحة بشكل خاطئ."
+    color_none: "لا شيء"
     color_none_tooltip: "لا شيء: يترك لـ Odoo إدارته (إعدادات ملف المستخدم)"
     color_system: النظام
     color_system_tooltip: "النظام: يتبع تفضيل النظام لديك"
@@ -600,8 +588,8 @@ options:
     debug_hint_detail: نقرة واحدة ستبدّل وضع التصحيح، نقرة مزدوجة ستفعّل تصحيح الأصول، ونقرة ثلاثية ستفعّل تصحيح أصول الاختبارات.
     manage_ignored_paths: إدارة المسارات المتجاهلة
     manage_ignored_paths_hint: افتح قائمة الصفحات التي لا يجب فرض وضع التصحيح فيها.
-    technical_sidebar: تفعيل الشريط الجانبي التقني
-    technical_sidebar_desc: تفعيل شريط جانبي تقني متقدم مع معلومات شاملة عن الحقول والنظام
+    technical_sidebar: "الشريط الجانبي التقني"
+    technical_sidebar_desc: "الحقول والأزرار وتفاصيل السجل بجانب النموذج"
     sidebar_position: موضع الشريط الجانبي
     left: يسار
     right: يمين
@@ -656,8 +644,8 @@ popup:
   search_label: "البحث في المشاريع"
   open_sh: "فتح مشاريع Odoo.sh"
   open_runbot: "فتح Runbot"
-  title: "مشاريعك"
-  search_placeholder: "ابحث عن مشروع…"
+  title: "المشاريع"
+  search_placeholder: "ابحث عن مشروع"
   no_match: "لا توجد نتائج"
   no_match_hint: "جرّب اسم مشروع آخر."
   results_count_one: "مشروع واحد"
@@ -677,12 +665,10 @@ popup:
 update:
   error: حدث خطأ
   title: Odoo Toolbox
-  default_desc: تم تحديث Odoo Toolbox بميزات وتحسينات جديدة.
-  only_significant: تظهر هذه الإشعارات فقط للتحديثات المهمة التي تستحق الإبراز.
   how_to_activate: كيفية التفعيل
   whats_new: ما الجديد
   open_settings: فتح الإعدادات
-  changelog: سجل التغييرات
+  changelog: "سجل التغييرات الكامل"
   github: GitHub
 
 technical_list:
@@ -696,25 +682,23 @@ technical_list:
     readonly_only: للقراءة
     fields_only: الحقول
     buttons_only: الأزرار
-    title: Odoo Toolbox
     exit_selection: الخروج من وضع الاختيار
     select_element: اختيار عنصر
     close: إغلاق اللوحة
-    fields_list: قائمة الحقول
-    buttons_list: قائمة الأزرار
+    fields_list: "الحقول"
+    buttons_list: "الأزرار"
     no_match: لا توجد عناصر تطابق عوامل التصفية
     no_fields: لا توجد حقول أو أزرار تقنية في هذا العرض
     click_element_detail: انقر على عنصر في الصفحة لعرض تفاصيله
     selected_field: الحقل المحدد
     selected_button: الزر المحدد
-    hover_hint: مرّر للتظليل في العرض
+    hover_hint: "مرّر المؤشر للتمييز"
     website_info: معلومات الموقع الإلكتروني
     click_to_copy: انقر على القيم للنسخ
     fields_found: حقول
     buttons_found: أزرار
-    found: تم العثور على
-    reset_filters: إعادة تعيين عوامل التصفية
-    visible_count: "$1 / $2 ظاهرة"
+    reset_filters: "إعادة تعيين"
+    visible_count: "عرض $1 من $2"
     all_kinds: "الكل"
     kind_label: "نوع العنصر"
     filter_chips_label: "عوامل التصفية"
@@ -759,23 +743,22 @@ technical_list:
     compute: محسوب
     related: مرتبط
     store: مخزّن
+    value: القيمة
+    record_count: "$1 سجل/سجلات $2"
     model: النموذج
-    conditional_hint: "* يشير إلى سلوك مشروط بناءً على حالة الحقل"
     widget: Widget
     relation: العلاقة
     domain: النطاق
     context: السياق
     selection: الاختيار
-    required_condition: شرط الإلزام
-    readonly_condition: شرط القراءة فقط
-    invisible_condition: شرط عدم الظهور
-    hide_value: إخفاء القيمة
-    show_value: إظهار القيمة
+    required_condition: مطلوب إذا
+    readonly_condition: للقراءة فقط إذا
+    invisible_condition: غير مرئي إذا
   field_details:
     title: "تفاصيل الحقل - $1"
     loading: جارٍ تحميل تفاصيل الحقل...
     not_found: الحقل غير موجود
-    more_details: المزيد من التفاصيل
+    more_details: التفاصيل
     name: الاسم
     label: التسمية
     type: النوع
@@ -805,13 +788,12 @@ technical_list:
   button_item:
     copy_hint: انقر لنسخ اسم الزر
     string: النص
-    invisible_condition: شرط عدم الظهور
+    invisible_condition: غير مرئي إذا
     context: السياق
     confirm: تأكيد
     help: مساعدة
     icon: أيقونة
     hotkey: "مفتاح الاختصار:"
-    conditional_hint: "* يشير إلى سلوك مشروط بناءً على حالة الزر"
   model_actions:
     view_fields: عرض حقول النموذج (ir.model.fields)
     view_server_actions: عرض إجراءات الخادم (ir.actions.server)
@@ -875,14 +857,14 @@ technical_list:
     no_arch: لا يوجد XML متاح
     copy_arch: نسخ XML
   database_info:
-    title: معلومات قاعدة البيانات
+    title: "قاعدة البيانات"
     version: الإصدار
     database: قاعدة البيانات
     server_info: معلومات الخادم
     language: اللغة
     debug_mode: وضع التصحيح
   record_info:
-    title: معلومات السجل
+    title: "السجل"
     model: النموذج
     record_id: معرّف السجل
     view_type: نوع العرض

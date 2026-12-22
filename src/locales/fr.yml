@@ -78,7 +78,6 @@ devtools:
     on_odoo_instance: Vous êtes sur une instance Odoo
     inside_backend: Vous êtes dans le backend d'Odoo (et non sur le site web)
   sidebar:
-    query_builder: "Générateur de requête"
     optional: "facultatif"
     model: Modèle
     model_fetch_error: Les modèles n'ont pas pu être récupérés. Veuillez saisir le nom du modèle manuellement.
@@ -88,14 +87,12 @@ devtools:
     fields: Champs
     fields_placeholder: Tous les champs
     domain: Domaine
-    domain_help: "Conditions de filtrage au format domaine Odoo, en syntaxe JSON ou Python."
     domain_placeholder: '["champ", "=", "valeur"]'
     limit: Limite
     limit_placeholder: "80"
     offset: Décalage
     offset_placeholder: "0"
     context: Contexte
-    context_help: Contexte supplémentaire pour les appels RPC au format JSON.
     context_placeholder: '{ "lang": "fr_BE" }'
     set_default_context: Définir le contexte par défaut
     order_by: Trier par
@@ -105,11 +102,10 @@ devtools:
     execute_query: Exécuter la requête
     get_current: Récupérer l'actuel
     get_current_hint: Obtenir les informations de la page actuelle
-    record_ids_search_help: IDs séparés par des virgules ou tableau. Vide pour tous les enregistrements.
+    domain_syntax: "JSON ou Python"
   write:
     title: Mettre à jour les données (format JSON)
-    warning: "Attention : Modification de données"
-    warning_desc: Les opérations d'écriture modifieront définitivement les enregistrements sélectionnés. Veuillez vérifier les données et les enregistrements cibles avant d'exécuter.
+    warning_desc: "L'écriture modifie les enregistrements sélectionnés de façon définitive"
     format_json: Formater le JSON
     placeholder: |
       Saisissez les données à mettre à jour au format JSON, ex. :
@@ -120,7 +116,6 @@ devtools:
       }
     updating: Mise à jour...
     update_records: Mettre à jour les enregistrements
-    record_ids_help: IDs séparés par des virgules ou tableau JSON des enregistrements à mettre à jour.
     load_records: Charger les enregistrements
     confirm_title: Exécuter l'opération d'écriture
     confirm_message: Êtes-vous sûr de vouloir mettre à jour $1 enregistrement(s) ? Cette action modifiera les enregistrements sélectionnés de façon permanente.
@@ -135,8 +130,7 @@ devtools:
     result_many_suffix: enregistrements seront mis à jour
   create:
     title: Données de l'enregistrement (format JSON)
-    warning: "Attention : Modification de la base de données"
-    warning_desc: La création d'un enregistrement ajoutera définitivement de nouvelles données à votre base de données Odoo. Veuillez vérifier votre saisie avant de continuer.
+    warning_desc: "La création ajoute un nouvel enregistrement à la base"
     placeholder: |
       Saisissez les données du nouvel enregistrement au format JSON, ex. :
       {
@@ -157,11 +151,9 @@ devtools:
   call_method:
     title: Méthode à appeler
     placeholder: action_confirm
-    warning: "Attention : Opération irréversible"
-    warning_desc: Veuillez vérifier soigneusement le modèle, les enregistrements et la méthode avant d'exécuter. Les modifications sont permanentes et ne peuvent pas être annulées.
+    warning_desc: "La méthode s'exécute sur les enregistrements sélectionnés et ses changements peuvent être définitifs"
     executing: Exécution...
     call_method: Appeler la méthode
-    record_ids_help: IDs séparés par des virgules ou tableau JSON des enregistrements sur lesquels appeler la méthode.
     load_records: Charger les enregistrements
     confirm_title: Appeler la méthode
     confirm_message: Êtes-vous sûr de vouloir appeler la méthode « $1 » sur $2 enregistrement(s) ? Cette action peut modifier les données.
@@ -170,9 +162,7 @@ devtools:
     failed: Échec de l'appel de méthode
     failed_detail: "Échec de l'appel de méthode : $1"
   unlink:
-    warning: "Attention : Opérations destructives"
-    warning_desc: Ces opérations modifieront ou supprimeront définitivement des enregistrements. Les opérations d'archivage sont réversibles, mais les opérations de suppression ne peuvent pas être annulées.
-    record_ids_help: IDs séparés par des virgules ou tableau JSON des enregistrements à supprimer/archiver.
+    warning_desc: "La suppression est définitive, l'archivage non"
     load_records: Charger les enregistrements
     archive:
       archiving: Archivage...
@@ -229,7 +219,6 @@ devtools:
     remove_confirm_desc: Êtes-vous sûr de vouloir retirer cette action de l'historique ? Cette action est irréversible.
     parameters: "Paramètres :"
     filters:
-      title: Filtres
       all_actions: Toutes les actions
       search: Recherche
       write: Écriture
@@ -270,7 +259,7 @@ devtools:
     common_operators: "Opérateurs courants : "
     loading_domains: Chargement des domaines...
     manage_domains: Gérer les domaines
-    no_domain: Aucun domaine rapide disponible
+    no_domain: "Aucun domaine rapide"
     show_more: Afficher $1 domaine(s) de plus
     manager_title: Gestionnaire de domaines rapides
     add_domain: Ajouter un domaine
@@ -286,6 +275,7 @@ devtools:
     use_hint: Utiliser ce domaine
     edit_hint: Modifier le domaine
     delete_hint: Supprimer le domaine
+    manage: "Gérer"
   result_viewer:
     records: "Enregistrements"
     context_menu_hint: "Clic droit sur une cellule pour les actions du champ"
@@ -345,7 +335,7 @@ devtools:
     page_of: Page $1 sur $2
     records_range: "$1-$2 / $3 enregistrement(s)"
     records_found: $1 enregistrement(s) trouvé(s)
-    records_fields_found: "$1 enregistrement(s) · $2 champ(s) trouvé(s)"
+    records_fields_found: "$1 enregistrement(s) · $2 champ(s)"
   field_rendering:
     loading_relational: Chargement des données relationnelles...
     error_prefix: "Erreur : "
@@ -441,18 +431,16 @@ options:
     backup_title: "Configuration"
     backup_desc: "Exporter ou restaurer votre configuration"
   search:
-    settings_placeholder: "Rechercher un paramètre…"
-    favorites_placeholder: "Rechercher un favori…"
+    settings_placeholder: "Rechercher un paramètre"
+    favorites_placeholder: "Rechercher un favori"
     no_settings_title: "Aucun paramètre trouvé"
     no_settings_desc: "Aucun résultat pour « $1 ». Essayez un autre mot."
     no_favorites_title: "Aucun favori trouvé"
     no_favorites_desc: "Aucun résultat pour « $1 ». Essayez un autre nom de projet."
     clear: "Effacer la recherche"
   page:
-    settings_eyebrow: "Préférences de l’extension"
     settings_title: "Paramètres"
-    settings_desc: "Ajustez le comportement d’Odoo Toolbox. Les interrupteurs s’enregistrent immédiatement ; les champs texte s’enregistrent explicitement."
-    favorites_eyebrow: "Espace Odoo.sh"
+    settings_desc: "Les interrupteurs s’appliquent immédiatement. Les champs texte ont leur propre bouton Enregistrer."
     favorites_title: "Favoris"
     favorites_desc: "Ajoutez des projets en favoris sur Odoo.sh, puis réordonnez-les, renommez-les et associez-leur un lien de tâche ici."
     favorites_count_one: "1 projet"
@@ -460,13 +448,13 @@ options:
     open_odoo_sh: "Ouvrir Odoo.sh"
   sections:
     appearance_desc: "Thème et accessibilité des pages de l'extension"
-    odoo_desc: "Aides pour le backend et outils de développement."
-    odoosh_desc: "Liens de branche, accessibilité et outils de logs."
-    shortcuts_desc: "Raccourcis clavier des commandes de l'extension."
+    odoo_desc: "Aides pour le backend et outils de développement"
+    odoosh_desc: "Liens de branche, accessibilité et outils de logs"
+    shortcuts_desc: "Raccourcis clavier des commandes de l'extension"
     interface_title: "Détails d’interface"
-    interface_desc: "Options d’affichage facultatives qui ne changent pas le fonctionnement d’Odoo."
+    interface_desc: "Options d’affichage facultatives qui ne changent pas le fonctionnement d’Odoo"
     odoosh_enhancements_title: "Améliorations Odoo.sh"
-    odoosh_enhancements_desc: "Petits outils pour les pages de branche, les statuts et les logs."
+    odoosh_enhancements_desc: "Petits outils pour les pages de branche, les statuts et les logs"
   choices:
     color_none_hint: "Odoo décide"
     color_system_hint: "Suit l’OS"
@@ -562,7 +550,7 @@ options:
     language_auto: Auto (navigateur)
     language_desc: Choisir la langue de l'extension
     print_options: Options d'impression
-    print_options_desc: Cela vous permettra d'imprimer la page au format PDF ou HTML sans la télécharger
+    print_options_desc: "Imprimer un rapport en PDF ou HTML sans le télécharger"
     pdf: PDF
     html: HTML
     color_blind: Activer le mode daltonien
@@ -578,9 +566,9 @@ options:
     odoo_version_badge: "Afficher la version d'Odoo sur l'icône de l'extension"
     odoo_version_badge_desc: "Affiche la version d'Odoo de la page courante en badge sur l'icône de la barre d'outils"
     color_scheme: Thème par défaut
-    color_scheme_desc: Choisir le thème par défaut pour Odoo 16 et supérieur.
-    color_scheme_warning: Cette fonctionnalité est expérimentale et peut causer des problèmes sur certaines versions d'Odoo. En cas de problème, remettez la valeur sur "Aucun".
-    color_none: Aucun (par défaut)
+    color_scheme_desc: "Thème de couleurs d'Odoo 16 et supérieur"
+    color_scheme_warning: "Expérimental. Remettez la valeur sur Aucun si une page s'affiche mal."
+    color_none: "Aucun"
     color_none_tooltip: "Aucun : laisse Odoo le gérer (paramètres du profil utilisateur)"
     color_system: Système
     color_system_tooltip: "Système : suit la préférence de votre système"
@@ -600,8 +588,8 @@ options:
     debug_hint_detail: Un simple clic basculera le mode débogage, un double clic activera le débogage des assets, et un triple clic activera le débogage des assets de tests.
     manage_ignored_paths: Gérer les chemins ignorés
     manage_ignored_paths_hint: Ouvrir la liste des pages où le mode debug ne doit pas être forcé.
-    technical_sidebar: Activer la barre latérale technique
-    technical_sidebar_desc: Activer une barre latérale technique avancée avec des informations complètes sur les champs et le système
+    technical_sidebar: "Barre latérale technique"
+    technical_sidebar_desc: "Champs, boutons et détails de l'enregistrement à côté du formulaire"
     sidebar_position: Position de la barre latérale
     left: Gauche
     right: Droite
@@ -656,8 +644,8 @@ popup:
   search_label: "Rechercher un projet"
   open_sh: "Ouvrir les projets Odoo.sh"
   open_runbot: "Ouvrir Runbot"
-  title: "Vos projets"
-  search_placeholder: "Trouver un projet…"
+  title: "Projets"
+  search_placeholder: "Trouver un projet"
   no_match: "Aucun résultat"
   no_match_hint: "Essayez un autre nom de projet."
   results_count_one: "1 projet"
@@ -677,12 +665,10 @@ popup:
 update:
   error: Une erreur s'est produite
   title: Odoo Toolbox
-  default_desc: Odoo Toolbox a été mis à jour avec de nouvelles fonctionnalités et améliorations.
-  only_significant: Cette notification n'apparaît que pour les mises à jour significatives méritant d'être mises en évidence.
   how_to_activate: Comment activer
   whats_new: Nouveautés
   open_settings: Ouvrir les paramètres
-  changelog: Journal des modifications
+  changelog: "Journal des modifications complet"
   github: GitHub
 
 technical_list:
@@ -696,25 +682,23 @@ technical_list:
     readonly_only: Lecture seule
     fields_only: Champs
     buttons_only: Boutons
-    title: Odoo Toolbox
     exit_selection: Quitter le mode sélection
     select_element: Sélectionner un élément
     close: Fermer le panneau
-    fields_list: Liste des champs
-    buttons_list: Liste des boutons
+    fields_list: Champs
+    buttons_list: Boutons
     no_match: Aucun élément ne correspond à vos filtres
     no_fields: Aucun champ ou bouton technique trouvé dans cette vue
     click_element_detail: Cliquez sur un élément dans la page pour voir ses détails
     selected_field: Champ sélectionné
     selected_button: Bouton sélectionné
-    hover_hint: Survoler pour surligner dans la vue
+    hover_hint: Survoler pour surligner
     website_info: Informations du site web
     click_to_copy: Cliquez sur les valeurs pour copier
     fields_found: champs
     buttons_found: boutons
-    found: trouvés
-    reset_filters: Réinitialiser les filtres
-    visible_count: "$1 / $2 visibles"
+    reset_filters: Réinitialiser
+    visible_count: "$1 sur $2 affichés"
     all_kinds: "Tout"
     kind_label: "Type d'élément"
     filter_chips_label: "Filtres"
@@ -759,23 +743,22 @@ technical_list:
     compute: Calculé
     related: Lié
     store: Stocké
+    value: Valeur
+    record_count: "$1 enregistrement(s) $2"
     model: Modèle
-    conditional_hint: "* indique un comportement conditionnel basé sur l'état du champ"
     widget: Widget
     relation: Relation
     domain: Domaine
     context: Contexte
     selection: Sélection
-    required_condition: Condition requise
-    readonly_condition: Condition lecture seule
-    invisible_condition: Condition d'invisibilité
-    hide_value: Masquer la valeur
-    show_value: Afficher la valeur
+    required_condition: Requis si
+    readonly_condition: Lecture seule si
+    invisible_condition: Invisible si
   field_details:
     title: "Détails du champ - $1"
     loading: Chargement des détails du champ...
     not_found: Champ introuvable
-    more_details: Plus de détails
+    more_details: Détails
     name: Nom
     label: Libellé
     type: Type
@@ -805,13 +788,12 @@ technical_list:
   button_item:
     copy_hint: Cliquez pour copier le nom du bouton
     string: Libellé
-    invisible_condition: Condition d'invisibilité
+    invisible_condition: Invisible si
     context: Contexte
     confirm: Confirmation
     help: Aide
     icon: Icône
     hotkey: "Raccourci :"
-    conditional_hint: "* indique un comportement conditionnel basé sur l'état du bouton"
   model_actions:
     view_fields: Voir les champs du modèle (ir.model.fields)
     view_server_actions: Voir les actions serveur (ir.actions.server)
@@ -875,14 +857,14 @@ technical_list:
     no_arch: Aucun XML disponible
     copy_arch: Copier XML
   database_info:
-    title: Informations de la base de données
+    title: Base de données
     version: Version
     database: Base de données
     server_info: Infos serveur
     language: Langue
     debug_mode: Mode débogage
   record_info:
-    title: Informations de l'enregistrement
+    title: Enregistrement
     model: Modèle
     record_id: ID de l'enregistrement
     view_type: Type de vue

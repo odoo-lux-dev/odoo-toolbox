@@ -85,7 +85,7 @@ export const ProjectList = () => {
   return (
     <div class="flex min-h-0 flex-1 flex-col px-3.25 pt-3.25">
       <div class="flex items-center justify-between gap-2">
-        <h1 class="flex items-center gap-1.75 font-display text-xl font-semibold tracking-[-0.035em] text-ink">
+        <h1 class="flex items-baseline gap-2 font-display text-xl font-medium text-ink">
           {t("popup.title")}
           <CountPill>{loading() ? "–" : favorites().length}</CountPill>
         </h1>

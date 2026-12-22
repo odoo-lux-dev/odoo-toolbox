@@ -1,6 +1,5 @@
 import {
   Alert02Icon,
-  BookOpen01Icon,
   ChartBarLineIcon,
   GithubIcon,
   Globe02Icon,
@@ -8,7 +7,6 @@ import {
   Loading03Icon,
   Rocket01Icon,
   Settings02Icon,
-  SparklesIcon,
   Tick01Icon,
   Wrench01Icon,
 } from "@hugeicons/core-free-icons";
@@ -17,8 +15,7 @@ import "@/theme/index.css";
 import { Show, For, createSignal, onCleanup } from "solid-js";
 
 import { Alert } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, IconButton } from "@/components/ui/button";
 import { HugeiconsIcon } from "@/components/ui/hugeicons-icon";
 import { Panel } from "@/components/ui/panel";
 import { useExtensionTheme } from "@/hooks/use-extension-theme";
@@ -28,7 +25,7 @@ import { updateService } from "@/services/update-service";
 import type { ActivationButtonState, ActivationMethod } from "@/types";
 import { GITHUB_REPO_URL } from "@/utils/constants";
 
-const iconMap: Record<string, typeof SparklesIcon> = {
+const iconMap: Record<string, typeof Wrench01Icon> = {
   "wrench-01": Wrench01Icon,
   "rocket-01": Rocket01Icon,
   "chart-bar-line": ChartBarLineIcon,
@@ -40,7 +37,7 @@ const iconMap: Record<string, typeof SparklesIcon> = {
   github: GithubIcon,
 };
 
-const getIcon = (iconName?: string) => (iconName && iconMap[iconName]) || SparklesIcon;
+const getIcon = (iconName?: string) => (iconName && iconMap[iconName]) || InformationCircleIcon;
 
 const renderIcon = (iconName: string | undefined, size: number, extraClass?: string) => (
   <HugeiconsIcon icon={getIcon(iconName)} size={size} strokeWidth={1.8} class={extraClass} />
@@ -105,31 +102,26 @@ export const App = () => {
 
   return (
     <div class="flex min-h-screen items-center justify-center bg-canvas px-4 py-8 text-ink">
-      <Panel class="w-full max-w-2xl p-6 shadow-pop sm:p-8">
+      <Panel class="w-full max-w-xl p-6 shadow-pop sm:p-8">
         <div class="flex flex-col gap-6">
-          <div class="flex items-center justify-between gap-4">
-            <h1 class="text-2xl font-semibold">{updateInfo.title || t("update.title")}</h1>
-            <Badge color="primary" size="sm">
-              {updateInfo.updateVersion || currentVersion}
-            </Badge>
+          <div class="flex flex-col gap-2">
+            <h1 class="flex flex-wrap items-baseline gap-x-3 text-2xl font-medium">
+              {updateInfo.title || t("update.title")}
+              <span class="font-mono text-sm font-normal text-ink-3">
+                {updateInfo.updateVersion || currentVersion}
+              </span>
+            </h1>
+            <Show when={updateInfo.description}>
+              <p class="text-sm text-pretty text-ink-2">{updateInfo.description}</p>
+            </Show>
           </div>
-          <div class="flex items-center gap-3">
-            <div class="rounded-xl bg-primary/15 p-3 text-primary">
-              <HugeiconsIcon icon={SparklesIcon} size={20} strokeWidth={1.8} />
-            </div>
-            <p class="text-sm text-ink-2">{updateInfo.description || t("update.default_desc")}</p>
-          </div>
-
-          <p class="text-center text-sm text-ink-3">{t("update.only_significant")}</p>
 
           <Show when={updateInfo.mainFeature}>
             <Panel class="bg-surface-2 p-4">
               <div class="flex items-center gap-4">
-                <div class="rounded-lg bg-primary/15 p-2 text-primary">
-                  {renderIcon(updateInfo.mainFeature!.icon, 18)}
-                </div>
+                <div class="text-ink-3">{renderIcon(updateInfo.mainFeature!.icon, 18)}</div>
                 <div class="flex-1">
-                  <h2 class="text-lg font-semibold">{updateInfo.mainFeature!.title}</h2>
+                  <h2 class="text-lg font-medium">{updateInfo.mainFeature!.title}</h2>
                   <p class="text-sm text-ink-2">{updateInfo.mainFeature!.description}</p>
                 </div>
               </div>
@@ -138,10 +130,7 @@ export const App = () => {
 
           <Show when={updateInfo.activationMethods && updateInfo.activationMethods.length > 0}>
             <div class="flex flex-col gap-3">
-              <div class="flex items-center gap-2 text-sm font-semibold text-ink-2">
-                <HugeiconsIcon icon={Rocket01Icon} size={16} strokeWidth={1.8} />
-                <span>{t("update.how_to_activate")}</span>
-              </div>
+              <h2 class="text-sm font-medium text-ink-2">{t("update.how_to_activate")}</h2>
               <div class="flex flex-col gap-2">
                 <For each={updateInfo.activationMethods ?? []}>
                   {(method, index) => {
@@ -208,50 +197,36 @@ export const App = () => {
           </Show>
 
           <Show when={updateInfo.notes.length > 0}>
-            <div class="flex flex-col gap-3">
-              <div class="flex items-center gap-2 text-sm font-semibold text-ink-2">
-                <HugeiconsIcon icon={SparklesIcon} size={16} strokeWidth={1.8} />
-                <span>{t("update.whats_new")}</span>
-              </div>
-              <ul class="space-y-2 text-sm text-ink-2">
+            <div class="flex flex-col gap-2">
+              <h2 class="text-sm font-medium text-ink-2">{t("update.whats_new")}</h2>
+              <ul class="border-t border-line text-sm text-ink">
                 <For each={updateInfo.notes}>
-                  {(note) => (
-                    <li class="flex items-center gap-2">
-                      <span class="mt-1 size-2 rounded-full bg-primary/70" />
-                      <span>{note}</span>
-                    </li>
-                  )}
+                  {(note) => <li class="border-b border-line py-2.5">{note}</li>}
                 </For>
               </ul>
             </div>
           </Show>
 
-          <div class="flex flex-wrap gap-3">
-            <Button color="primary" class="flex-1 gap-2" onClick={openOptions}>
+          <div class="flex flex-wrap items-center gap-3">
+            <Button color="primary" class="gap-2" onClick={openOptions}>
               <HugeiconsIcon icon={Settings02Icon} size={16} strokeWidth={1.8} />
               {t("update.open_settings")}
             </Button>
-            <div class="flex w-full gap-2">
-              <Button
-                variant="outline"
-                color="secondary"
-                class="flex-1 gap-2"
-                onClick={() =>
-                  browser.tabs.create({ url: `${GITHUB_REPO_URL}/releases/tag/v${currentVersion}` })
-                }
-              >
-                <HugeiconsIcon icon={BookOpen01Icon} size={16} strokeWidth={1.8} />
-                {t("update.changelog")}
-              </Button>
-              <Button
-                variant="outline"
-                class="flex-1 gap-2"
-                onClick={() => browser.tabs.create({ url: GITHUB_REPO_URL })}
-              >
-                <HugeiconsIcon icon={GithubIcon} size={16} strokeWidth={1.8} />
-                {t("update.github")}
-              </Button>
-            </div>
+            <Button
+              variant="link"
+              onClick={() =>
+                browser.tabs.create({ url: `${GITHUB_REPO_URL}/releases/tag/v${currentVersion}` })
+              }
+            >
+              {t("update.changelog")}
+            </Button>
+            <IconButton
+              variant="ghost"
+              class="ms-auto"
+              label={t("update.github")}
+              icon={<HugeiconsIcon icon={GithubIcon} size={18} strokeWidth={1.8} />}
+              onClick={() => browser.tabs.create({ url: GITHUB_REPO_URL })}
+            />
           </div>
         </div>
       </Panel>

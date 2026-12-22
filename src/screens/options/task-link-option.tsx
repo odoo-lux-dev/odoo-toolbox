@@ -103,7 +103,6 @@ const TaskLinkCard = () => (
     card={TaskLinkOption}
     wide
     icon={Link01Icon}
-    tone="accent"
     description={t("options.settings.task_link_desc")}
     info={t("options.settings.task_link_default")}
     keywords="task link branch url regex tracker"

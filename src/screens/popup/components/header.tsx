@@ -30,9 +30,7 @@ export const Header = () => (
   >
     <div class="flex min-w-0 items-center gap-2.25">
       <BrandLogo size={30} class="ring-1 ring-topbar-line" />
-      <strong class="ot-cap-line font-display text-title/tight font-semibold tracking-[-0.01em]">
-        Odoo Toolbox
-      </strong>
+      <strong class="ot-cap-line font-display text-title/tight font-semibold">Odoo Toolbox</strong>
     </div>
     <div class="flex flex-none items-center gap-1.5">
       <ExternalLink

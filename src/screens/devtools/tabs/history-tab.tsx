@@ -7,7 +7,7 @@ import { HugeiconsIcon } from "@/components/ui/hugeicons-icon";
 import { LiveRegion } from "@/components/ui/live-region";
 import { SkeletonRows, StateMessage } from "@/components/ui/status";
 import {
-  Eyebrow,
+  SectionLabel,
   QueryWorkspace,
   WorkspaceBody,
   WorkspaceHeader,
@@ -125,10 +125,10 @@ export const HistoryTab = () => {
                 {(group) => (
                   <section class="flex flex-col gap-1.5">
                     <div class="flex items-center justify-between border-b border-line-soft pb-1.5">
-                      <Eyebrow>{group.label}</Eyebrow>
-                      <Eyebrow class="tabular-nums">
+                      <SectionLabel>{group.label}</SectionLabel>
+                      <SectionLabel class="font-normal text-ink-3 tabular-nums">
                         {group.actions.length} {t("devtools.history.actions_count")}
-                      </Eyebrow>
+                      </SectionLabel>
                     </div>
                     <For each={group.actions}>
                       {(action) => <HistoryActionItem action={action} />}

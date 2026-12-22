@@ -2,12 +2,12 @@
  * UI theme "toybox" — mockups/13-toybox (v0.1).
  *
  * Toolbox → Toybox: the opposite of console. Warm, tactile and a little playful while
- * staying a professional tool. Lilac canvas derived from the Odoo plum #714B67, teal
- * #017E84 as secondary, pastel tiles (mint, peach, butter, lilac). Chunky controls sit on a
- * darker pressable bottom edge, pills are plump, radii follow the hierarchy (12 controls,
- * 20 cards, 28 shells, 999 pills), shadows are soft and plum tinted, never grey. A light
- * spring on press / toggle / open only. Fredoka for titles and buttons, Nunito for text,
- * JetBrains Mono for technical values. Font files are declared in ./fonts.css.
+ * staying a professional tool. Warm paper neutrals, the Odoo plum #714B67 as primary, teal
+ * #017E84 as secondary, pastel tiles (mint, peach, butter, lilac). Primary buttons sit on a
+ * darker pressable bottom edge, radii follow the hierarchy (12 controls, 20 cards,
+ * 28 shells, 999 pills), shadows are soft and warm. A light spring on press / toggle / open
+ * only. Fredoka for titles and buttons, Nunito for text, JetBrains Mono for technical
+ * values. Font files are declared in ./fonts.css.
  *
  * Palette and contrast ratios: mockups/13-toybox/brand-spec.md (branch design/mockups).
  */
@@ -21,16 +21,16 @@
   prefersdark: false;
   color-scheme: "light";
   --color-base-100: #ffffff;
-  --color-base-200: #fbf8fd;
-  --color-base-300: #f1e9f5;
-  --color-base-content: #24182a;
+  --color-base-200: #fbf9f6;
+  --color-base-300: #efeae4;
+  --color-base-content: #241e1a;
   --color-primary: #714b67;
   --color-primary-content: #ffffff;
   --color-secondary: #017e84;
   --color-secondary-content: #ffffff;
   --color-accent: #017e84;
   --color-accent-content: #ffffff;
-  --color-neutral: #5b4a62;
+  --color-neutral: #5a5049;
   --color-neutral-content: #ffffff;
   --color-info: #2f6d90;
   --color-info-content: #ffffff;
@@ -55,18 +55,18 @@
   default: false;
   prefersdark: false;
   color-scheme: "dark";
-  --color-base-100: #2a1e2c;
-  --color-base-200: #221825;
-  --color-base-300: #34263a;
-  --color-base-content: #f8eef8;
+  --color-base-100: #221f1d;
+  --color-base-200: #1e1b19;
+  --color-base-300: #302b28;
+  --color-base-content: #f5efe9;
   --color-primary: #d9a6cc;
   --color-primary-content: #2a1426;
   --color-secondary: #5ed0c8;
   --color-secondary-content: #0d2624;
   --color-accent: #5ed0c8;
   --color-accent-content: #0d2624;
-  --color-neutral: #d3c1d6;
-  --color-neutral-content: #2a1e2c;
+  --color-neutral: #d2c8bf;
+  --color-neutral-content: #221f1d;
   --color-info: #8fc6e6;
   --color-info-content: #10202a;
   --color-success: #7fd39c;
@@ -104,13 +104,13 @@
   --ot-toybox-edge-sm: 3px;
 
   /* Comfortable scale (mockup 13: 13.5px body). Scaled by the large text preference. */
-  --ot-text-micro: calc(9px * var(--ot-text-scale));
-  --ot-text-caption: calc(9.5px * var(--ot-text-scale));
-  --ot-text-meta: calc(10.5px * var(--ot-text-scale));
-  --ot-text-small: calc(11px * var(--ot-text-scale));
-  --ot-text-note: calc(11.5px * var(--ot-text-scale));
-  --ot-text-ui: calc(12px * var(--ot-text-scale));
-  --ot-text-label: calc(12.5px * var(--ot-text-scale));
+  --ot-text-micro: calc(11px * var(--ot-text-scale));
+  --ot-text-caption: calc(11px * var(--ot-text-scale));
+  --ot-text-meta: calc(11.5px * var(--ot-text-scale));
+  --ot-text-small: calc(12px * var(--ot-text-scale));
+  --ot-text-note: calc(12px * var(--ot-text-scale));
+  --ot-text-ui: calc(12.5px * var(--ot-text-scale));
+  --ot-text-label: calc(13px * var(--ot-text-scale));
   --ot-text-body: calc(13.5px * var(--ot-text-scale));
   --ot-text-title: calc(14.5px * var(--ot-text-scale));
   --ot-text-heading: calc(16px * var(--ot-text-scale));
@@ -165,22 +165,22 @@
   --ot-avatar-8-soft: #e6e9f0;
   --ot-avatar-8-ink: #46526a;
 
-  --ot-canvas: #f6f1fa;
-  --ot-canvas-soft: #faf6fc;
+  --ot-canvas: #f7f4f0;
+  --ot-canvas-soft: #faf8f5;
   --ot-surface: #ffffff;
-  --ot-surface-2: #fbf8fd;
-  --ot-surface-3: #f1e9f5;
-  --ot-surface-inset: #f6f0f9;
+  --ot-surface-2: #fbf9f6;
+  --ot-surface-3: #efeae4;
+  --ot-surface-inset: #f5f1ec;
 
-  --ot-line: #e6daec;
-  /* Control borders (switch track, inputs on hover): 3.4:1 on surface */
-  --ot-line-strong: #9c82a8;
-  --ot-line-soft: #efe6f3;
+  --ot-line: #e7e0d8;
+  /* Control borders (switch track, inputs on hover): 3.2:1 on surface */
+  --ot-line-strong: #998d83;
+  --ot-line-soft: #efe9e2;
 
-  --ot-ink: #24182a;
-  --ot-ink-2: #5b4a62;
-  --ot-ink-3: #75647c;
-  --ot-ink-4: #8e7e95;
+  --ot-ink: #241e1a;
+  --ot-ink-2: #5a5049;
+  --ot-ink-3: #71665d;
+  --ot-ink-4: #8a7f76;
 
   --ot-primary-strong: #5e3d56;
   --ot-primary-soft: #f3e8f0;
@@ -198,7 +198,7 @@
   --ot-info-soft: #dcebf5;
   --ot-info-ink: #285f7e;
 
-  --ot-scrim: rgba(36, 24, 42, 0.36);
+  --ot-scrim: rgba(36, 30, 26, 0.36);
 
   --ot-topbar: #714b67;
   --ot-topbar-content: #ffffff;
@@ -206,13 +206,11 @@
   --ot-topbar-line: rgba(255, 255, 255, 0.18);
 
   --ot-focus-ring: 0 0 0 3px rgba(1, 126, 132, 0.28);
-  /* Soft, plum-tinted elevation, never grey */
-  --ot-shadow-raised: 0 1px 2px rgba(113, 75, 103, 0.12);
-  --ot-shadow-card:
-    0 10px 24px -12px rgba(113, 75, 103, 0.32), 0 2px 6px -2px rgba(113, 75, 103, 0.1);
+  --ot-shadow-raised: 0 1px 2px rgba(36, 30, 26, 0.08);
+  --ot-shadow-card: 0 10px 24px -12px rgba(36, 30, 26, 0.18), 0 2px 6px -2px rgba(36, 30, 26, 0.06);
   --ot-shadow-overlay:
-    0 22px 48px -20px rgba(113, 75, 103, 0.4), 0 6px 14px -8px rgba(113, 75, 103, 0.14);
-  --ot-shadow-pop: 0 30px 70px -24px rgba(113, 75, 103, 0.5);
+    0 22px 48px -20px rgba(36, 30, 26, 0.24), 0 6px 14px -8px rgba(36, 30, 26, 0.08);
+  --ot-shadow-pop: 0 30px 70px -24px rgba(36, 30, 26, 0.3);
 }
 
 [data-ui-theme="toybox"][data-color-scheme="dark"],
@@ -234,21 +232,21 @@
   --ot-avatar-8-soft: #262b36;
   --ot-avatar-8-ink: #bcc6d6;
 
-  --ot-canvas: #1e1520;
-  --ot-canvas-soft: #221825;
-  --ot-surface: #2a1e2c;
-  --ot-surface-2: #302233;
-  --ot-surface-3: #34263a;
-  --ot-surface-inset: #241a27;
+  --ot-canvas: #1a1716;
+  --ot-canvas-soft: #1e1b19;
+  --ot-surface: #221f1d;
+  --ot-surface-2: #282422;
+  --ot-surface-3: #302b28;
+  --ot-surface-inset: #1d1a18;
 
-  --ot-line: #45344a;
-  --ot-line-strong: #866d8d;
-  --ot-line-soft: #3a2b3e;
+  --ot-line: #3d3633;
+  --ot-line-strong: #85796f;
+  --ot-line-soft: #332e2b;
 
-  --ot-ink: #f8eef8;
-  --ot-ink-2: #d3c1d6;
-  --ot-ink-3: #ae9ab3;
-  --ot-ink-4: #9d89a3;
+  --ot-ink: #f5efe9;
+  --ot-ink-2: #d2c8bf;
+  --ot-ink-3: #aa9e94;
+  --ot-ink-4: #988c82;
 
   --ot-primary-strong: #e6bcdb;
   --ot-primary-soft: #43293f;
@@ -268,10 +266,10 @@
 
   --ot-scrim: rgba(8, 2, 10, 0.62);
 
-  --ot-topbar: #34263a;
-  --ot-topbar-content: #f8eef8;
-  --ot-topbar-muted: #d3c1d6;
-  --ot-topbar-line: #4b384f;
+  --ot-topbar: #302b28;
+  --ot-topbar-content: #f5efe9;
+  --ot-topbar-muted: #d2c8bf;
+  --ot-topbar-line: #463f3b;
 
   --ot-focus-ring: 0 0 0 3px rgba(94, 208, 200, 0.32);
   --ot-shadow-raised: 0 1px 2px rgba(8, 2, 10, 0.4);
@@ -303,7 +301,6 @@
 @layer utilities {
   @layer daisyui.ui-theme {
     [data-ui-theme="toybox"] {
-      /* Buttons: Fredoka, chunky, sitting on a darker pressable edge */
       & .btn {
         --fontsize: var(--ot-text-body);
         --btn-p: 16px;
@@ -328,11 +325,17 @@
         --btn-p: 9px;
       }
 
-      /*
-       * Filled buttons sit on a darker bottom edge (the button colour mixed with black) and
-       * sink into it when pressed. The edge is a shadow: it never changes the layout.
-       */
-      & .btn:not(.btn-soft, .btn-outline, .btn-ghost, .btn-link, .btn-dash) {
+      /* The pressable edge is a shadow, so it never changes the layout */
+      &
+        .btn-primary:not(
+          .btn-soft,
+          .btn-outline,
+          .btn-ghost,
+          .btn-link,
+          .btn-dash,
+          :disabled,
+          .btn-disabled
+        ) {
         --ot-toybox-edge-color: color-mix(
           in oklab,
           var(--btn-color, var(--ot-line-strong)) 68%,
@@ -341,11 +344,23 @@
         box-shadow: 0 var(--ot-toybox-edge) 0 var(--ot-toybox-edge-color);
       }
 
-      & .btn-sm:not(.btn-soft, .btn-outline, .btn-ghost, .btn-link, .btn-dash) {
+      &
+        .btn-sm.btn-primary:not(
+          .btn-soft,
+          .btn-outline,
+          .btn-ghost,
+          .btn-link,
+          .btn-dash,
+          :disabled,
+          .btn-disabled
+        ) {
         box-shadow: 0 var(--ot-toybox-edge-sm) 0 var(--ot-toybox-edge-color);
       }
 
-      & .btn:not(.btn-soft, .btn-outline, .btn-ghost, .btn-link, .btn-dash):active:not(:disabled) {
+      &
+        .btn-primary:not(.btn-soft, .btn-outline, .btn-ghost, .btn-link, .btn-dash):active:not(
+          :disabled
+        ) {
         translate: 0 var(--ot-toybox-edge-sm);
         box-shadow: 0 1px 0 var(--ot-toybox-edge-color);
       }
@@ -523,11 +538,6 @@
 
       & .ot-chip {
         border-radius: 999px;
-      }
-
-      & .ot-pill {
-        font-family: var(--ot-font-ui);
-        font-weight: 800;
       }
 
       & .ot-icon-tile {

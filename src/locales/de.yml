@@ -78,7 +78,6 @@ devtools:
     on_odoo_instance: Sie sind auf einer Odoo-Instanz
     inside_backend: Sie befinden sich im Odoo-Backend (und nicht auf der Website)
   sidebar:
-    query_builder: "Abfrage-Editor"
     optional: "optional"
     model: Modell
     model_fetch_error: Modelle konnten nicht abgerufen werden. Bitte geben Sie den Modellnamen manuell ein.
@@ -88,14 +87,12 @@ devtools:
     fields: Felder
     fields_placeholder: Alle Felder
     domain: Domain
-    domain_help: "Filterbedingungen im Odoo-Domain-Format, in JSON- oder Python-Syntax."
     domain_placeholder: '["field", "=", "value"]'
     limit: Limit
     limit_placeholder: "80"
     offset: Offset
     offset_placeholder: "0"
     context: Kontext
-    context_help: Zusätzlicher Kontext für RPC-Aufrufe im JSON-Format.
     context_placeholder: '{ "lang": "fr_BE" }'
     set_default_context: Standardkontext festlegen
     order_by: Sortieren nach
@@ -105,11 +102,10 @@ devtools:
     execute_query: Abfrage ausführen
     get_current: Aktuelle abrufen
     get_current_hint: Informationen von der aktuellen Seite abrufen
-    record_ids_search_help: Komma-getrennte IDs oder Array. Leer für alle Datensätze.
+    domain_syntax: "JSON oder Python"
   write:
     title: Daten aktualisieren (JSON-Format)
-    warning: "Warnung: Datenänderung"
-    warning_desc: Schreibvorgänge werden die ausgewählten Datensätze dauerhaft ändern. Bitte überprüfen Sie die Daten und Zieldatensätze vor der Ausführung.
+    warning_desc: "Schreiben ändert die ausgewählten Datensätze dauerhaft"
     format_json: JSON formatieren
     placeholder: |
       Geben Sie die zu aktualisierenden Daten im JSON-Format ein, z.B.:
@@ -120,7 +116,6 @@ devtools:
       }
     updating: Aktualisieren...
     update_records: Datensätze aktualisieren
-    record_ids_help: Komma-getrennte IDs oder JSON-Array der zu aktualisierenden Datensätze.
     load_records: Datensätze laden
     confirm_title: Schreibvorgang ausführen
     confirm_message: Möchten Sie wirklich $1 Datensatz(e) aktualisieren? Diese Aktion wird die ausgewählten Datensätze dauerhaft ändern.
@@ -135,8 +130,7 @@ devtools:
     result_many_suffix: Datensätze werden aktualisiert
   create:
     title: Datensatzdaten (JSON-Format)
-    warning: "Warnung: Datenbankänderung"
-    warning_desc: Das Erstellen eines Datensatzes wird dauerhaft neue Daten zu Ihrer Odoo-Datenbank hinzufügen. Bitte überprüfen Sie Ihre Eingabe vor dem Fortfahren.
+    warning_desc: "Das Erstellen fügt der Datenbank einen neuen Datensatz hinzu"
     placeholder: |
       Geben Sie die Daten für den neuen Datensatz im JSON-Format ein, z.B.:
       {
@@ -157,11 +151,9 @@ devtools:
   call_method:
     title: Aufzurufende Methode
     placeholder: action_confirm
-    warning: "Warnung: Unumkehrbarer Vorgang"
-    warning_desc: Bitte überprüfen Sie Modell, Datensätze und Methode sorgfältig vor der Ausführung. Änderungen sind dauerhaft und können nicht rückgängig gemacht werden.
+    warning_desc: "Die Methode läuft auf den ausgewählten Datensätzen, ihre Änderungen können dauerhaft sein"
     executing: Ausführen...
     call_method: Methode aufrufen
-    record_ids_help: Komma-getrennte IDs oder JSON-Array der Datensätze, für die die Methode aufgerufen werden soll.
     load_records: Datensätze laden
     confirm_title: Methode aufrufen
     confirm_message: Möchten Sie wirklich die Methode "$1" auf $2 Datensatz(e) anwenden? Diese Aktion kann die Daten ändern.
@@ -170,9 +162,7 @@ devtools:
     failed: Methodenaufruf fehlgeschlagen
     failed_detail: "Methodenaufruf fehlgeschlagen: $1"
   unlink:
-    warning: "Warnung: Zerstörerische Operationen"
-    warning_desc: Diese Operationen werden Datensätze ändern oder dauerhaft löschen. Archivierungen sind umkehrbar, aber Löschvorgänge können nicht rückgängig gemacht werden.
-    record_ids_help: Komma-getrennte IDs oder JSON-Array der zu löschenden/zu archivierenden Datensätze.
+    warning_desc: "Löschen ist endgültig, Archivieren nicht"
     load_records: Datensätze laden
     archive:
       archiving: Archivieren...
@@ -229,7 +219,6 @@ devtools:
     remove_confirm_desc: Möchten Sie diese Aktion wirklich aus dem Verlauf entfernen? Dies kann nicht rückgängig gemacht werden.
     parameters: "Parameter:"
     filters:
-      title: Filter
       all_actions: Alle Aktionen
       search: Suchen
       write: Schreiben
@@ -270,7 +259,7 @@ devtools:
     common_operators: "Häufige Operatoren: "
     loading_domains: Domains werden geladen...
     manage_domains: Domains verwalten
-    no_domain: Keine Quick-Domain verfügbar
+    no_domain: "Keine Quick-Domains"
     show_more: $1 weitere Domains anzeigen
     manager_title: Quick-Domain-Manager
     add_domain: Domain hinzufügen
@@ -286,6 +275,7 @@ devtools:
     use_hint: Diese Domain verwenden
     edit_hint: Domain bearbeiten
     delete_hint: Domain löschen
+    manage: "Verwalten"
   result_viewer:
     records: "Datensätze"
     context_menu_hint: "Rechtsklick auf eine Zelle für Feldaktionen"
@@ -345,7 +335,7 @@ devtools:
     page_of: Seite $1 von $2
     records_range: "$1-$2 / $3 Datensatz(e)"
     records_found: $1 Datensatz(e) gefunden
-    records_fields_found: "$1 Datensatz(e) · $2 Feld(er) gefunden"
+    records_fields_found: "$1 Datensatz(e) · $2 Feld(er)"
   field_rendering:
     loading_relational: Relationale Daten werden geladen...
     error_prefix: "Fehler: "
@@ -441,18 +431,16 @@ options:
     backup_title: "Konfiguration"
     backup_desc: "Einrichtung exportieren oder wiederherstellen"
   search:
-    settings_placeholder: "Einstellungen suchen…"
-    favorites_placeholder: "Favoriten suchen…"
+    settings_placeholder: "Einstellungen suchen"
+    favorites_placeholder: "Favoriten suchen"
     no_settings_title: "Keine passende Einstellung"
     no_settings_desc: "Nichts passt zu „$1“. Versuche ein anderes Wort."
     no_favorites_title: "Kein passender Favorit"
     no_favorites_desc: "Nichts passt zu „$1“. Versuche einen anderen Projektnamen."
     clear: "Suche löschen"
   page:
-    settings_eyebrow: "Erweiterungseinstellungen"
     settings_title: "Einstellungen"
-    settings_desc: "Lege fest, wie sich Odoo Toolbox verhält. Schalter speichern sofort, Textfelder werden explizit gespeichert."
-    favorites_eyebrow: "Odoo.sh-Arbeitsbereich"
+    settings_desc: "Schalter wirken sofort. Textfelder haben eine eigene Schaltfläche zum Speichern."
     favorites_title: "Favoriten"
     favorites_desc: "Markiere Projekte auf Odoo.sh mit einem Stern und ordne, benenne und verknüpfe sie hier mit einem Aufgabenlink."
     favorites_count_one: "1 Projekt"
@@ -460,13 +448,13 @@ options:
     open_odoo_sh: "Odoo.sh öffnen"
   sections:
     appearance_desc: "Theme und Barrierefreiheit der Erweiterungsseiten"
-    odoo_desc: "Backend-Helfer und Entwicklerwerkzeuge."
-    odoosh_desc: "Branch-Links, Barrierefreiheit und Log-Werkzeuge."
-    shortcuts_desc: "Tastenkombinationen der Befehle der Erweiterung."
+    odoo_desc: "Backend-Helfer und Entwicklerwerkzeuge"
+    odoosh_desc: "Branch-Links, Barrierefreiheit und Log-Werkzeuge"
+    shortcuts_desc: "Tastenkombinationen der Befehle der Erweiterung"
     interface_title: "Oberflächendetails"
-    interface_desc: "Optionale Anzeigeoptionen, die die Funktionsweise von Odoo nicht ändern."
+    interface_desc: "Optionale Anzeigeoptionen, die die Funktionsweise von Odoo nicht ändern"
     odoosh_enhancements_title: "Odoo.sh-Verbesserungen"
-    odoosh_enhancements_desc: "Kleine Helfer für Branch-Seiten, Status und Logs."
+    odoosh_enhancements_desc: "Kleine Helfer für Branch-Seiten, Status und Logs"
   choices:
     color_none_hint: "Odoo entscheidet"
     color_system_hint: "Wie das System"
@@ -562,7 +550,7 @@ options:
     language_auto: Automatisch (Browser)
     language_desc: Wählen Sie die Erweiterungssprache
     print_options: Druckoptionen
-    print_options_desc: Dies ermöglicht es Ihnen, die Seite im PDF- oder HTML-Format zu drucken, ohne sie herunterzuladen
+    print_options_desc: "Einen Bericht als PDF oder HTML drucken, ohne ihn herunterzuladen"
     pdf: PDF
     html: HTML
     color_blind: Farbenblindheitsmodus aktivieren
@@ -578,9 +566,9 @@ options:
     odoo_version_badge: "Odoo-Version auf dem Erweiterungssymbol anzeigen"
     odoo_version_badge_desc: "Zeigt die Odoo-Version der aktuellen Seite als Badge auf dem Symbol in der Symbolleiste an"
     color_scheme: Standard-Farbschema
-    color_scheme_desc: Wählen Sie das Standard-Farbschema für Odoo 16 und höher.
-    color_scheme_warning: Diese Funktion ist experimentell und kann bei einigen Odoo-Versionen Probleme verursachen. Bei Problemen auf "Keine" zurücksetzen.
-    color_none: Keine (Standard)
+    color_scheme_desc: "Farbschema von Odoo 16 und höher"
+    color_scheme_warning: "Experimentell. Auf Keine zurücksetzen, wenn eine Seite falsch aussieht."
+    color_none: "Keine"
     color_none_tooltip: "Keine: Odoo verwaltet es (Benutzerprofileinstellungen)"
     color_system: System
     color_system_tooltip: "System: folgt Ihrer Systemeinstellung"
@@ -600,8 +588,8 @@ options:
     debug_hint_detail: Ein einfacher Klick schaltet den Debug-Modus um, ein Doppelklick aktiviert den Asset-Debug und ein Dreifachklick aktiviert den Test-Asset-Debug.
     manage_ignored_paths: Ignorierte Pfade verwalten
     manage_ignored_paths_hint: Öffnen Sie die Liste der Seiten, auf denen der Debug-Modus nicht erzwungen werden soll.
-    technical_sidebar: Technische Seitenleiste aktivieren
-    technical_sidebar_desc: Aktiviert eine erweiterte technische Seitenleiste mit umfassenden Feld- und Systeminformationen
+    technical_sidebar: "Technische Seitenleiste"
+    technical_sidebar_desc: "Felder, Buttons und Datensatzdetails neben dem Formular"
     sidebar_position: Position der Seitenleiste
     left: Links
     right: Rechts
@@ -656,8 +644,8 @@ popup:
   search_label: "Projekte suchen"
   open_sh: "Odoo.sh-Projekte öffnen"
   open_runbot: "Runbot öffnen"
-  title: "Deine Projekte"
-  search_placeholder: "Projekt suchen…"
+  title: "Projekte"
+  search_placeholder: "Projekt suchen"
   no_match: "Kein Treffer"
   no_match_hint: "Versuche einen anderen Projektnamen."
   results_count_one: "1 Projekt"
@@ -677,12 +665,10 @@ popup:
 update:
   error: Fehler aufgetreten
   title: Odoo Toolbox
-  default_desc: Odoo Toolbox wurde mit neuen Funktionen und Verbesserungen aktualisiert.
-  only_significant: Diese Benachrichtigung erscheint nur für bedeutende Updates, die hervorgehoben werden sollen.
   how_to_activate: Wie zu aktivieren
   whats_new: Was ist neu
   open_settings: Einstellungen öffnen
-  changelog: Changelog
+  changelog: "Vollständiges Changelog"
   github: GitHub
 
 technical_list:
@@ -696,25 +682,23 @@ technical_list:
     readonly_only: Schreibgeschützte
     fields_only: Felder
     buttons_only: Buttons
-    title: Odoo Toolbox
     exit_selection: Auswahlmodus verlassen
     select_element: Element auswählen
     close: Panel schließen
-    fields_list: Feldliste
-    buttons_list: Button-Liste
+    fields_list: "Felder"
+    buttons_list: "Buttons"
     no_match: Keine Elemente entsprechen Ihren Filtern
     no_fields: Keine technischen Felder oder Buttons in dieser Ansicht gefunden
     click_element_detail: Klicken Sie auf ein Element auf der Seite, um dessen Details zu sehen
     selected_field: Ausgewähltes Feld
     selected_button: Ausgewählter Button
-    hover_hint: Darüberfahren, um in der Ansicht hervorzuheben
+    hover_hint: "Zum Hervorheben darüberfahren"
     website_info: Website-Informationen
     click_to_copy: Werte anklicken zum Kopieren
     fields_found: Felder
     buttons_found: Buttons
-    found: gefunden
-    reset_filters: Filter zurücksetzen
-    visible_count: "$1 / $2 sichtbar"
+    reset_filters: "Zurücksetzen"
+    visible_count: "$1 von $2 angezeigt"
     all_kinds: "Alle"
     kind_label: "Elementart"
     filter_chips_label: "Filter"
@@ -759,23 +743,22 @@ technical_list:
     compute: Berechnung
     related: Verknüpft
     store: Gespeichert
+    value: Wert
+    record_count: "$1 $2-Datensatz(e)"
     model: Modell
-    conditional_hint: "* zeigt bedingtes Verhalten basierend auf dem Feldzustand an"
     widget: Widget
     relation: Relation
     domain: Domain
     context: Kontext
     selection: Auswahl
-    required_condition: Pflichtbedingung
-    readonly_condition: Schreibgeschützt-Bedingung
-    invisible_condition: Unsichtbar-Bedingung
-    hide_value: Wert ausblenden
-    show_value: Wert anzeigen
+    required_condition: Pflicht wenn
+    readonly_condition: Schreibgeschützt wenn
+    invisible_condition: Unsichtbar wenn
   field_details:
     title: "Felddetails - $1"
     loading: Felddetails werden geladen...
     not_found: Feld nicht gefunden
-    more_details: Mehr Details
+    more_details: Details
     name: Name
     label: Beschriftung
     type: Typ
@@ -805,13 +788,12 @@ technical_list:
   button_item:
     copy_hint: Klicken Sie, um den Button-Namen zu kopieren
     string: String
-    invisible_condition: Unsichtbar-Bedingung
+    invisible_condition: Unsichtbar wenn
     context: Kontext
     confirm: Bestätigen
     help: Hilfe
     icon: Symbol
     hotkey: "Tastenkürzel:"
-    conditional_hint: "* zeigt bedingtes Verhalten basierend auf dem Button-Zustand an"
   model_actions:
     view_fields: Modellfelder anzeigen (ir.model.fields)
     view_server_actions: Server-Aktionen anzeigen (ir.actions.server)
@@ -875,14 +857,14 @@ technical_list:
     no_arch: Kein XML verfügbar
     copy_arch: XML kopieren
   database_info:
-    title: Datenbankinformationen
+    title: "Datenbank"
     version: Version
     database: Datenbank
     server_info: Serverinfo
     language: Sprache
     debug_mode: Debug-Modus
   record_info:
-    title: Datensatzinformationen
+    title: "Datensatz"
     model: Modell
     record_id: Datensatz-ID
     view_type: Ansichtstyp

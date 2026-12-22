@@ -1,25 +1,28 @@
-import { InformationCircleIcon } from "@hugeicons/core-free-icons";
 import { For, Show, type JSX } from "solid-js";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cx } from "@/components/ui/cx";
 import { HugeiconsIcon, type IconData } from "@/components/ui/hugeicons-icon";
 import { isDynamicCondition } from "@/utils/field-utils";
 import { t } from "@/utils/i18n-page";
 
+import { entryText } from "../entry-text";
 import { useSidebar } from "../sidebar-store";
 import type { ElementTarget, HiddenReason, Modifier } from "../types";
 
-interface TechnicalCardProps {
-  /** Page element(s) highlighted while the card is hovered. */
+interface TechnicalRowProps {
+  /** Page element(s) highlighted while the row is hovered. */
   target: ElementTarget;
-  /** Card of the element picked in selection mode. */
   selected?: boolean;
-  children: JSX.Element;
+  name: JSX.Element;
+  hasFlags: boolean;
+  flags?: JSX.Element;
+  type: string;
+  actions?: JSX.Element;
+  children?: JSX.Element;
 }
 
-export const TechnicalCard = (props: TechnicalCardProps) => {
+export const TechnicalRow = (props: TechnicalRowProps) => {
   const sidebar = useSidebar();
 
   return (
@@ -27,89 +30,78 @@ export const TechnicalCard = (props: TechnicalCardProps) => {
       onMouseEnter={() => sidebar.highlight(props.target)}
       onMouseLeave={sidebar.clearHighlight}
       class={cx(
-        "rounded-box border border-solid px-3 py-2.5 transition-[border-color,box-shadow,background-color] duration-150 ease-theme",
+        "rounded-box border border-solid bg-surface px-3 py-2 transition-colors duration-150 ease-theme",
         props.selected
-          ? "border-accent bg-accent-soft/40 shadow-raised"
-          : "border-line bg-surface hover:border-primary/40 hover:shadow-raised",
+          ? "border-accent"
+          : "border-line focus-within:border-line-strong hover:border-line-strong",
       )}
     >
+      <div class="flex min-h-6 items-center gap-2">
+        <div class="min-w-0 flex-1">{props.name}</div>
+        <span class="max-w-[40%] shrink-0 truncate font-mono text-ui text-ink-3" title={props.type}>
+          {props.type.toLowerCase()}
+        </span>
+      </div>
+      <Show when={props.hasFlags}>
+        <div class="mt-1.5">{props.flags}</div>
+      </Show>
       {props.children}
+      <Show when={props.actions}>
+        <div class="mt-2 flex flex-wrap items-center gap-1.5 border-t border-solid border-line-soft pt-2">
+          {props.actions}
+        </div>
+      </Show>
     </div>
   );
 };
 
-export type TechnicalBadgeTone =
-  | "neutral"
-  | "primary"
-  | "accent"
-  | "info"
-  | "success"
-  | "warning"
-  | "error";
+export type TechnicalBadgeTone = "neutral" | "primary" | "success" | "warning";
+
+const BADGE_TONES: Record<TechnicalBadgeTone, string> = {
+  neutral: "border-line text-ink-2",
+  primary: "border-transparent bg-primary-soft text-primary-strong",
+  success: "border-transparent bg-success-soft text-success-ink",
+  warning: "border-transparent bg-warning-soft text-warning-ink",
+};
 
 interface TechnicalBadgeProps {
   tone?: TechnicalBadgeTone;
   title?: string;
-  class?: string;
   children: JSX.Element;
 }
 
-export const TechnicalBadge = (props: TechnicalBadgeProps) => {
-  const tone = () => props.tone ?? "neutral";
-
-  return (
-    <Badge
-      size="xs"
-      variant="soft"
-      color={tone()}
-      class={cx(
-        "h-auto max-w-full min-w-0 px-1.5 py-px text-small/4 tracking-wider uppercase",
-        props.class,
-      )}
-      title={props.title}
-    >
-      <span class="truncate">{props.children}</span>
-    </Badge>
-  );
-};
-
-export const ConditionalHint = (props: { children: JSX.Element }) => (
-  <div class="mt-2 flex items-center gap-1.5 rounded-sm bg-surface-inset px-2 py-1 text-ui text-ink-3">
-    <HugeiconsIcon
-      icon={InformationCircleIcon}
-      size={12}
-      strokeWidth={1.6}
-      class="shrink-0 text-accent"
-    />
-    <span>{props.children}</span>
-  </div>
+export const TechnicalBadge = (props: TechnicalBadgeProps) => (
+  <span
+    class={cx(
+      "max-w-full min-w-0 truncate rounded-tight border border-solid px-1.5 text-ui",
+      BADGE_TONES[props.tone ?? "neutral"],
+    )}
+    title={props.title}
+  >
+    {props.children}
+  </span>
 );
 
-export interface DebugInfoEntry {
-  key: string;
+export interface TechnicalEntry {
   label: string;
   value: unknown;
-  serialize?: boolean;
-  condition?: () => boolean;
 }
 
-export const DebugInfoList = (props: { items: DebugInfoEntry[] }) => {
-  const visibleItems = () =>
-    props.items.filter((item) => (item.condition ? item.condition() : item.value));
+export const TechnicalEntries = (props: { items: TechnicalEntry[] }) => {
+  const entries = () =>
+    props.items
+      .map((item) => ({ label: item.label, text: entryText(item.value) }))
+      .filter((entry) => entry.text);
 
   return (
-    <Show when={visibleItems().length > 0}>
-      <dl class="mt-2.5 space-y-1.5 border-t border-solid border-line-soft pt-2.5 text-xs">
-        <For each={visibleItems()}>
-          {(item) => (
-            <div class="flex items-start justify-between gap-4">
-              <dt class="text-nowrap text-ink-3">{item.label}</dt>
-              <dd class="m-0 min-w-0">
-                <code class="block max-h-15 max-w-55 overflow-y-auto text-end text-ui wrap-break-word text-ink-2">
-                  {item.serialize ? JSON.stringify(item.value) : String(item.value)}
-                </code>
-              </dd>
-            </div>
+    <Show when={entries().length > 0}>
+      <dl class="m-0 mt-2 grid grid-cols-[minmax(4.75rem,max-content)_minmax(0,1fr)] gap-x-2.5 gap-y-1 border-t border-solid border-line-soft pt-2 text-ui">
+        <For each={entries()}>
+          {(entry) => (
+            <>
+              <dt class="py-0.5 text-ink-3">{entry.label}</dt>
+              <dd class="ot-value m-0">{entry.text}</dd>
+            </>
           )}
         </For>
       </dl>
@@ -117,31 +109,17 @@ export const DebugInfoList = (props: { items: DebugInfoEntry[] }) => {
   );
 };
 
-export const CardActions = (props: { children: JSX.Element }) => (
-  <div class="mt-2.5 flex flex-wrap items-center gap-1 border-t border-solid border-line-soft pt-2">
-    {props.children}
-  </div>
-);
-
-interface CardActionProps {
-  icon: IconData;
-  label: string;
-  onClick: (event: MouseEvent) => void;
-  pressed?: boolean;
-}
-
-export const CardAction = (props: CardActionProps) => (
+export const CardAction = (props: { icon: IconData; label: string; onClick: () => void }) => (
   <Button
     variant="ghost"
     size="xs"
-    class="h-control-sm gap-1 px-1.5 text-ui font-normal text-ink-3"
-    aria-pressed={props.pressed}
-    onClick={(event) => {
+    class="h-control-sm min-h-7 gap-1.5 border-line px-2.5 text-ui font-normal text-ink-2"
+    onClick={(event: MouseEvent) => {
       event.stopPropagation();
-      props.onClick(event);
+      props.onClick();
     }}
   >
-    <HugeiconsIcon icon={props.icon} size={12} strokeWidth={1.6} />
+    <HugeiconsIcon icon={props.icon} size={14} strokeWidth={1.6} />
     {props.label}
   </Button>
 );

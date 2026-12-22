@@ -80,7 +80,7 @@ Components only use:
   `text-topbar-muted`, `border-topbar-line`, `font-display`, `font-mono`,
   `shadow-raised|card|overlay|pop`, `ease-theme`.
 
-- type scale: `text-micro` (8px in odoo-native), `text-caption`, `text-meta`, `text-small`,
+- type scale (11px floor in every theme): `text-micro`, `text-caption`, `text-meta`, `text-small`,
   `text-note`, `text-ui`, `text-label`, `text-body`, `text-title`, `text-heading`,
   `text-headline`, `text-display-sm`, `text-display` (the larger steps carry their line height);
   radii: `rounded-field|box|selector` (DaisyUI), `rounded-tight`, `rounded-panel`.

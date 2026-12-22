@@ -2,7 +2,7 @@ import { CloudIcon, KeyboardIcon, PaintBoardIcon, Wrench01Icon } from "@hugeicon
 
 import type { IconData } from "@/components/ui/hugeicons-icon";
 import { AccessibilityOption, UiThemeOption } from "@/screens/options/appearance-options";
-import type { OptionTone, SettingCard } from "@/screens/options/components/option-card";
+import type { SettingCard } from "@/screens/options/components/option-card";
 import {
   InterfaceDetailsOption,
   OdooShEnhancementsOption,
@@ -16,7 +16,6 @@ import { TechnicalListOption } from "@/screens/options/technical-list";
 export interface SettingsSectionDef {
   id: string;
   icon: IconData;
-  tone: OptionTone;
   /** Translation keys of the title (sidebar, breadcrumb, header) and description. */
   label: string;
   description: string;
@@ -33,7 +32,6 @@ export const SETTINGS_SECTIONS = [
   {
     id: "odoo-options",
     icon: Wrench01Icon,
-    tone: "primary",
     label: "options.sidebar.odoo",
     description: "options.sections.odoo_desc",
     columns: [[PrintOption, TechnicalListOption], [DefaultColorSchemeOption]],
@@ -42,7 +40,6 @@ export const SETTINGS_SECTIONS = [
   {
     id: "odoosh-options",
     icon: CloudIcon,
-    tone: "accent",
     label: "options.sidebar.odoo_sh",
     description: "options.sections.odoosh_desc",
     keywords: "odoo.sh sh",
@@ -51,7 +48,6 @@ export const SETTINGS_SECTIONS = [
   {
     id: "appearance-options",
     icon: PaintBoardIcon,
-    tone: "warning",
     label: "options.sidebar.appearance",
     description: "options.sections.appearance_desc",
     keywords: "theme accessibility appearance",
@@ -60,7 +56,6 @@ export const SETTINGS_SECTIONS = [
   {
     id: "shortcuts-options",
     icon: KeyboardIcon,
-    tone: "primary",
     label: "options.sidebar.shortcuts",
     description: "options.sections.shortcuts_desc",
     keywords: "keyboard shortcut hotkey",

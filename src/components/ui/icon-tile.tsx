@@ -11,10 +11,6 @@ export type IconTileTone =
   | "error"
   | "neutral";
 
-/**
- * Tinted square holding an icon (section headers, option cards, empty states)
- * (`.ot-icon-tile`). Sizes derive from the theme hit target.
- */
 export const IconTile = (props: {
   tone?: IconTileTone;
   size?: "md" | "lg" | "xl";

@@ -11,7 +11,7 @@ interface ErrorDisplayProps {
 
 const ErrorSection = (props: { title: string; children: JSX.Element }) => (
   <div class="mb-4 last:mb-0">
-    <h5 class="mb-2 text-ui font-semibold tracking-wide text-error-ink uppercase">{props.title}</h5>
+    <h5 class="mb-2 text-ui font-semibold text-error-ink">{props.title}</h5>
     {props.children}
   </div>
 );

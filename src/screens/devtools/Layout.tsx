@@ -22,14 +22,16 @@ const extensionVersion = () => {
 };
 
 const StatusFooter = () => (
-  <footer class="flex min-h-6.5 shrink-0 items-center gap-2 border-t border-line bg-surface px-3 font-mono text-caption text-ink-3">
-    <StatusDot tone="success" pulse size="caption" class="shrink-0 text-ink-2">
-      <Show when={odooVersionSignal()}>Odoo {odooVersionSignal()} </Show>
-      {t("devtools.layout.connected")}
+  <footer class="flex min-h-6.5 shrink-0 items-center gap-3 border-t border-line bg-surface px-3 text-caption text-ink-3">
+    <StatusDot tone="success" size="caption" class="shrink-0 text-ink-2">
+      <Show when={odooVersionSignal()} fallback={t("devtools.layout.connected")}>
+        Odoo {odooVersionSignal()}
+        <span class="sr-only"> {t("devtools.layout.connected")}</span>
+      </Show>
     </StatusDot>
     <Show when={databaseSignal()}>
-      <span class="flex min-w-0 items-center gap-0.5">
-        <span aria-hidden="true">·</span> {t("devtools.layout.database")}
+      <span class="flex min-w-0 items-center font-mono">
+        <span class="sr-only">{t("devtools.layout.database")}</span>
         <CopyableText
           variant="subtle"
           value={databaseSignal()!}
@@ -37,7 +39,9 @@ const StatusFooter = () => (
         />
       </span>
     </Show>
-    <span class="ms-auto shrink-0 truncate">Odoo Toolbox · v{extensionVersion()}</span>
+    <span class="ms-auto shrink-0 truncate">
+      Odoo Toolbox <span class="font-mono">{extensionVersion()}</span>
+    </span>
   </footer>
 );
 

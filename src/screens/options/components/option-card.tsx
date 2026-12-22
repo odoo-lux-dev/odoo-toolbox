@@ -3,15 +3,12 @@ import { For, Show, type Component, type JSX } from "solid-js";
 
 import { cx } from "@/components/ui/cx";
 import { HugeiconsIcon, type IconData } from "@/components/ui/hugeicons-icon";
-import { IconTile as BaseIconTile } from "@/components/ui/icon-tile";
 import { Toggle } from "@/components/ui/toggle";
 import { InfoTooltip } from "@/components/ui/tooltip";
 import { useSettings } from "@/hooks/use-settings";
 import { t } from "@/services/i18n-service";
 import { settingsService } from "@/services/settings-service";
 import type { BooleanSettingKey, SettingKey, StoredSettings } from "@/types";
-
-export type OptionTone = "primary" | "accent" | "warning";
 
 /**
  * A switch bound to a setting: `on`/`off` are the stored values of the two
@@ -52,18 +49,16 @@ export interface SettingCard {
   Component: Component;
 }
 
-/** Rounded icon tile used by section and option headers. */
-export const IconTile = (props: { icon: IconData; tone?: OptionTone; size?: "md" | "lg" }) => (
-  <BaseIconTile tone={props.tone} size={props.size}>
+export const HeaderIcon = (props: { icon: IconData; size?: "md" | "lg" }) => (
+  <span class="flex flex-none text-ink-3" aria-hidden="true">
     <HugeiconsIcon icon={props.icon} size={props.size === "lg" ? 18 : 16} strokeWidth={1.8} />
-  </BaseIconTile>
+  </span>
 );
 
 interface OptionCardProps {
   card: SettingCard;
   description?: JSX.Element;
   icon?: IconData;
-  tone?: OptionTone;
   /** Help content behind the info button (long explanations, lists). */
   info?: JSX.Element;
   /** Control displayed at the end of the header (toggle, badge...). */
@@ -84,13 +79,17 @@ export const OptionCard = (props: OptionCardProps) => (
     class={cx("ot-card gap-3.5 p-3 sm:p-4.5", props.wide ? "md:col-span-2" : undefined)}
   >
     <header class="flex items-start gap-2.5">
-      <Show when={props.icon}>{(icon) => <IconTile icon={icon()} tone={props.tone} />}</Show>
+      <Show when={props.icon}>
+        {(icon) => (
+          <span class="mt-0.5">
+            <HeaderIcon icon={icon()} />
+          </span>
+        )}
+      </Show>
       <div class="min-w-0 flex-1">
-        <h3 class="font-display text-title/tight font-semibold tracking-tight">
-          {t(props.card.title)}
-        </h3>
+        <h3 class="font-display text-title/tight font-medium">{t(props.card.title)}</h3>
         <Show when={props.description}>
-          <p class="mt-0.75 text-label/normal text-pretty text-ink-2">{props.description}</p>
+          <p class="mt-0.75 text-label/normal text-pretty text-ink-3">{props.description}</p>
         </Show>
       </div>
       <Show when={props.action || props.info}>
@@ -101,15 +100,9 @@ export const OptionCard = (props: OptionCardProps) => (
           {/* Help always ends the header, whatever the control before it */}
           <Show when={props.info}>
             <InfoTooltip
+              label={t("options.shell.more_info")}
               content={props.info}
-              icon={
-                <HugeiconsIcon
-                  icon={InformationCircleIcon}
-                  size={14}
-                  strokeWidth={1.8}
-                  aria-label={t("options.shell.more_info")}
-                />
-              }
+              icon={<HugeiconsIcon icon={InformationCircleIcon} size={14} strokeWidth={1.8} />}
             />
           </Show>
         </div>
@@ -168,7 +161,7 @@ export const SettingToggleRow = (props: { setting: SettingSwitch }) => (
  */
 const SwitchLabel = (props: { setting: SettingSwitch }) => (
   <label for={`${props.setting.id}-toggle`} class="flex min-w-0 cursor-pointer flex-col gap-0.5">
-    <span class="text-label font-semibold text-ink">{t(props.setting.label)}</span>
+    <span class="text-label font-medium text-ink">{t(props.setting.label)}</span>
     <span class="text-note/snug text-pretty text-ink-3">{t(`${props.setting.label}_desc`)}</span>
   </label>
 );
@@ -195,7 +188,7 @@ export const SwitchesCard = (props: { card: SettingCard; description: string }) 
     class="ot-card gap-4 p-3 sm:p-4.5 md:col-span-2"
   >
     <header class="flex flex-col gap-1 border-b border-line-soft pb-3 md:flex-row md:items-baseline md:justify-between md:gap-6">
-      <h3 class="font-display text-title font-semibold tracking-tight">{t(props.card.title)}</h3>
+      <h3 class="font-display text-title font-medium">{t(props.card.title)}</h3>
       <p class="text-note text-ink-3 md:text-end">{t(props.description)}</p>
     </header>
     <div class="grid grid-cols-1 md:grid-cols-2 md:gap-y-4">

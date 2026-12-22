@@ -98,13 +98,13 @@
   --ot-ease: cubic-bezier(0.4, 0, 0.2, 1);
 
   /* Type scale: a step above odoo-native, closer to the original Tailwind sizes */
-  --ot-text-micro: calc(8.5px * var(--ot-text-scale));
-  --ot-text-caption: calc(9.5px * var(--ot-text-scale));
-  --ot-text-meta: calc(10.5px * var(--ot-text-scale));
-  --ot-text-small: calc(11px * var(--ot-text-scale));
-  --ot-text-note: calc(11.5px * var(--ot-text-scale));
-  --ot-text-ui: calc(12px * var(--ot-text-scale));
-  --ot-text-label: calc(12.5px * var(--ot-text-scale));
+  --ot-text-micro: calc(11px * var(--ot-text-scale));
+  --ot-text-caption: calc(11px * var(--ot-text-scale));
+  --ot-text-meta: calc(11.5px * var(--ot-text-scale));
+  --ot-text-small: calc(12px * var(--ot-text-scale));
+  --ot-text-note: calc(12px * var(--ot-text-scale));
+  --ot-text-ui: calc(12.5px * var(--ot-text-scale));
+  --ot-text-label: calc(13px * var(--ot-text-scale));
   --ot-text-body: calc(13.5px * var(--ot-text-scale));
   --ot-text-title: calc(14.5px * var(--ot-text-scale));
   --ot-text-heading: calc(16px * var(--ot-text-scale));

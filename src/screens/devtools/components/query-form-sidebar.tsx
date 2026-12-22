@@ -25,9 +25,9 @@ interface QueryFormSidebarProps {
   /** Rail title (the tab name) and the RPC method it builds. */
   title: string;
   method: string;
-  methodTone?: "primary" | "warning" | "error" | "neutral";
+  dangerousMethod?: boolean;
   /** Record ids input, or `false` to hide it. */
-  recordIds: { help: string; required?: boolean } | false;
+  recordIds: { required?: boolean } | false;
   showFieldsSection?: boolean;
   showDomainSection?: boolean;
   showLimitOffsetSection?: boolean;
@@ -143,9 +143,8 @@ export const QueryFormSidebar = (props: QueryFormSidebarProps) => {
 
   return (
     <Rail
-      eyebrow={t("devtools.sidebar.query_builder")}
       title={props.title}
-      headerEnd={<MethodBadge tone={props.methodTone}>{props.method}</MethodBadge>}
+      headerEnd={<MethodBadge danger={props.dangerousMethod}>{props.method}</MethodBadge>}
       footer={
         <QueryRailFooter
           action={props.primaryAction}
@@ -175,7 +174,6 @@ export const QueryFormSidebar = (props: QueryFormSidebarProps) => {
             label={t("devtools.sidebar.record_ids")}
             required={recordIds().required ?? false}
             meta={recordIds().required ? undefined : t("devtools.sidebar.optional")}
-            helpText={recordIds().help}
           >
             <Input
               type="text"
@@ -201,9 +199,8 @@ export const QueryFormSidebar = (props: QueryFormSidebarProps) => {
       <Show when={props.showDomainSection}>
         <RailField
           label={t("devtools.sidebar.domain")}
-          meta="JSON · Python"
+          meta={t("devtools.sidebar.domain_syntax")}
           metaAction={<DomainHelpButton />}
-          helpText={t("devtools.sidebar.domain_help")}
         >
           <DomainEditor placeholder={t("devtools.sidebar.domain_placeholder")} />
         </RailField>

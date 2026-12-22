@@ -10,7 +10,7 @@ export const SearchTab = () => (
       <QueryFormSidebar
         title={t("devtools.nav.search")}
         method="search_read"
-        recordIds={{ help: t("devtools.sidebar.record_ids_search_help") }}
+        recordIds={{}}
         showFieldsSection
         showDomainSection
         showLimitOffsetSection

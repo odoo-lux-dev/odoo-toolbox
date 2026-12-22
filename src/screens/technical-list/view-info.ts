@@ -1,9 +1,36 @@
 import { getModelFields, readFieldValues } from "@/services/content-script-rpc-service";
+import { t } from "@/utils/i18n-page";
 
 import { readControllerInfo, readViewArch } from "./page-info";
 import type { ButtonInfo, ControllerInfo, FieldInfo, ViewInfo } from "./types";
-import { buildOutsideFields, readHiddenElements } from "./view-arch";
-import { readWebsiteInfo, scanElements } from "./view-scanner";
+import { buildOutsideFields, readHiddenElements, readX2many, type ViewArch } from "./view-arch";
+import {
+  readPickedElement,
+  readWebsiteInfo,
+  scanElements,
+  type PickedElement,
+} from "./view-scanner";
+
+const withX2manyValue = (field: FieldInfo, arch: ViewArch | null): FieldInfo => {
+  const x2many = arch && readX2many(arch, field.name);
+  if (!x2many) return field;
+  const value = t("technical_list.field_item.record_count", [
+    String(x2many.count),
+    x2many.relation,
+  ]);
+  return { ...field, value };
+};
+
+export const readPickedInfo = (element: Element): PickedElement | null => {
+  const picked = readPickedElement(element);
+  if (!picked || !("field" in picked)) return picked;
+  const { currentModel, viewType } = readControllerInfo();
+  const isInMainRecord =
+    viewType === "form" && !element.parentElement?.closest(".o_field_widget, .modal");
+  return isInMainRecord
+    ? { field: withX2manyValue(picked.field, readViewArch(currentModel)) }
+    : picked;
+};
 
 export const readViewInfo = (): ViewInfo => {
   const controllerInfo = readControllerInfo();
@@ -25,7 +52,7 @@ export const readViewInfo = (): ViewInfo => {
   return {
     ...controllerInfo,
     technicalFields: scanned.technicalFields.map((field) =>
-      withCondition(field, conditions?.fields.get(field.name)),
+      withX2manyValue(withCondition(field, conditions?.fields.get(field.name)), arch),
     ),
     technicalButtons: scanned.technicalButtons.map((button) =>
       withCondition(button, conditions?.buttons.get(`${button.type}:${button.name}`)),

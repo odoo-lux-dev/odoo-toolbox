@@ -78,7 +78,6 @@ devtools:
     on_odoo_instance: U bevindt zich op een Odoo instantie
     inside_backend: U bevindt zich in de Odoo backend (en niet op de website)
   sidebar:
-    query_builder: "Querybouwer"
     optional: "optioneel"
     model: Model
     model_fetch_error: Modellen konden niet worden opgehaald. Voer uw modelnaam handmatig in.
@@ -88,14 +87,12 @@ devtools:
     fields: Velden
     fields_placeholder: Alle velden
     domain: Domein
-    domain_help: "Filtervoorwaarden in Odoo domein formaat, in JSON- of Python-syntaxis."
     domain_placeholder: '["field", "=", "value"]'
     limit: Limiet
     limit_placeholder: "80"
     offset: Offset
     offset_placeholder: "0"
     context: Context
-    context_help: Aanvullende context voor RPC aanroepen in JSON formaat.
     context_placeholder: '{ "lang": "fr_BE" }'
     set_default_context: Standaard context instellen
     order_by: Sorteren op
@@ -105,11 +102,10 @@ devtools:
     execute_query: Query uitvoeren
     get_current: Huidige ophalen
     get_current_hint: Informatie van de huidige pagina ophalen
-    record_ids_search_help: Komma-gescheiden IDs of array. Leeg voor alle records.
+    domain_syntax: "JSON of Python"
   write:
     title: Gegevens bijwerken (JSON formaat)
-    warning: "Waarschuwing: Gegevenswijziging"
-    warning_desc: Schrijfbewerkingen wijzigen de geselecteerde records permanent. Controleer de gegevens en doelrecords voordat u uitvoert.
+    warning_desc: "Schrijven wijzigt de geselecteerde records definitief"
     format_json: JSON formatteren
     placeholder: |
       Voer de bij te werken gegevens in JSON formaat in, bijv.:
@@ -120,7 +116,6 @@ devtools:
       }
     updating: Bijwerken...
     update_records: Records bijwerken
-    record_ids_help: Komma-gescheiden IDs of JSON array van records om bij te werken.
     load_records: Records laden
     confirm_title: Schrijfbewerking uitvoeren
     confirm_message: Weet u zeker dat u $1 record(s) wilt bijwerken? Deze actie wijzigt de geselecteerde records permanent.
@@ -135,8 +130,7 @@ devtools:
     result_many_suffix: records worden bijgewerkt
   create:
     title: Recordgegevens (JSON formaat)
-    warning: "Waarschuwing: Databasewijziging"
-    warning_desc: Het aanmaken van een record voegt permanent nieuwe gegevens toe aan uw Odoo database. Controleer uw invoer voordat u verdergaat.
+    warning_desc: "Aanmaken voegt een nieuw record toe aan de database"
     placeholder: |
       Voer de gegevens voor het nieuwe record in JSON formaat in, bijv.:
       {
@@ -157,11 +151,9 @@ devtools:
   call_method:
     title: Aan te roepen methode
     placeholder: action_confirm
-    warning: "Waarschuwing: Onomkeerbare bewerking"
-    warning_desc: Controleer model, records en methode zorgvuldig voordat u uitvoert. Wijzigingen zijn permanent en kunnen niet ongedaan worden gemaakt.
+    warning_desc: "De methode draait op de geselecteerde records en de wijzigingen kunnen definitief zijn"
     executing: Uitvoeren...
     call_method: Methode aanroepen
-    record_ids_help: Komma-gescheiden IDs of JSON array van records waarop de methode wordt aangeroepen.
     load_records: Records laden
     confirm_title: Methode aanroepen
     confirm_message: Weet u zeker dat u methode "$1" wilt aanroepen op $2 record(s)? Deze actie kan de gegevens wijzigen.
@@ -170,9 +162,7 @@ devtools:
     failed: Methode-aanroep mislukt
     failed_detail: "Methode-aanroep mislukt: $1"
   unlink:
-    warning: "Waarschuwing: Vernietigende bewerkingen"
-    warning_desc: Deze bewerkingen wijzigen of verwijderen records permanent. Archiveringsbewerkingen zijn omkeerbaar, maar verwijderbewerkingen kunnen niet ongedaan worden gemaakt.
-    record_ids_help: Komma-gescheiden IDs of JSON array van records om te verwijderen/archiveren.
+    warning_desc: "Verwijderen is definitief, archiveren niet"
     load_records: Records laden
     archive:
       archiving: Archiveren...
@@ -229,7 +219,6 @@ devtools:
     remove_confirm_desc: Weet u zeker dat u deze actie uit de geschiedenis wilt verwijderen? Dit kan niet ongedaan worden gemaakt.
     parameters: "Parameters:"
     filters:
-      title: Filters
       all_actions: Alle acties
       search: Zoeken
       write: Schrijven
@@ -270,7 +259,7 @@ devtools:
     common_operators: "Veelgebruikte operatoren: "
     loading_domains: Domeinen laden...
     manage_domains: Domeinen beheren
-    no_domain: Geen snel domein beschikbaar
+    no_domain: "Geen snelle domeinen"
     show_more: $1 extra domeinen tonen
     manager_title: Snel Domein Beheerder
     add_domain: Domein toevoegen
@@ -286,6 +275,7 @@ devtools:
     use_hint: Dit domein gebruiken
     edit_hint: Domein bewerken
     delete_hint: Domein verwijderen
+    manage: "Beheren"
   result_viewer:
     records: "Records"
     context_menu_hint: "Klik met de rechtermuisknop op een cel voor veldacties"
@@ -345,7 +335,7 @@ devtools:
     page_of: Pagina $1 van $2
     records_range: "$1-$2 / $3 record(s)"
     records_found: $1 record(s) gevonden
-    records_fields_found: "$1 record(s) · $2 veld(en) gevonden"
+    records_fields_found: "$1 record(s) · $2 veld(en)"
   field_rendering:
     loading_relational: Relationele gegevens laden...
     error_prefix: "Fout: "
@@ -441,18 +431,16 @@ options:
     backup_title: "Configuratie"
     backup_desc: "Je instellingen exporteren of herstellen"
   search:
-    settings_placeholder: "Instellingen zoeken…"
-    favorites_placeholder: "Favorieten zoeken…"
+    settings_placeholder: "Instellingen zoeken"
+    favorites_placeholder: "Favorieten zoeken"
     no_settings_title: "Geen instelling gevonden"
     no_settings_desc: "Niets komt overeen met “$1”. Probeer een ander woord."
     no_favorites_title: "Geen favoriet gevonden"
     no_favorites_desc: "Niets komt overeen met “$1”. Probeer een andere projectnaam."
     clear: "Zoekopdracht wissen"
   page:
-    settings_eyebrow: "Extensievoorkeuren"
     settings_title: "Instellingen"
-    settings_desc: "Bepaal hoe Odoo Toolbox zich gedraagt. Schakelaars worden direct opgeslagen; tekstvelden sla je expliciet op."
-    favorites_eyebrow: "Odoo.sh-werkruimte"
+    settings_desc: "Schakelaars werken direct. Tekstvelden hebben een eigen knop Opslaan."
     favorites_title: "Favorieten"
     favorites_desc: "Markeer projecten met een ster op Odoo.sh en orden, hernoem en koppel hier een taaklink."
     favorites_count_one: "1 project"
@@ -460,13 +448,13 @@ options:
     open_odoo_sh: "Odoo.sh openen"
   sections:
     appearance_desc: "Thema en toegankelijkheid van de extensiepagina's"
-    odoo_desc: "Backendhulpmiddelen en ontwikkelaarstools."
-    odoosh_desc: "Branchlinks, toegankelijkheid en logtools."
-    shortcuts_desc: "Sneltoetsen voor de opdrachten van de extensie."
+    odoo_desc: "Backendhulpmiddelen en ontwikkelaarstools"
+    odoosh_desc: "Branchlinks, toegankelijkheid en logtools"
+    shortcuts_desc: "Sneltoetsen voor de opdrachten van de extensie"
     interface_title: "Interfacedetails"
-    interface_desc: "Optionele weergavekeuzes die de werking van Odoo niet veranderen."
+    interface_desc: "Optionele weergavekeuzes die de werking van Odoo niet veranderen"
     odoosh_enhancements_title: "Odoo.sh-verbeteringen"
-    odoosh_enhancements_desc: "Kleine hulpmiddelen voor branchpagina's, statussen en logs."
+    odoosh_enhancements_desc: "Kleine hulpmiddelen voor branchpagina's, statussen en logs"
   choices:
     color_none_hint: "Odoo beslist"
     color_system_hint: "Volgt het systeem"
@@ -562,7 +550,7 @@ options:
     language_auto: Auto (browser)
     language_desc: Kies de taal van de extensie
     print_options: Printopties
-    print_options_desc: Hiermee kunt u de pagina afdrukken in PDF of HTML formaat zonder deze te downloaden
+    print_options_desc: "Een rapport als PDF of HTML afdrukken zonder het te downloaden"
     pdf: PDF
     html: HTML
     color_blind: Kleurenblindmodus inschakelen
@@ -578,9 +566,9 @@ options:
     odoo_version_badge: "Odoo-versie op het extensiepictogram tonen"
     odoo_version_badge_desc: "Toont de Odoo-versie van de huidige pagina als badge op het werkbalkpictogram"
     color_scheme: Standaard kleurenschema
-    color_scheme_desc: Kies het standaard kleurenschema voor Odoo 16 en hoger.
-    color_scheme_warning: Deze functie is experimenteel en kan problemen veroorzaken op sommige Odoo-versies. Bij problemen, terugzetten naar "Geen".
-    color_none: Geen (Standaard)
+    color_scheme_desc: "Kleurenschema van Odoo 16 en hoger"
+    color_scheme_warning: "Experimenteel. Zet terug op Geen als een pagina er verkeerd uitziet."
+    color_none: "Geen"
     color_none_tooltip: "Geen: laat Odoo het beheren (gebruikersprofielinstellingen)"
     color_system: Systeem
     color_system_tooltip: "Systeem: volgt uw systeemvoorkeur"
@@ -600,8 +588,8 @@ options:
     debug_hint_detail: Een enkele klik schakelt de debugmodus in/uit, een dubbele klik activeert assets debug, en een driedubbele klik activeert tests assets debug.
     manage_ignored_paths: Genegeerde paden beheren
     manage_ignored_paths_hint: Open de lijst van pagina's waar de debugmodus niet gedwongen mag worden.
-    technical_sidebar: Technische zijbalk inschakelen
-    technical_sidebar_desc: Schakel een geavanceerde technische zijbalk in met uitgebreide veld- en systeeminformatie
+    technical_sidebar: "Technische zijbalk"
+    technical_sidebar_desc: "Velden, knoppen en recorddetails naast het formulier"
     sidebar_position: Positie van zijbalk
     left: Links
     right: Rechts
@@ -656,8 +644,8 @@ popup:
   search_label: "Projecten zoeken"
   open_sh: "Odoo.sh-projecten openen"
   open_runbot: "Runbot openen"
-  title: "Jouw projecten"
-  search_placeholder: "Zoek een project…"
+  title: "Projecten"
+  search_placeholder: "Zoek een project"
   no_match: "Geen resultaat"
   no_match_hint: "Probeer een andere projectnaam."
   results_count_one: "1 project"
@@ -677,12 +665,10 @@ popup:
 update:
   error: Er is een fout opgetreden
   title: Odoo Toolbox
-  default_desc: Odoo Toolbox is bijgewerkt met nieuwe functies en verbeteringen.
-  only_significant: Deze melding verschijnt alleen voor belangrijke updates die de moeite waard zijn om te belichten.
   how_to_activate: Hoe te activeren
   whats_new: Wat is er nieuw
   open_settings: Instellingen openen
-  changelog: Changelog
+  changelog: "Volledige changelog"
   github: GitHub
 
 technical_list:
@@ -696,25 +682,23 @@ technical_list:
     readonly_only: Alleen-lezen
     fields_only: Velden
     buttons_only: Knoppen
-    title: Odoo Toolbox
     exit_selection: Selectiemodus verlaten
     select_element: Element selecteren
     close: Paneel sluiten
-    fields_list: Veldenlijst
-    buttons_list: Knoppenlijst
+    fields_list: "Velden"
+    buttons_list: "Knoppen"
     no_match: Geen elementen voldoen aan uw filters
     no_fields: Geen technische velden of knoppen gevonden in deze weergave
     click_element_detail: Klik op een element in de pagina om de details te bekijken
     selected_field: Geselecteerd veld
     selected_button: Geselecteerde knop
-    hover_hint: Zweef om te accentueren in weergave
+    hover_hint: "Beweeg eroverheen om te markeren"
     website_info: Website-informatie
     click_to_copy: Klik op waarden om te kopiëren
     fields_found: velden
     buttons_found: knoppen
-    found: gevonden
-    reset_filters: Filters resetten
-    visible_count: "$1 / $2 zichtbaar"
+    reset_filters: "Resetten"
+    visible_count: "$1 van $2 getoond"
     all_kinds: "Alles"
     kind_label: "Soort element"
     filter_chips_label: "Filters"
@@ -759,23 +743,22 @@ technical_list:
     compute: Berekenen
     related: Gerelateerd
     store: Opslaan
+    value: Waarde
+    record_count: "$1 $2-record(s)"
     model: Model
-    conditional_hint: "* geeft voorwaardelijk gedrag aan op basis van veldstatus"
     widget: Widget
     relation: Relatie
     domain: Domein
     context: Context
     selection: Selectie
-    required_condition: Vereiste voorwaarde
-    readonly_condition: Alleen-lezen voorwaarde
-    invisible_condition: Onzichtbaar-voorwaarde
-    hide_value: Waarde verbergen
-    show_value: Waarde tonen
+    required_condition: Verplicht als
+    readonly_condition: Alleen-lezen als
+    invisible_condition: Onzichtbaar als
   field_details:
     title: "Velddetails - $1"
     loading: Velddetails laden...
     not_found: Veld niet gevonden
-    more_details: Meer details
+    more_details: Details
     name: Naam
     label: Label
     type: Type
@@ -805,13 +788,12 @@ technical_list:
   button_item:
     copy_hint: Klik om knopnaam te kopiëren
     string: String
-    invisible_condition: Onzichtbaar-voorwaarde
+    invisible_condition: Onzichtbaar als
     context: Context
     confirm: Bevestigen
     help: Help
     icon: Icoon
     hotkey: "Sneltoets:"
-    conditional_hint: "* geeft voorwaardelijk gedrag aan op basis van knopstatus"
   model_actions:
     view_fields: Modelvelden bekijken (ir.model.fields)
     view_server_actions: Serveracties bekijken (ir.actions.server)
@@ -875,14 +857,14 @@ technical_list:
     no_arch: Geen XML beschikbaar
     copy_arch: XML kopiëren
   database_info:
-    title: Database-informatie
+    title: "Database"
     version: Versie
     database: Database
     server_info: Server-info
     language: Taal
     debug_mode: Debugmodus
   record_info:
-    title: Record-informatie
+    title: "Record"
     model: Model
     record_id: Record ID
     view_type: Weergavetype

@@ -3,8 +3,8 @@ import { createRoot, createSignal, onCleanup, onMount, Show } from "solid-js";
 
 import { Button } from "@/components/ui/button";
 import { HugeiconsIcon } from "@/components/ui/hugeicons-icon";
-import { IconTile } from "@/components/ui/icon-tile";
 import { StatusDot } from "@/components/ui/status";
+import { HeaderIcon } from "@/screens/options/components/option-card";
 import { syncState, type SyncState } from "@/screens/options/sync-state";
 import { configurationService } from "@/services/configuration-service";
 import { getLocale, t } from "@/services/i18n-service";
@@ -146,9 +146,7 @@ const SyncStatusLine = () => {
 export const BackupControls = () => (
   <div class="rounded-box border border-line bg-surface-2 p-2.5">
     <div class="flex items-center gap-2">
-      <IconTile>
-        <HugeiconsIcon icon={DatabaseIcon} size={15} strokeWidth={1.8} />
-      </IconTile>
+      <HeaderIcon icon={DatabaseIcon} />
       <div class="flex min-w-0 flex-col leading-tight">
         <strong class="text-label font-semibold">{t("options.shell.backup_title")}</strong>
         <span class="mt-0.5 text-meta text-ink-3">{t("options.shell.backup_desc")}</span>

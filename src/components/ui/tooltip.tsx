@@ -1,11 +1,12 @@
 import type { JSX } from "solid-js";
 
 /** Help content behind a muted icon that darkens on hover/focus (next to a title). */
-export const InfoTooltip = (props: { content: JSX.Element; icon: JSX.Element }) => (
+export const InfoTooltip = (props: { label: string; content: JSX.Element; icon: JSX.Element }) => (
   <div class="dropdown dropdown-left dropdown-hover">
     <div
       tabindex={0}
       role="button"
+      aria-label={props.label}
       class="ot-tool cursor-help text-ink-4 hover:text-ink-2 focus-visible:text-ink-2"
       data-size="sm"
     >

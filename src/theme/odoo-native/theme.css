@@ -94,15 +94,15 @@
   --ot-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* Type scale (mockup 01 sizes), scaled by the large text preference (base.css) */
-  --ot-text-micro: calc(8px * var(--ot-text-scale));
-  --ot-text-caption: calc(8.5px * var(--ot-text-scale));
-  --ot-text-meta: calc(9.5px * var(--ot-text-scale));
-  --ot-text-small: calc(10px * var(--ot-text-scale));
-  --ot-text-note: calc(10.5px * var(--ot-text-scale));
-  --ot-text-ui: calc(11px * var(--ot-text-scale));
-  --ot-text-label: calc(11.5px * var(--ot-text-scale));
-  --ot-text-body: calc(12.5px * var(--ot-text-scale));
-  --ot-text-title: calc(13.5px * var(--ot-text-scale));
+  --ot-text-micro: calc(11px * var(--ot-text-scale));
+  --ot-text-caption: calc(11px * var(--ot-text-scale));
+  --ot-text-meta: calc(11px * var(--ot-text-scale));
+  --ot-text-small: calc(11.5px * var(--ot-text-scale));
+  --ot-text-note: calc(11.5px * var(--ot-text-scale));
+  --ot-text-ui: calc(12px * var(--ot-text-scale));
+  --ot-text-label: calc(12.5px * var(--ot-text-scale));
+  --ot-text-body: calc(13px * var(--ot-text-scale));
+  --ot-text-title: calc(14px * var(--ot-text-scale));
   --ot-text-heading: calc(15px * var(--ot-text-scale));
   --ot-text-headline: calc(18px * var(--ot-text-scale));
   --ot-text-display-sm: calc(27px * var(--ot-text-scale));
@@ -183,7 +183,7 @@
   --ot-error-soft: #fbeae8;
   --ot-error-ink: #b23b35;
   --ot-success-soft: #e7f2ea;
-  --ot-success-ink: #2f7d4e;
+  --ot-success-ink: #2b7548;
   --ot-info-soft: #e8f1f6;
   --ot-info-ink: #2f6d90;
 

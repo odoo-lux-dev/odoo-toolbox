@@ -119,17 +119,15 @@ const OffPageElements = () => {
   const activeCount = () => [filters().showHidden, filters().showOutside].filter(Boolean).length;
 
   return (
-    <div class="mt-2.5 border-t border-solid border-line pt-1">
+    <div class="mt-1.5">
       <button
         type="button"
         aria-expanded={expanded()}
         aria-controls={groupId}
-        class="flex w-full cursor-pointer items-center justify-between gap-2 py-1 text-ink-3 hover:text-ink"
+        class="flex w-full cursor-pointer items-center justify-between gap-2 py-1 text-ui text-ink-2 hover:text-ink"
         onClick={() => sidebar.toggleSection(OFF_PAGE_SECTION)}
       >
-        <span class="font-mono text-small tracking-widest uppercase">
-          {t("technical_list.side_panel.off_page_elements")}
-        </span>
+        <span>{t("technical_list.side_panel.off_page_elements")}</span>
         <span class="inline-flex items-center gap-1.5">
           <Show when={activeCount()}>
             <CountPill class="font-sans tabular-nums">
@@ -207,12 +205,12 @@ export const ElementFiltersCard = () => {
   const visibleCount = () => sidebar.filtered().fields.length + sidebar.filtered().buttons.length;
 
   return (
-    <div class="ot-card bg-surface-2 px-3 py-2.5">
+    <div class="border-b border-solid border-line bg-surface-2 px-4 py-3">
       <FilterSearch />
       <Segmented
         block
         tone="primary"
-        class="mt-2.5"
+        class="mt-2"
         ariaLabel={t("technical_list.side_panel.kind_label")}
         value={filters().kind}
         onChange={(kind) => sidebar.setFilter("kind", kind)}
@@ -221,16 +219,16 @@ export const ElementFiltersCard = () => {
       <div
         role="group"
         aria-label={t("technical_list.side_panel.filter_chips_label")}
-        class="mt-2.5 flex flex-wrap items-center gap-1.5"
+        class="mt-2 flex flex-wrap items-center gap-1.5"
       >
         <ModifierChip modifier="required" />
         <ModifierChip modifier="readonly" />
         <ModifierChip modifier="invisible" />
       </div>
       <OffPageElements />
-      <div class="mt-1.5 flex items-center justify-between gap-2 border-t border-solid border-line pt-2">
+      <div class="flex items-center justify-between gap-2">
         {/* Always rendered: announces the result of the search and filters */}
-        <span class="font-mono text-ui text-ink-3" aria-live="polite" aria-atomic="true">
+        <span class="text-ui text-ink-3 tabular-nums" aria-live="polite" aria-atomic="true">
           {t("technical_list.side_panel.visible_count", [visibleCount(), sidebar.poolCount()])}
         </span>
         <Button variant="link" size="xs" class="h-auto px-0 text-xs" onClick={sidebar.resetFilters}>

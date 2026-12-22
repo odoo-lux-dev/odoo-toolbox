@@ -6,7 +6,7 @@ import { HugeiconsIcon } from "@/components/ui/hugeicons-icon";
 import { PanelHeader } from "@/components/ui/panel";
 import { Note } from "@/components/ui/status";
 import {
-  Eyebrow,
+  SectionLabel,
   JsonStatus,
   Panel,
   QueryWorkspace,
@@ -27,7 +27,6 @@ interface MutationWorkspaceProps {
   rail: JSX.Element;
   title: string;
   headerActions?: JSX.Element;
-  warningTitle: string;
   warningText: string;
   /** Caption of the result preview once records are loaded. */
   caption: (model: string | null, count: number) => JSX.Element;
@@ -45,10 +44,7 @@ export const MutationWorkspace = (props: MutationWorkspaceProps) => (
     />
 
     <WorkspaceBody>
-      <Note
-        icon={<HugeiconsIcon icon={Alert02Icon} size={16} strokeWidth={1.6} />}
-        title={props.warningTitle}
-      >
+      <Note icon={<HugeiconsIcon icon={Alert02Icon} size={16} strokeWidth={1.6} />}>
         {props.warningText}
       </Note>
 
@@ -101,7 +97,7 @@ export const JsonDraftPanel = (props: {
 }) => (
   <Panel class="shrink-0 transition-colors duration-150 ease-theme focus-within:border-accent">
     <PanelHeader
-      start={<Eyebrow>JSON</Eyebrow>}
+      start={<SectionLabel>JSON</SectionLabel>}
       end={
         <JsonStatus
           isEmpty={props.draft.isEmpty()}

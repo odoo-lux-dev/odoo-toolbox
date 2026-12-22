@@ -45,8 +45,8 @@ export const ContextField = (props: { disabled: boolean }) => {
   return (
     <RailField
       label={t("devtools.sidebar.context")}
-      helpText={error() || t("devtools.sidebar.context_help")}
-      helpTone={error() ? "error" : "neutral"}
+      helpText={error() || undefined}
+      helpTone="error"
     >
       <div class="flex items-center gap-1">
         <Input

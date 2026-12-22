@@ -11,7 +11,7 @@ export const InfoItem = (props: {
   copyable?: boolean;
   valueClass?: string;
 }) => (
-  <div class="flex min-h-8 items-center gap-2.5 border-t border-solid border-line-soft px-3 py-0.5 first:border-t-0">
+  <div class="flex min-h-7 items-center gap-2.5 px-4 py-0.5">
     <span class="w-26 shrink-0 text-xs text-ink-3">{props.label}</span>
     <Show
       when={props.copyable ?? true}

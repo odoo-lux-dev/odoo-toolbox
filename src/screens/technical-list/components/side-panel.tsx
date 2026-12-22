@@ -3,8 +3,6 @@ import {
   Cancel01Icon,
   FilterIcon,
   InformationCircleIcon,
-  InputShortTextIcon,
-  MouseLeftClick06Icon,
   Select02Icon,
   ZoomInAreaIcon,
 } from "@hugeicons/core-free-icons";
@@ -48,18 +46,13 @@ const SidePanelHeader = () => {
   const sidebar = useSidebar();
 
   return (
-    <header class="flex flex-none items-start justify-between gap-2.5 border-b border-solid border-line ps-4.5 pe-4 pt-3.5 pb-3">
-      <div class="min-w-0">
-        <span class="block font-mono text-small tracking-widest text-ink-3 uppercase">
-          {t("technical_list.side_panel.title")}
-        </span>
-        <h2
-          id={PANEL_TITLE_ID}
-          class="m-0 mt-0.5 font-display text-lg/tight font-semibold tracking-tight text-ink"
-        >
-          {t("technical_list.floating_button.title")}
-        </h2>
-      </div>
+    <header class="flex flex-none items-center justify-between gap-2.5 border-b border-solid border-line py-3 ps-4 pe-3">
+      <h2
+        id={PANEL_TITLE_ID}
+        class="m-0 min-w-0 truncate font-display text-title font-medium text-ink"
+      >
+        {t("technical_list.floating_button.title")}
+      </h2>
       <div class="flex flex-none items-center gap-1">
         <Show when={sidebar.canSelect()}>
           <IconButton
@@ -95,8 +88,8 @@ const SidePanelHeader = () => {
 };
 
 const SummaryHint = (props: { children: JSX.Element }) => (
-  <span class="inline-flex items-center gap-1 rounded-sm border border-solid border-line bg-surface px-1.5 py-0.5 text-ui text-ink-3">
-    <HugeiconsIcon icon={InformationCircleIcon} size={12} {...iconProps} class="text-accent" />
+  <span class="ms-auto inline-flex items-center gap-1 text-ui text-ink-3">
+    <HugeiconsIcon icon={InformationCircleIcon} size={12} {...iconProps} />
     {props.children}
   </span>
 );
@@ -104,49 +97,36 @@ const SummaryHint = (props: { children: JSX.Element }) => (
 const SidePanelSummary = (props: { totalFields: number; totalButtons: number }) => {
   const sidebar = useSidebar();
   return (
-    <div class="flex flex-none flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-solid border-line bg-surface-2 px-4.5 py-2">
+    <div class="flex flex-none flex-wrap items-center gap-x-2 gap-y-1 border-b border-solid border-line px-4 py-2">
       <Show
         when={sidebar.isWebsite()}
         fallback={
           <>
-            <span class="text-title font-medium text-ink">
+            <span class="text-ui text-ink-2 tabular-nums">
               {props.totalFields} {t("technical_list.side_panel.fields_found")}
               <Show when={props.totalButtons > 0}>
                 {" · "}
                 {props.totalButtons} {t("technical_list.side_panel.buttons_found")}
-              </Show>{" "}
-              {t("technical_list.side_panel.found")}
+              </Show>
             </span>
             <SummaryHint>{t("technical_list.side_panel.hover_hint")}</SummaryHint>
           </>
         }
       >
-        <span class="text-title font-medium text-ink">
-          {t("technical_list.side_panel.website_info")}
-        </span>
+        <span class="text-ui text-ink-2">{t("technical_list.side_panel.website_info")}</span>
         <SummaryHint>{t("technical_list.side_panel.click_to_copy")}</SummaryHint>
       </Show>
     </div>
   );
 };
 
-const ListSection = (props: {
-  icon: JSX.Element;
-  title: string;
-  count: number;
-  children: JSX.Element;
-}) => (
-  <section>
-    <div class="mb-2 flex min-h-6.5 items-center gap-1.5 text-ink-3">
-      {props.icon}
-      <h3 class="m-0 font-mono text-ui font-medium tracking-widest text-ink-2 uppercase">
-        {props.title}
-      </h3>
-      <span class="ms-auto rounded-full border border-solid border-line bg-surface-2 px-1.5 font-mono text-small text-ink-3">
-        {props.count}
-      </span>
+const ListSection = (props: { title: string; count: number; children: JSX.Element }) => (
+  <section class="pt-3">
+    <div class="flex items-baseline gap-2 px-4 pb-2">
+      <h3 class="m-0 text-ui font-medium text-ink">{props.title}</h3>
+      <span class="text-ui text-ink-3 tabular-nums">{props.count}</span>
     </div>
-    <div class="flex flex-col gap-2">{props.children}</div>
+    <div class="flex flex-col gap-2 px-3">{props.children}</div>
   </section>
 );
 
@@ -175,27 +155,24 @@ const PanelContent = () => {
       <Switch>
         <Match when={sidebar.elementCount() + sidebar.hiddenCount() === 0}>
           <Show when={!sidebar.isWebsite()}>
-            <StateMessage
-              icon={<HugeiconsIcon icon={InformationCircleIcon} size={20} {...iconProps} />}
-              title={t("technical_list.side_panel.no_fields")}
-              description={t("technical_list.states.empty_hint")}
-            />
+            <div class="px-4 py-3">
+              <StateMessage
+                icon={<HugeiconsIcon icon={InformationCircleIcon} size={20} {...iconProps} />}
+                title={t("technical_list.side_panel.no_fields")}
+                description={t("technical_list.states.empty_hint")}
+              />
+            </div>
           </Show>
         </Match>
         <Match when={true}>
           <ElementFiltersCard />
           <Show when={fields().length > 0}>
-            <ListSection
-              icon={<HugeiconsIcon icon={InputShortTextIcon} size={14} {...iconProps} />}
-              title={t("technical_list.side_panel.fields_list")}
-              count={fields().length}
-            >
+            <ListSection title={t("technical_list.side_panel.fields_list")} count={fields().length}>
               <For each={fields()}>{(field) => <FieldItem field={field} />}</For>
             </ListSection>
           </Show>
           <Show when={buttons().length > 0}>
             <ListSection
-              icon={<HugeiconsIcon icon={MouseLeftClick06Icon} size={14} {...iconProps} />}
               title={t("technical_list.side_panel.buttons_list")}
               count={buttons().length}
             >
@@ -203,15 +180,17 @@ const PanelContent = () => {
             </ListSection>
           </Show>
           <Show when={fields().length + buttons().length === 0}>
-            <StateMessage
-              icon={<HugeiconsIcon icon={FilterIcon} size={20} {...iconProps} />}
-              title={t("technical_list.side_panel.no_match")}
-              action={
-                <Button size="sm" class="text-xs" onClick={sidebar.resetFilters}>
-                  {t("technical_list.side_panel.reset_filters")}
-                </Button>
-              }
-            />
+            <div class="px-4 py-3">
+              <StateMessage
+                icon={<HugeiconsIcon icon={FilterIcon} size={20} {...iconProps} />}
+                title={t("technical_list.side_panel.no_match")}
+                action={
+                  <Button size="sm" class="text-xs" onClick={sidebar.resetFilters}>
+                    {t("technical_list.side_panel.reset_filters")}
+                  </Button>
+                }
+              />
+            </div>
           </Show>
         </Match>
       </Switch>
@@ -220,9 +199,9 @@ const PanelContent = () => {
 };
 
 const SelectionHeading = (props: { title: string }) => (
-  <div class="mb-2.5 flex items-center gap-2 border-b border-solid border-line pb-2.5">
-    <HugeiconsIcon icon={ZoomInAreaIcon} size={18} {...iconProps} class="text-accent" />
-    <h3 class="m-0 font-display text-sm font-semibold tracking-tight text-ink">{props.title}</h3>
+  <div class="mb-1 flex items-center gap-2 px-4 pt-3 pb-1">
+    <HugeiconsIcon icon={ZoomInAreaIcon} size={16} {...iconProps} class="text-ink-3" />
+    <h3 class="m-0 text-ui font-medium text-ink">{props.title}</h3>
   </div>
 );
 
@@ -234,12 +213,12 @@ const SelectionContent = () => {
       when={sidebar.picked()}
       keyed
       fallback={
-        <div class="rounded-box border border-dashed border-line-strong px-3.5 py-5 text-center">
+        <div class="mx-4 my-3 rounded-box border border-dashed border-line-strong px-3.5 py-5 text-center">
           <HugeiconsIcon
             icon={Select02Icon}
             size={20}
             {...iconProps}
-            class="mx-auto mb-2 text-accent"
+            class="mx-auto mb-2 text-ink-3"
           />
           <p class="m-0 text-xs text-ink-3">
             {t("technical_list.side_panel.click_element_detail")}
@@ -251,12 +230,16 @@ const SelectionContent = () => {
         "field" in value ? (
           <div>
             <SelectionHeading title={t("technical_list.side_panel.selected_field")} />
-            <FieldItem field={value.field} selected />
+            <div class="px-3">
+              <FieldItem field={value.field} selected />
+            </div>
           </div>
         ) : (
           <div>
             <SelectionHeading title={t("technical_list.side_panel.selected_button")} />
-            <ButtonItem button={value.button} selected />
+            <div class="px-3">
+              <ButtonItem button={value.button} selected />
+            </div>
           </div>
         )
       }
@@ -292,9 +275,9 @@ const SidePanelFooter = () => {
   };
 
   return (
-    <footer class="flex flex-none items-center justify-between gap-2.5 border-t border-solid border-line bg-surface-2 px-4 py-2 text-ui text-ink-3">
+    <footer class="flex flex-none items-center justify-between gap-2.5 border-t border-solid border-line px-4 py-2 text-ui text-ink-3">
       <span class="min-w-0 truncate font-mono">{version()}</span>
-      <span class="inline-flex flex-none items-center gap-1.5 font-mono" aria-live="polite">
+      <span class="inline-flex flex-none items-center gap-1.5 tabular-nums" aria-live="polite">
         <span class={cx("size-1.5 rounded-full", statusDotClass[status().tone])} />
         {status().label}
       </span>
@@ -343,10 +326,14 @@ export const SidePanel = () => {
         )}
       </Show>
 
-      <div class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pt-3.5 pb-4.5 *:shrink-0">
+      <div class="flex min-h-0 flex-1 flex-col overflow-y-auto pb-3 *:shrink-0">
         <Switch>
           <Match when={sidebar.error()}>
-            {(error) => <ErrorState message={error()} onRetry={sidebar.refresh} />}
+            {(error) => (
+              <div class="px-4 py-3">
+                <ErrorState message={error()} onRetry={sidebar.refresh} />
+              </div>
+            )}
           </Match>
           <Match when={sidebar.isSelectionMode()}>
             <SelectionContent />

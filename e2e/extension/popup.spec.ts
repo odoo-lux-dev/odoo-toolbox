@@ -3,7 +3,7 @@ import { expect, test } from "../fixtures";
 test("renders without errors", async ({ extension }) => {
   const { page, errors } = await extension.openPage("popup.html");
 
-  await expect(page.getByRole("heading", { name: /Your projects/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Projects/ })).toBeVisible();
   await expect(page.getByRole("button", { name: "Open extension's options" })).toBeVisible();
   expect(errors).toEqual([]);
 });

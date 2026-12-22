@@ -142,7 +142,7 @@ export const LanguageSwitcher = () => {
           aria-label={t("options.settings.language")}
           class="absolute inset-e-0 top-[calc(100%+7px)] z-50 max-h-[min(430px,calc(100vh-78px))] w-58 max-w-[calc(100vw-24px)] overflow-y-auto rounded-box border border-line bg-surface p-1.25 shadow-overlay"
         >
-          <p class="px-2 pt-1.75 pb-1.25 font-mono text-meta font-medium tracking-widest text-ink-2 uppercase rtl:font-sans rtl:tracking-normal">
+          <p class="px-2 pt-1.75 pb-1.25 text-small font-medium text-ink-3">
             {t("options.settings.language")}
           </p>
           <For each={LOCALE_OPTIONS}>

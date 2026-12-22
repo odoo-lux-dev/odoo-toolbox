@@ -29,7 +29,7 @@ const FacetButton = (props: {
       <span class={cx("ot-nav-label", props.mono ? "font-mono text-ui" : undefined)}>
         {props.item.label}
       </span>
-      <CountPill tone={active() ? "primary" : "neutral"}>{props.item.count}</CountPill>
+      <CountPill>{props.item.count}</CountPill>
     </button>
   );
 };

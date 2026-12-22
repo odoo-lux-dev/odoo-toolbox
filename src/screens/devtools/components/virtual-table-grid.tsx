@@ -26,7 +26,6 @@ import {
 import { cx } from "@/components/ui/cx";
 import { LiveRegion } from "@/components/ui/live-region";
 import { useActiveTheme } from "@/hooks/use-extension-theme";
-import { EYEBROW_CLASS } from "@/screens/devtools/components/devtools-ui";
 import { createGridNavigation } from "@/screens/devtools/components/grid-navigation";
 import type { TableRow } from "@/screens/devtools/components/virtual-table-pivot";
 
@@ -80,7 +79,9 @@ const GridHeaderCell = (props: {
     <div
       role="columnheader"
       class={`absolute flex items-center border-b border-line bg-surface-2 text-start ${
-        custom() ? "overflow-hidden border-e p-0" : `px-2.5 ${EYEBROW_CLASS}`
+        custom()
+          ? "overflow-hidden border-e p-0"
+          : "px-2.5 font-mono text-caption font-medium text-ink-2"
       }`}
       style={{
         "inset-inline-start": `${props.header.getStart()}px`,
