@@ -6,19 +6,16 @@ export type ChipTone = "default" | "neutral" | "primary" | "accent" | "warning" 
 
 export interface ChipProps extends JSX.HTMLAttributes<HTMLSpanElement> {
   tone?: ChipTone;
-  /** `pill` is fully rounded (RPC method badges, statuses). */
-  shape?: "chip" | "pill";
   children: JSX.Element;
 }
 
 /** Mono label: field names, relations, values, RPC methods (`.ot-chip`). */
 export const Chip = (props: ChipProps) => {
-  const [local, rest] = splitProps(props, ["tone", "shape", "class", "children"]);
+  const [local, rest] = splitProps(props, ["tone", "class", "children"]);
   return (
     <span
       class={cx("ot-chip", local.class)}
       data-tone={local.tone && local.tone !== "default" ? local.tone : undefined}
-      data-shape={local.shape === "pill" ? "pill" : undefined}
       {...rest}
     >
       {local.children}
@@ -45,16 +42,6 @@ export const ChipButton = (props: {
   </button>
 );
 
-/** Rounded counter next to a title (results, favorites, history) (`.ot-pill`). */
-export const CountPill = (props: {
-  tone?: "primary" | "neutral";
-  class?: string;
-  children: JSX.Element;
-}) => (
-  <span
-    class={cx("ot-pill", props.class)}
-    data-tone={props.tone === "neutral" ? "neutral" : undefined}
-  >
-    {props.children}
-  </span>
+export const CountPill = (props: { class?: string; children: JSX.Element }) => (
+  <span class={cx("ot-pill", props.class)}>{props.children}</span>
 );

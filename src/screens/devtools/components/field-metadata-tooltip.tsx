@@ -110,7 +110,7 @@ export const FieldMetadataTooltip = (props: FieldMetadataTooltipProps) => {
             <div class="font-medium text-ink-3">{t("devtools.field_metadata.unavailable")}</div>
           }
         >
-          <div class="mb-2 text-ui font-semibold tracking-wide text-primary uppercase">
+          <div class="mb-2 text-ui font-semibold text-primary-strong">
             {t("devtools.field_metadata.field_label", [props.fieldName])}
           </div>
           <For each={entries()}>

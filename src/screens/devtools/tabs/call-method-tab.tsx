@@ -49,8 +49,7 @@ export const CallMethodTab = () => {
         <QueryFormSidebar
           title={t("devtools.nav.call_method")}
           method="call_kw"
-          methodTone="neutral"
-          recordIds={{ help: t("devtools.call_method.record_ids_help"), required: true }}
+          recordIds={{ required: true }}
           primaryAction={{ label: t("devtools.call_method.load_records"), run: loadTargetRecords }}
           onClear={() => setDraft("method", "")}
           isLoading={mutation.isRunning()}
@@ -58,7 +57,6 @@ export const CallMethodTab = () => {
         />
       }
       title={t("devtools.nav.call_method")}
-      warningTitle={t("devtools.call_method.warning")}
       warningText={t("devtools.call_method.warning_desc")}
       caption={(model, count) => methodCallCaption(model, count, method())}
     >

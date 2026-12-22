@@ -22,6 +22,7 @@ const BUTTON_SELECTOR =
   'button[type="object"][name], button[type="object"][id], button[type="action"][name], button[type="action"][id]';
 /** Any node whose insertion/removal can change the scan result. */
 const SCANNED_NODE_SELECTOR = `.o_field_widget, .o_field_cell, button[type="object"], button[type="action"]`;
+const EMBEDDED_VIEW_SELECTOR = ".o_list_renderer, .o_list_view, .o_kanban_renderer, .o_kanban_view";
 /** Clicks deeper than this inside a widget don't pick it (e.g. a row of an embedded list). */
 const MAX_WIDGET_PICK_DEPTH = 5;
 const VALUE_PREVIEW_LENGTH = 50;
@@ -100,6 +101,7 @@ export const previewValue = (value: string) =>
   value.length > VALUE_PREVIEW_LENGTH ? `${value.slice(0, VALUE_PREVIEW_LENGTH)}...` : value;
 
 const valueFromDom = (element: Element): string => {
+  if (element.querySelector(EMBEDDED_VIEW_SELECTOR)) return "";
   const input = element.querySelector<HTMLInputElement>(
     'input:not([type="hidden"]), textarea, select',
   );

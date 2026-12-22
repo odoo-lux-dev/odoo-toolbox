@@ -25,7 +25,7 @@ export const WebsiteInfoSection = (props: { websiteInfo: WebsiteInfo }) => (
             : t("technical_list.website_info.public")}
         </TechnicalBadge>
         <Show when={props.websiteInfo.language}>
-          <TechnicalBadge tone="info">{props.websiteInfo.language}</TechnicalBadge>
+          <TechnicalBadge>{props.websiteInfo.language}</TechnicalBadge>
         </Show>
       </>
     }

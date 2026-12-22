@@ -115,7 +115,6 @@ export const HistoryRail = (props: HistoryRailProps) => {
 
   return (
     <Rail
-      eyebrow={t("devtools.history.filters.title")}
       title={t("devtools.nav.history")}
       headerEnd={
         <Show when={isHistoryFilterActive(props.filter)}>

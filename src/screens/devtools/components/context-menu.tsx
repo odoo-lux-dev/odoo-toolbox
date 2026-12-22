@@ -29,7 +29,7 @@ export const ContextMenu = (props: ContextMenuProps) => (
           <div
             class={`px-2.5 py-1.5 ${
               item.isTitle
-                ? "cursor-default font-mono text-caption font-medium tracking-wider text-ink-3 uppercase"
+                ? "cursor-default text-caption font-medium text-ink-3"
                 : "cursor-pointer rounded-sm text-ui text-ink-2 hover:bg-primary-soft hover:text-primary"
             }`}
             onClick={

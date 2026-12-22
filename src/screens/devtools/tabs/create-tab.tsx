@@ -101,7 +101,6 @@ export const CreateTab = () => {
         <QueryFormSidebar
           title={t("devtools.nav.create")}
           method="create"
-          methodTone="warning"
           recordIds={false}
           onClear={draft.clear}
           isLoading={mutation.isRunning()}
@@ -109,7 +108,6 @@ export const CreateTab = () => {
       }
       title={t("devtools.create.title")}
       headerActions={<JsonDraftActions draft={draft} busy={mutation.isRunning()} />}
-      warningTitle={t("devtools.create.warning")}
       warningText={t("devtools.create.warning_desc")}
       caption={createdRecordCaption}
     >

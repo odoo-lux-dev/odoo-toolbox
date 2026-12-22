@@ -16,7 +16,7 @@ import { cx } from "@/components/ui/cx";
 import { HugeiconsIcon } from "@/components/ui/hugeicons-icon";
 import { IconTile } from "@/components/ui/icon-tile";
 import { ToolButton } from "@/components/ui/tool-button";
-import { EYEBROW_CLASS } from "@/screens/devtools/components/devtools-ui";
+import { LABEL_CLASS } from "@/screens/devtools/components/devtools-ui";
 import { resetRpcQuery, resetRpcResult, setRpcQuery } from "@/screens/devtools/devtools-signals";
 import { setDraft } from "@/screens/devtools/drafts";
 import {
@@ -127,10 +127,6 @@ export const HistoryActionItem = (props: { action: HistoryAction }) => {
               </span>
             </span>
             <Show when={props.action.pinned}>
-              <Chip shape="pill" tone="warning" class="text-micro tracking-wider uppercase">
-                <HugeiconsIcon icon={PinIcon} size={10} strokeWidth={1.8} />
-                {t("devtools.history.pinned")}
-              </Chip>
               <Show when={props.action.label || isEditingLabel()}>
                 <Show
                   when={isEditingLabel()}
@@ -244,7 +240,7 @@ export const HistoryActionItem = (props: { action: HistoryAction }) => {
 
       <Show when={isExpanded()}>
         <div class="flex flex-col gap-2 border-t border-line-soft px-3 py-2.5">
-          <span class={EYEBROW_CLASS}>{t("devtools.history.parameters")}</span>
+          <span class={LABEL_CLASS}>{t("devtools.history.parameters")}</span>
           <pre class="max-h-75 overflow-auto rounded-field border border-line bg-surface-inset px-3 py-2 font-mono text-caption/relaxed whitespace-pre text-ink-2">
             {JSON.stringify(props.action.parameters, null, 2)}
           </pre>

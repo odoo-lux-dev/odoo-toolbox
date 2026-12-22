@@ -42,10 +42,10 @@ const ThemePreview = (props: { id: UiThemeId; scheme: "light" | "dark" }) => (
         </span>
       </span>
       <span class="flex items-center gap-1.5">
-        <span class="ot-chip" data-tone="primary" data-shape="pill">
+        <span class="ot-chip" data-tone="primary">
           search_read
         </span>
-        <span class="ot-chip" data-tone="accent" data-shape="pill">
+        <span class="ot-chip" data-tone="accent">
           12
         </span>
       </span>
@@ -101,7 +101,6 @@ const UiThemePicker = () => {
     <OptionCard
       card={UiThemeOption}
       icon={PaintBoardIcon}
-      tone="primary"
       wide
       description={t("options.settings.ui_theme_desc")}
       keywords="theme appearance look style odoo native access accessibility console dense compact toybox playful rounded classic retro original"

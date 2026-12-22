@@ -28,7 +28,7 @@ test("shows the record, its fields and its buttons", async ({ page, odoo }) => {
 
   await openPanel(page);
   await panel(page)
-    .getByRole("button", { name: /Record Information/ })
+    .getByRole("button", { name: /^Record\s*\d/ })
     .click();
 
   await expect(panel(page).getByText("sale.order", { exact: true }).first()).toBeVisible();
@@ -165,4 +165,22 @@ test("selects a field by clicking it in the form", async ({ page, odoo }) => {
   await expect(panel(page).getByText("Selected Field")).toBeVisible();
   await expect(panel(page).getByText("partner_id").first()).toBeVisible();
   await expect(page).toHaveURL(/\/odoo\/sales\/\d+/);
+});
+
+test("shows how many records an x2many field holds", async ({ page, odoo }) => {
+  const recordId = await openFirstRecord(page, odoo, "/odoo/sales");
+  const count = await odoo.call("sale.order.line", "search_count", [[["order_id", "=", recordId]]]);
+  const value = panel(page).getByText(`${count} sale.order.line record(s)`, { exact: true });
+  await openPanel(page);
+
+  await panel(page)
+    .getByRole("combobox", { name: "Search fields and buttons..." })
+    .fill("order_line");
+  await expect(fieldName(page, "order_line")).toBeVisible();
+  await expect(value).toBeVisible();
+
+  await panel(page).getByRole("button", { name: "Select element" }).click();
+  await page.locator('.o_field_widget[name="order_line"]').click({ position: { x: 5, y: 5 } });
+  await expect(panel(page).getByText("Selected field")).toBeVisible();
+  await expect(value).toBeVisible();
 });

@@ -34,7 +34,6 @@ const DefaultColorSchemeCard = () => {
     <OptionCard
       card={DefaultColorSchemeOption}
       icon={PaintBoardIcon}
-      tone="warning"
       description={t("options.settings.color_scheme_desc")}
       info={<ColorSchemeInfo />}
       keywords="default color scheme light dark system appearance theme"

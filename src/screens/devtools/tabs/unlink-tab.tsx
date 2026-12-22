@@ -101,15 +101,14 @@ export const UnlinkTab = () => {
         <QueryFormSidebar
           title={t("devtools.nav.unlink")}
           method="unlink"
-          methodTone="error"
-          recordIds={{ help: t("devtools.unlink.record_ids_help"), required: true }}
+          dangerousMethod
+          recordIds={{ required: true }}
           primaryAction={{ label: t("devtools.unlink.load_records"), run: loadTargetRecords }}
           isLoading={mutation.isRunning()}
           showDomainSection
         />
       }
       title={t("devtools.nav.unlink")}
-      warningTitle={t("devtools.unlink.warning")}
       warningText={t("devtools.unlink.warning_desc")}
       caption={impactedRecordsCaption}
     >

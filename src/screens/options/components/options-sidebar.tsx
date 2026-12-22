@@ -68,12 +68,7 @@ const NavItem = (props: {
     </span>
     <span class="ot-nav-label">{props.label}</span>
     <Show when={props.count !== undefined}>
-      <CountPill
-        tone={props.active ? "primary" : "neutral"}
-        class={props.active ? "bg-primary-tint" : undefined}
-      >
-        {props.count}
-      </CountPill>
+      <CountPill>{props.count}</CountPill>
     </Show>
   </a>
 );
@@ -146,9 +141,7 @@ export const OptionsSidebar = () => {
           class="flex flex-col gap-px border-t border-line pt-2.5"
           aria-label={t("options.shell.resources")}
         >
-          <p class="px-1 pb-1 font-mono text-meta font-medium tracking-[0.13em] text-ink-2 uppercase rtl:font-sans rtl:tracking-normal">
-            {t("options.shell.resources")}
-          </p>
+          <p class="px-1 pb-1 text-small font-medium text-ink-3">{t("options.shell.resources")}</p>
           <For each={RESOURCES}>
             {(resource) => (
               <a href={resource.href} target="_blank" rel="noopener noreferrer" class="ot-nav-link">

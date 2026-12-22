@@ -351,12 +351,6 @@
     white-space: nowrap;
   }
 
-  .ot-chip[data-shape="pill"] {
-    padding-inline: calc(var(--spacing) * 2);
-    border-radius: 999px;
-    font-weight: 500;
-  }
-
   /* Chip acting as a button ("+3", "−"): dashed outline */
   .ot-chip[data-variant="action"] {
     border-style: dashed;
@@ -402,26 +396,46 @@
     background-color: var(--ot-surface-3);
   }
 
-  .ot-pill {
-    display: inline-grid;
-    flex-shrink: 0;
-    place-items: center;
-    min-width: calc(var(--spacing) * 5);
-    height: var(--ot-pill-h);
-    padding-inline: calc(var(--spacing) * 1.5);
-    border-radius: 999px;
-    background-color: var(--ot-primary-soft);
-    color: var(--color-primary);
+  .ot-value {
+    max-height: calc(3.5lh + var(--spacing));
+    overflow-y: auto;
+    padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5);
+    border-radius: var(--ot-radius-tight);
+    background-color: var(--ot-surface-inset);
+    color: var(--ot-ink);
     font-family: var(--ot-font-mono);
-    font-size: var(--ot-text-caption);
-    font-weight: 500;
-    letter-spacing: normal;
-    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
   }
 
-  .ot-pill[data-tone="neutral"] {
-    background-color: var(--ot-surface-3);
-    color: var(--ot-ink-2);
+  /* Systems that hide scrollbars at rest only keep one styled through the pseudo-elements,
+     which Chrome ignores as long as the standard properties are set. */
+  @supports selector(::-webkit-scrollbar) {
+    .ot-value {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+
+    .ot-value::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .ot-value::-webkit-scrollbar-thumb {
+      border: 0;
+      border-radius: 999px;
+      background-color: var(--ot-ink-3);
+      background-clip: border-box;
+    }
+  }
+
+  .ot-pill {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    height: var(--ot-pill-h);
+    color: var(--ot-ink-3);
+    font-size: var(--ot-text-small);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
   }
 
   /* ------------------------------------------------------------
@@ -526,33 +540,27 @@
     color: var(--ot-warning-ink);
   }
 
-  /* Filled box tinted by its tone, so a warning stands out in every theme */
   .ot-note {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: calc(var(--spacing) * 2);
-    padding: 0.8rem 0.9rem;
-    border: var(--ot-border-w) solid color-mix(in oklab, var(--ot-warning-ink) 36%, var(--ot-line));
-    border-radius: var(--radius-field);
-    background-color: var(--ot-warning-soft);
-    color: var(--ot-ink);
+    color: var(--ot-ink-2);
     font-size: var(--ot-text-note);
     line-height: 1.55;
   }
 
-  .ot-note[data-tone="info"] {
-    border-color: color-mix(in oklab, var(--color-accent) 34%, var(--ot-line));
-    background-color: var(--ot-accent-soft);
-  }
-
   .ot-note[data-tone="error"] {
-    border-color: color-mix(in oklab, var(--ot-error-ink) 36%, var(--ot-line));
+    padding: 0.8rem 0.9rem;
+    border-radius: var(--radius-field);
+    border: var(--ot-border-w) solid color-mix(in oklab, var(--ot-error-ink) 36%, var(--ot-line));
     background-color: var(--ot-error-soft);
+    color: var(--ot-ink);
   }
 
   .ot-note-icon {
     display: flex;
     flex: none;
+    margin-top: 0.2em;
     color: var(--ot-warning-ink);
   }
 
@@ -645,7 +653,7 @@
 
   .ot-choice > input:checked + .ot-choice-box {
     border-color: var(--color-primary);
-    background-color: var(--ot-primary-soft);
+    background-color: var(--ot-surface);
   }
 
   .ot-choice > input:focus-visible + .ot-choice-box {
@@ -665,12 +673,6 @@
     color: var(--ot-ink-3);
   }
 
-  .ot-choice > input:checked + .ot-choice-box .ot-choice-icon {
-    border-color: var(--color-primary);
-    background-color: var(--color-primary);
-    color: var(--color-primary-content);
-  }
-
   .ot-choice-copy {
     display: flex;
     min-width: 0;
@@ -680,18 +682,13 @@
 
   .ot-choice-label {
     font-size: var(--ot-text-label);
-    font-weight: 600;
-  }
-
-  .ot-choice > input:checked + .ot-choice-box .ot-choice-label {
-    color: var(--color-primary);
+    font-weight: 500;
   }
 
   .ot-choice-hint {
     margin-top: calc(var(--spacing) * 0.5);
     color: var(--ot-ink-3);
-    font-family: var(--ot-font-mono);
-    font-size: var(--ot-text-caption);
+    font-size: var(--ot-text-small);
   }
 
   .ot-choice-check {
@@ -765,6 +762,10 @@
 
   .ot-nav-label {
     flex: 1;
+  }
+
+  .ot-nav-item:is([aria-current], [aria-pressed="true"]) .ot-pill {
+    color: var(--ot-ink-2);
   }
 
   .ot-nav-item:is([aria-current], [aria-pressed="true"]) .ot-nav-icon {

@@ -32,6 +32,14 @@ describe("scanElements", () => {
     expect(technicalFields[1]!.debugInfo?.resModel).toBe("sale.order");
   });
 
+  test("gives no value to a field showing an embedded list", () => {
+    document.body.innerHTML = `
+      <div class="o_field_widget o_field_one2many" name="line_ids">
+        <div class="o_list_renderer"><table><tr><th><span>Product</span></th></tr></table></div>
+      </div>`;
+    expect(scanElements().technicalFields[0]!.value).toBe("");
+  });
+
   test("reads the type of list cells from their column class", () => {
     document.body.innerHTML = `<table><tr><td class="o_data_cell o_field_cell o_list_many2many" name="tag_ids">a</td></tr></table>`;
     expect(scanElements().technicalFields[0]!.type).toBe("m2m");

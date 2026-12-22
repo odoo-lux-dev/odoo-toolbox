@@ -78,7 +78,6 @@ devtools:
     on_odoo_instance: You're on an Odoo instance
     inside_backend: You're inside the Odoo's backend (and not on the website)
   sidebar:
-    query_builder: "Query builder"
     optional: "optional"
     model: Model
     model_fetch_error: Models couldn't be fetched. Please enter your model name manually.
@@ -88,14 +87,12 @@ devtools:
     fields: Fields
     fields_placeholder: All fields
     domain: Domain
-    domain_help: "Filter conditions in Odoo domain format, JSON or Python syntax."
     domain_placeholder: '["field", "=", "value"]'
     limit: Limit
     limit_placeholder: "80"
     offset: Offset
     offset_placeholder: "0"
     context: Context
-    context_help: Additional context for RPC calls in JSON format.
     context_placeholder: '{ "lang": "fr_BE" }'
     set_default_context: Set default context
     order_by: Order By
@@ -105,11 +102,10 @@ devtools:
     execute_query: Execute Query
     get_current: Get Current
     get_current_hint: Get information from the current page
-    record_ids_search_help: Comma-separated IDs or array. Empty for all records.
+    domain_syntax: "JSON or Python"
   write:
     title: Update Data (JSON Format)
-    warning: "Warning: Data Modification"
-    warning_desc: Write operations will permanently modify the selected records. Please verify the data and target records before executing.
+    warning_desc: "Writes change the selected records permanently"
     format_json: Format JSON
     placeholder: |
       Enter the data to update in JSON format, e.g.:
@@ -120,7 +116,6 @@ devtools:
       }
     updating: Updating...
     update_records: Update Records
-    record_ids_help: Comma-separated IDs or JSON array of records to update.
     load_records: Load Records
     confirm_title: Execute Write Operation
     confirm_message: Are you sure you want to update $1 record(s)? This action will modify the selected records permanently.
@@ -135,8 +130,7 @@ devtools:
     result_many_suffix: records will be updated
   create:
     title: Record Data (JSON Format)
-    warning: "Warning: Database Modification"
-    warning_desc: Creating a record will permanently add new data to your Odoo database. Please verify your input before proceeding.
+    warning_desc: "Creating adds a new record to the database"
     placeholder: |
       Enter the data for the new record in JSON format, e.g.:
       {
@@ -157,11 +151,9 @@ devtools:
   call_method:
     title: Method to Call
     placeholder: action_confirm
-    warning: "Warning: Irreversible Operation"
-    warning_desc: Please carefully verify model, records, and method before executing. Changes are permanent and cannot be undone.
+    warning_desc: "The method runs on the selected records and its changes may be permanent"
     executing: Executing...
     call_method: Call Method
-    record_ids_help: Comma-separated IDs or JSON array of records to call the method on.
     load_records: Load Records
     confirm_title: Call Method
     confirm_message: Are you sure you want to call method "$1" on $2 record(s)? This action may modify the data.
@@ -170,9 +162,7 @@ devtools:
     failed: Method call failed
     failed_detail: "Method call failed: $1"
   unlink:
-    warning: "Warning: Destructive Operations"
-    warning_desc: These operations will modify or permanently delete records. Archive operations are reversible, but delete operations cannot be undone.
-    record_ids_help: Comma-separated IDs or JSON array of records to delete/archive.
+    warning_desc: "Deleting cannot be undone, archiving can"
     load_records: Load Records
     archive:
       archiving: Archiving...
@@ -229,7 +219,6 @@ devtools:
     remove_confirm_desc: Are you sure you want to remove this action from history? This cannot be undone.
     parameters: "Parameters:"
     filters:
-      title: Filters
       all_actions: All Actions
       search: Search
       write: Write
@@ -270,7 +259,7 @@ devtools:
     common_operators: "Common operators: "
     loading_domains: Loading domains...
     manage_domains: Manage domains
-    no_domain: No quick domain available
+    no_domain: "No quick domains"
     show_more: Show $1 more domains
     manager_title: Quick Domain Manager
     add_domain: Add Domain
@@ -286,6 +275,7 @@ devtools:
     use_hint: Use this domain
     edit_hint: Edit domain
     delete_hint: Delete domain
+    manage: "Manage"
   result_viewer:
     records: "Records"
     context_menu_hint: "Right-click a cell for field actions"
@@ -345,7 +335,7 @@ devtools:
     page_of: Page $1 of $2
     records_range: "$1-$2 / $3 record(s)"
     records_found: $1 record(s) found
-    records_fields_found: "$1 record(s) · $2 field(s) found"
+    records_fields_found: "$1 record(s) · $2 field(s)"
   field_rendering:
     loading_relational: Loading relational data...
     error_prefix: "Error: "
@@ -441,18 +431,16 @@ options:
     backup_title: "Configuration"
     backup_desc: "Export or restore your setup"
   search:
-    settings_placeholder: "Search settings…"
-    favorites_placeholder: "Search favorites…"
+    settings_placeholder: "Search settings"
+    favorites_placeholder: "Search favorites"
     no_settings_title: "No setting matches"
     no_settings_desc: "Nothing matches “$1”. Try a different word."
     no_favorites_title: "No favorite matches"
     no_favorites_desc: "Nothing matches “$1”. Try another project name."
     clear: "Clear search"
   page:
-    settings_eyebrow: "Extension preferences"
     settings_title: "Settings"
-    settings_desc: "Tune how Odoo Toolbox behaves. Toggles save instantly; text fields save explicitly."
-    favorites_eyebrow: "Odoo.sh workspace"
+    settings_desc: "Switches apply at once. Text fields have their own Save button."
     favorites_title: "Favorites"
     favorites_desc: "Star projects on Odoo.sh, then reorder, rename and attach a task link here."
     favorites_count_one: "1 project"
@@ -460,13 +448,13 @@ options:
     open_odoo_sh: "Open Odoo.sh"
   sections:
     appearance_desc: "Theme and accessibility of the extension pages"
-    odoo_desc: "Backend helpers and developer tools."
-    odoosh_desc: "Branch links, accessibility and log tools."
-    shortcuts_desc: "Keyboard shortcuts of the extension commands."
+    odoo_desc: "Backend helpers and developer tools"
+    odoosh_desc: "Branch links, accessibility and log tools"
+    shortcuts_desc: "Keyboard shortcuts of the extension commands"
     interface_title: "Interface details"
-    interface_desc: "Optional display choices that do not change how Odoo works."
+    interface_desc: "Optional display choices that do not change how Odoo works"
     odoosh_enhancements_title: "Odoo.sh enhancements"
-    odoosh_enhancements_desc: "Small helpers for branch pages, statuses and logs."
+    odoosh_enhancements_desc: "Small helpers for branch pages, statuses and logs"
   choices:
     color_none_hint: "Odoo decides"
     color_system_hint: "Follow OS"
@@ -562,7 +550,7 @@ options:
     language_auto: Auto (browser)
     language_desc: Choose the extension language
     print_options: Print options
-    print_options_desc: This will allow you to print the page in PDF or HTML format without downloading it
+    print_options_desc: Print a report as PDF or HTML without downloading it
     pdf: PDF
     html: HTML
     color_blind: Enable color blind mode
@@ -578,9 +566,9 @@ options:
     odoo_version_badge: "Show the Odoo version on the extension icon"
     odoo_version_badge_desc: "Displays the Odoo version of the current page as a badge on the toolbar icon"
     color_scheme: Default color scheme
-    color_scheme_desc: Choose the default color scheme for Odoo 16 and above.
-    color_scheme_warning: This feature is experimental and may cause issues on some Odoo versions. If you encounter problems, set it back to "None".
-    color_none: None (Default)
+    color_scheme_desc: Color scheme of Odoo 16 and above
+    color_scheme_warning: Experimental. Set it back to None if a page looks wrong.
+    color_none: None
     color_none_tooltip: "None: lets Odoo manage it (user profile settings)"
     color_system: System
     color_system_tooltip: "System: follows your system preference"
@@ -600,8 +588,8 @@ options:
     debug_hint_detail: A single click will toggle debug mode, a double click will activate assets debug, and a triple click will activate tests assets debug.
     manage_ignored_paths: Manage ignored paths
     manage_ignored_paths_hint: Open the list of pages where the debug mode should not be forced.
-    technical_sidebar: Enable technical sidebar
-    technical_sidebar_desc: Enable an advanced technical sidebar with comprehensive field and system information
+    technical_sidebar: Technical sidebar
+    technical_sidebar_desc: Fields, buttons and record details next to the form
     sidebar_position: Sidebar position
     left: Left
     right: Right
@@ -657,8 +645,8 @@ popup:
   search_label: "Search projects"
   open_sh: "Open Odoo.sh projects"
   open_runbot: "Open Runbot"
-  title: "Your projects"
-  search_placeholder: "Find a project…"
+  title: "Projects"
+  search_placeholder: "Find a project"
   no_match: "No match"
   no_match_hint: "Try another project name."
   results_count_one: "1 project"
@@ -678,44 +666,40 @@ popup:
 update:
   error: Error occurred
   title: Odoo Toolbox
-  default_desc: Odoo Toolbox has been updated with new features and improvements.
-  only_significant: This notification only appears for significant updates worth highlighting.
   how_to_activate: How to activate
   whats_new: What's new
-  open_settings: Open Settings
-  changelog: Changelog
+  open_settings: Open settings
+  changelog: Full changelog
   github: GitHub
 
 technical_list:
   floating_button:
     hide: Hide technical information
     show: Show technical information
-    title: Technical List
+    title: Technical list
   side_panel:
     search_placeholder: Search fields and buttons...
     required_only: Required
     readonly_only: Readonly
     fields_only: Fields
     buttons_only: Buttons
-    title: Odoo Toolbox
     exit_selection: Exit selection mode
     select_element: Select element
     close: Close panel
-    fields_list: Fields list
-    buttons_list: Buttons list
+    fields_list: Fields
+    buttons_list: Buttons
     no_match: No elements match your filters
     no_fields: No technical fields or buttons found in this view
     click_element_detail: Click on an element in the page to see its details
-    selected_field: Selected Field
-    selected_button: Selected Button
-    hover_hint: Hover to highlight in view
+    selected_field: Selected field
+    selected_button: Selected button
+    hover_hint: Hover to highlight
     website_info: Website information
     click_to_copy: Click values to copy
     fields_found: fields
     buttons_found: buttons
-    found: found
-    reset_filters: Reset filters
-    visible_count: "$1 / $2 visible"
+    reset_filters: Reset
+    visible_count: "$1 of $2 shown"
     all_kinds: "All"
     kind_label: "Element kind"
     filter_chips_label: "Filters"
@@ -760,23 +744,22 @@ technical_list:
     compute: Compute
     related: Related
     store: Store
+    value: Value
+    record_count: "$1 $2 record(s)"
     model: Model
-    conditional_hint: "* indicates conditional behavior based on field state"
     widget: Widget
     relation: Relation
     domain: Domain
     context: Context
     selection: Selection
-    required_condition: Required Condition
-    readonly_condition: Readonly Condition
-    invisible_condition: Invisible Condition
-    hide_value: Hide Value
-    show_value: Show Value
+    required_condition: Required if
+    readonly_condition: Readonly if
+    invisible_condition: Invisible if
   field_details:
     title: "Field Details - $1"
     loading: Loading field details...
     not_found: Field not found
-    more_details: More details
+    more_details: Details
     name: Name
     label: Label
     type: Type
@@ -806,13 +789,12 @@ technical_list:
   button_item:
     copy_hint: Click to copy button name
     string: String
-    invisible_condition: Invisible Condition
+    invisible_condition: Invisible if
     context: Context
     confirm: Confirm
     help: Help
     icon: Icon
     hotkey: "Hotkey:"
-    conditional_hint: "* indicates conditional behavior based on button state"
   model_actions:
     view_fields: View model fields (ir.model.fields)
     view_server_actions: View server actions (ir.actions.server)
@@ -876,14 +858,14 @@ technical_list:
     no_arch: No XML available
     copy_arch: Copy XML
   database_info:
-    title: Database Information
+    title: Database
     version: Version
     database: Database
     server_info: Server Info
     language: Language
     debug_mode: Debug Mode
   record_info:
-    title: Record Information
+    title: Record
     model: Model
     record_id: Record ID
     view_type: View Type

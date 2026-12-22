@@ -7,20 +7,12 @@ import { StateMessage } from "@/components/ui/status";
 import { setSearchQuery } from "@/screens/options/options-nav";
 import { t } from "@/services/i18n-service";
 
-import { IconTile, type OptionTone } from "./option-card";
+import { HeaderIcon } from "./option-card";
 
-export const PageHeader = (props: {
-  eyebrow: string;
-  title: string;
-  description: string;
-  meta?: JSX.Element;
-}) => (
+export const PageHeader = (props: { title: string; description: string; meta?: JSX.Element }) => (
   <header class="mb-6 flex flex-col gap-3 sm:mb-9 md:flex-row md:items-start md:justify-between md:gap-6">
     <div class="max-w-162.5">
-      <p class="font-mono text-small font-medium tracking-[0.14em] text-ink-3 uppercase rtl:font-sans rtl:tracking-normal">
-        {props.eyebrow}
-      </p>
-      <h1 class="mt-1.25 font-display text-display-sm font-semibold tracking-[-0.04em] sm:text-display">
+      <h1 class="font-display text-display-sm font-medium tracking-[-0.02em] sm:text-display">
         {props.title}
       </h1>
       <p class="mt-2 text-xs/relaxed text-pretty text-ink-2 sm:text-title/relaxed">
@@ -38,18 +30,20 @@ export const PageHeader = (props: {
 export const SectionHeader = (props: {
   id: string;
   icon: IconData;
-  tone?: OptionTone;
   title: string;
   description: string;
 }) => (
-  <header data-slot="options-section-header" class="mb-3.75 flex items-center gap-2.75">
-    <IconTile icon={props.icon} tone={props.tone} size="lg" />
-    <div>
-      <h2 id={props.id} class="font-display text-headline font-semibold tracking-tight">
-        {props.title}
-      </h2>
-      <p class="mt-0.5 text-label text-ink-3">{props.description}</p>
-    </div>
+  <header
+    data-slot="options-section-header"
+    class="mb-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1"
+  >
+    <span class="self-center">
+      <HeaderIcon icon={props.icon} size="lg" />
+    </span>
+    <h2 id={props.id} class="font-display text-headline font-medium">
+      {props.title}
+    </h2>
+    <p class="text-label text-ink-3">{props.description}</p>
   </header>
 );
 

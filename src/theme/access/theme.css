@@ -99,7 +99,7 @@
 
   /*
    * Type scale of mockup 07 (1rem = 16px): 16px body and labels, 15px descriptions
-   * and DevTools text, 14px metadata, 12px floor (mono uppercase micro labels only).
+   * and DevTools text, 14px metadata, 12px floor.
    * Scaled by the large text preference.
    */
   --ot-text-micro: calc(12px * var(--ot-text-scale));

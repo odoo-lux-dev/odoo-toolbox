@@ -26,7 +26,6 @@ const Section = (props: { section: SettingsSectionDef }) => (
     <SectionHeader
       id={props.section.id}
       icon={props.section.icon}
-      tone={props.section.tone}
       title={t(props.section.label)}
       description={t(props.section.description)}
     />
@@ -124,7 +123,6 @@ export const OptionsPage = () => {
   return (
     <div>
       <PageHeader
-        eyebrow={t("options.page.settings_eyebrow")}
         title={t("options.page.settings_title")}
         description={t("options.page.settings_desc")}
       />

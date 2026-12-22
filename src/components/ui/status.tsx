@@ -21,8 +21,6 @@ const DOT_BG: Record<StatusTone, string> = {
 /** Small status dot + text (valid JSON, connected, ...). */
 export const StatusDot = (props: {
   tone?: StatusTone;
-  /** Live status: a halo pulses around the dot (disabled with reduced motion). */
-  pulse?: boolean;
   /** Text size step (passing a text-* class would conflict with the default). */
   size?: "caption" | "small";
   class?: string;
@@ -37,13 +35,9 @@ export const StatusDot = (props: {
     data-tone={props.tone && props.tone !== "success" ? props.tone : undefined}
   >
     <span
-      class={cx("relative size-1.5 shrink-0 rounded-full", DOT_BG[props.tone ?? "success"])}
+      class={cx("size-1.5 shrink-0 rounded-full", DOT_BG[props.tone ?? "success"])}
       aria-hidden="true"
-    >
-      <Show when={props.pulse}>
-        <span class="absolute inset-0 animate-ping rounded-full bg-inherit opacity-60 motion-reduce:hidden" />
-      </Show>
-    </span>
+    />
     {props.children}
   </span>
 );
@@ -52,12 +46,10 @@ interface NoteProps {
   tone?: "info" | "warning" | "error";
   /** Custom icon; each tone has a default one. Pass `null` for no icon. */
   icon?: JSX.Element | null;
-  title?: JSX.Element;
   class?: string;
   children?: JSX.Element;
 }
 
-/** Notice: icon + text in a box tinted by its tone (`.ot-note`). */
 export const Note = (props: NoteProps) => {
   const icon = () =>
     props.icon !== undefined ? (
@@ -74,12 +66,7 @@ export const Note = (props: NoteProps) => {
       <Show when={icon()}>
         <span class="ot-note-icon">{icon()}</span>
       </Show>
-      <div class="min-w-0 text-pretty">
-        <Show when={props.title}>
-          <strong class="font-semibold text-ink">{props.title}</strong>{" "}
-        </Show>
-        {props.children}
-      </div>
+      <div class="min-w-0 text-pretty">{props.children}</div>
     </div>
   );
 };

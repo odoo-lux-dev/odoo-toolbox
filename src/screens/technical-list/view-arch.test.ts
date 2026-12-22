@@ -4,6 +4,7 @@ import {
   buildOutsideFields,
   formatFieldValue,
   readHiddenElements,
+  readX2many,
   type ExpressionScope,
   type ViewArch,
 } from "./view-arch";
@@ -193,6 +194,28 @@ describe("formatFieldValue", () => {
     );
     expect(formatFieldValue(12.5, "float")).toBe("12.5");
     expect(formatFieldValue({ a: 1 }, "json")).toBe('{"a":1}');
+  });
+});
+
+describe("readX2many", () => {
+  const fields = {
+    line_ids: { type: "one2many", relation: "sale.order.line" },
+    name: { type: "char" },
+  };
+
+  test("counts the lines of a list, unsaved ones included", () => {
+    expect(
+      readX2many({ fields, values: { line_ids: { currentIds: [1, "virtual_2"] } } }, "line_ids"),
+    ).toEqual({ count: 2, relation: "sale.order.line" });
+    expect(readX2many({ fields, values: { line_ids: { currentIds: [] } } }, "line_ids")).toEqual({
+      count: 0,
+      relation: "sale.order.line",
+    });
+  });
+
+  test("is unknown for other types and for fields the record does not hold", () => {
+    expect(readX2many({ fields, values: { name: "S0001" } }, "name")).toBeNull();
+    expect(readX2many({ fields, values: {} }, "line_ids")).toBeNull();
   });
 });
 

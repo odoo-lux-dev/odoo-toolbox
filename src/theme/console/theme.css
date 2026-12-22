@@ -1,12 +1,11 @@
 /**
  * UI theme "console" — mockups/03-console-design (v0.3).
  *
- * A developer workbench: the chrome recedes, the data stays. Official Odoo palette
- * (primary #714B67, secondary #017E84 darkened to #01696E for small mono text) on warm
- * graphite & paper neutrals in light, warm "terminal graphite" in dark. IBM Plex Sans for
- * the interface, IBM Plex Mono for the structure (slugs, counters, field names, hints).
- * Dense (28px controls, 27px table rows), 1px hairlines, 2–8px radii, no shadow except on
- * floating surfaces. The plum is a 2px rail and the active marker, not a slab.
+ * A developer workbench: the chrome recedes, the data stays. Ink primary and Odoo teal
+ * (#017E84 darkened to #01696E for small mono text) on warm graphite & paper neutrals in
+ * light, warm "terminal graphite" in dark. IBM Plex Sans for the interface, IBM Plex Mono
+ * for the structure (slugs, counters, field names, hints). Dense (28px controls, 27px
+ * table rows), 1px hairlines, 2–8px radii, no shadow except on floating surfaces.
  * Font files are declared in ./fonts.css (extension pages only).
  *
  * Palette and contrast ratios: mockups/03-console-design/brand-spec.md (branch design/mockups).
@@ -24,8 +23,8 @@
   --color-base-200: #f6f5f2;
   --color-base-300: #eceae5;
   --color-base-content: #1c1b19;
-  --color-primary: #714b67;
-  --color-primary-content: #ffffff;
+  --color-primary: #1c1b19;
+  --color-primary-content: #fbfbf9;
   --color-secondary: #01696e;
   --color-secondary-content: #ffffff;
   --color-accent: #01696e;
@@ -59,8 +58,8 @@
   --color-base-200: #161618;
   --color-base-300: #242428;
   --color-base-content: #edece8;
-  --color-primary: #c79bbe;
-  --color-primary-content: #1e141b;
+  --color-primary: #edece8;
+  --color-primary-content: #18181b;
   --color-secondary: #4fc7c4;
   --color-secondary-content: #0c2120;
   --color-accent: #4fc7c4;
@@ -98,20 +97,16 @@
   --ot-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --ot-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  /*
-   * Console scale (mockup 03): 12.5px body, 11.5px controls, 8–9px mono metadata.
-   * Scaled by the large text preference.
-   */
-  --ot-text-micro: calc(7.5px * var(--ot-text-scale));
-  --ot-text-caption: calc(8px * var(--ot-text-scale));
-  --ot-text-meta: calc(9px * var(--ot-text-scale));
-  --ot-text-small: calc(9.5px * var(--ot-text-scale));
-  --ot-text-note: calc(10px * var(--ot-text-scale));
-  --ot-text-ui: calc(10.5px * var(--ot-text-scale));
-  --ot-text-label: calc(11.5px * var(--ot-text-scale));
-  --ot-text-body: calc(12.5px * var(--ot-text-scale));
-  --ot-text-title: calc(13px * var(--ot-text-scale));
-  --ot-text-heading: calc(14px * var(--ot-text-scale));
+  --ot-text-micro: calc(11px * var(--ot-text-scale));
+  --ot-text-caption: calc(11px * var(--ot-text-scale));
+  --ot-text-meta: calc(11px * var(--ot-text-scale));
+  --ot-text-small: calc(11.5px * var(--ot-text-scale));
+  --ot-text-note: calc(11.5px * var(--ot-text-scale));
+  --ot-text-ui: calc(12px * var(--ot-text-scale));
+  --ot-text-label: calc(12.5px * var(--ot-text-scale));
+  --ot-text-body: calc(13px * var(--ot-text-scale));
+  --ot-text-title: calc(13.5px * var(--ot-text-scale));
+  --ot-text-heading: calc(14.5px * var(--ot-text-scale));
   --ot-text-headline: calc(17px * var(--ot-text-scale));
   --ot-text-display-sm: calc(24px * var(--ot-text-scale));
   --ot-text-display: calc(28px * var(--ot-text-scale));
@@ -183,9 +178,9 @@
   --ot-ink-3: #726d64;
   --ot-ink-4: #99938a;
 
-  --ot-primary-strong: #5a3a52;
-  --ot-primary-soft: #f1e8ee;
-  --ot-primary-tint: #e6d7e1;
+  --ot-primary-strong: #01696e;
+  --ot-primary-soft: #e2f0ef;
+  --ot-primary-tint: #cbe6e4;
   --ot-accent-strong: #01575b;
   --ot-accent-soft: #e2f0ef;
   --ot-accent-tint: #cbe6e4;
@@ -201,7 +196,6 @@
 
   --ot-scrim: rgba(28, 27, 25, 0.32);
 
-  /* Neutral command strip: the brand is a 2px rail (see the popup header tweak) */
   --ot-topbar: #fbfbf9;
   --ot-topbar-content: #1c1b19;
   --ot-topbar-muted: #726d64;
@@ -251,9 +245,9 @@
   --ot-ink-3: #8b877f;
   --ot-ink-4: #6f6b64;
 
-  --ot-primary-strong: #d8b2d0;
-  --ot-primary-soft: #2b2029;
-  --ot-primary-tint: #3a2b37;
+  --ot-primary-strong: #7bdad6;
+  --ot-primary-soft: #14302f;
+  --ot-primary-tint: #1c403e;
   --ot-accent-strong: #7bdad6;
   --ot-accent-soft: #14302f;
   --ot-accent-tint: #1c403e;
@@ -330,8 +324,8 @@
       }
 
       & .btn-primary:not(.btn-soft, .btn-outline, .btn-ghost, .btn-link):hover {
-        --btn-bg: var(--ot-primary-strong);
-        --btn-border: var(--ot-primary-strong);
+        --btn-bg: color-mix(in oklab, var(--color-primary) 85%, var(--color-base-100));
+        --btn-border: var(--btn-bg);
       }
 
       & .btn-ghost:not(.btn-active):hover {
@@ -418,13 +412,10 @@
         --input-color: var(--color-primary);
       }
 
-      /* Badges: square mono tags */
       & .badge {
         border-radius: 2px;
         font-family: var(--ot-font-mono);
         font-weight: 500;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
       }
 
       & .badge-soft.badge-primary {
@@ -476,7 +467,6 @@
         color: var(--ot-ink);
       }
 
-      /* Navigation: current item = surface-3 + 2px plum rail */
       & .ot-nav-item {
         border-radius: var(--ot-radius-tight);
         font-size: var(--ot-text-label);
@@ -489,7 +479,7 @@
       & .ot-nav-item:is([aria-current], [aria-pressed="true"]) {
         background-color: var(--ot-surface-3);
         color: var(--ot-ink);
-        box-shadow: inset 2px 0 0 var(--color-primary);
+        box-shadow: inset 2px 0 0 var(--color-accent);
       }
 
       & .ot-nav-subitem {
@@ -504,22 +494,12 @@
         font-weight: 400;
         letter-spacing: 0.01em;
       }
-
-      /* Count pills and chips: square mono tags */
-      & .ot-pill {
-        border-radius: 2px;
-      }
-    }
-
-    /* Popup header: neutral strip, the brand is a 2px top rail */
-    [data-ui-theme="console"] [data-slot="popup-header"] {
-      box-shadow: inset 0 2px 0 var(--color-primary);
     }
 
     /* Active nav item rail on the inline-start side in RTL locales too */
     [data-ui-theme="console"][dir="rtl"] .ot-nav-item:is([aria-current], [aria-pressed="true"]),
     [data-ui-theme="console"] [dir="rtl"] .ot-nav-item:is([aria-current], [aria-pressed="true"]) {
-      box-shadow: inset -2px 0 0 var(--color-primary);
+      box-shadow: inset -2px 0 0 var(--color-accent);
     }
   }
 }

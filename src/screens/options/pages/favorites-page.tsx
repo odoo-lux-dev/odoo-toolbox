@@ -6,6 +6,7 @@ import {
 import { createMemo, createSignal, Show, For, onCleanup, onMount } from "solid-js";
 
 import { Badge } from "@/components/ui/badge";
+import { CountPill } from "@/components/ui/chip";
 import { matchesQuery } from "@/components/ui/command-registry";
 import { HugeiconsIcon } from "@/components/ui/hugeicons-icon";
 import { LiveRegion } from "@/components/ui/live-region";
@@ -75,15 +76,12 @@ export const FavoritesPage = () => {
     <div>
       <LiveRegion message={searchAnnouncement()} />
       <PageHeader
-        eyebrow={t("options.page.favorites_eyebrow")}
         title={t("options.page.favorites_title")}
         description={t("options.page.favorites_desc")}
         meta={
           <>
             <Show when={count() > 0}>
-              <Badge variant="soft" color="primary" size="sm">
-                {countLabel(count())}
-              </Badge>
+              <CountPill>{countLabel(count())}</CountPill>
             </Show>
             <a
               class="btn border-line bg-surface btn-sm"
@@ -120,7 +118,7 @@ export const FavoritesPage = () => {
               variant="soft"
               color="accent"
               size="xs"
-              class="gap-1 before:size-1.25 before:rounded-full before:bg-current"
+              class="gap-1 text-caption before:size-1.25 before:rounded-full before:bg-current"
             >
               {t("options.favorites_list.auto_saved")}
             </Badge>

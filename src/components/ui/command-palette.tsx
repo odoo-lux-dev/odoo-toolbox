@@ -223,7 +223,7 @@ const CommandPaletteDialog = (props: CommandPaletteProps) => {
         onKeyDown={handleKeyDown}
       >
         <header class="flex items-center gap-2 border-b border-line-soft px-3 py-2">
-          <span class="inline-flex items-center gap-1 rounded-tight bg-primary-soft px-1.5 py-0.5 font-mono text-caption font-medium text-primary uppercase">
+          <span class="inline-flex items-center gap-1 rounded-tight bg-surface-3 px-1.5 py-0.5 text-caption font-medium text-ink-2">
             <HugeiconsIcon icon={CommandIcon} size={11} strokeWidth={1.8} />
             {labels.scope}
           </span>
@@ -278,7 +278,7 @@ const CommandPaletteDialog = (props: CommandPaletteProps) => {
             <For each={groups()}>
               {(group) => (
                 <div role="group" aria-label={group.label} class="pb-1">
-                  <div class="flex items-center justify-between px-2 pt-2 pb-1 font-mono text-caption tracking-wider text-ink-4 uppercase rtl:font-sans rtl:tracking-normal">
+                  <div class="flex items-center justify-between px-2 pt-2 pb-1 text-small font-medium text-ink-3">
                     <span>{group.label}</span>
                     <span>{group.items.length}</span>
                   </div>

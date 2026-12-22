@@ -7,28 +7,21 @@
  */
 import { children, createSignal, onCleanup, onMount, Show, splitProps, type JSX } from "solid-js";
 
-import { Chip, CountPill } from "@/components/ui/chip";
+import { Chip } from "@/components/ui/chip";
 import { cx } from "@/components/ui/cx";
 import { Panel as BasePanel } from "@/components/ui/panel";
 import { StatusDot } from "@/components/ui/status";
 import { railCollapsed } from "@/screens/devtools/router";
 
-/** Small mono uppercase label (section eyebrows, field labels, table headers). */
-export const EYEBROW_CLASS =
-  "font-mono text-caption font-medium tracking-[0.09em] text-ink-3 uppercase";
+export const LABEL_CLASS = "text-ui font-medium text-ink-2";
 
-export const Eyebrow = (props: { class?: string; children: JSX.Element }) => (
-  <span class={cx(EYEBROW_CLASS, props.class)}>{props.children}</span>
+export const SectionLabel = (props: { class?: string; children: JSX.Element }) => (
+  <span class={cx(LABEL_CLASS, props.class)}>{props.children}</span>
 );
 
 /** Technical name of the RPC behind a tab (`search_read`, `write`, ...). */
-export const MethodBadge = (props: {
-  tone?: "primary" | "warning" | "error" | "neutral";
-  children: JSX.Element;
-}) => (
-  <Chip shape="pill" tone={props.tone ?? "primary"}>
-    {props.children}
-  </Chip>
+export const MethodBadge = (props: { danger?: boolean; children: JSX.Element }) => (
+  <Chip tone={props.danger ? "error" : "default"}>{props.children}</Chip>
 );
 
 interface RailFieldProps {
@@ -66,7 +59,6 @@ export const railFields = (): { label: string; target: HTMLElement }[] =>
       return label && target ? [{ label, target }] : [];
     });
 
-/** Dense form field of the query rail: mono label row, control, help line. */
 export const RailField = (props: RailFieldProps) => {
   let element!: HTMLDivElement;
   onMount(() => {
@@ -84,10 +76,10 @@ export const RailField = (props: RailFieldProps) => {
             props.metaAction ? "items-center" : "items-baseline",
           )}
         >
-          <span class={EYEBROW_CLASS}>
+          <span class={LABEL_CLASS}>
             {props.label}
             <Show when={props.required}>
-              <span class="ms-1 text-warning" aria-hidden="true">
+              <span class="ms-0.5 text-ink-3" aria-hidden="true">
                 *
               </span>
             </Show>
@@ -95,7 +87,7 @@ export const RailField = (props: RailFieldProps) => {
           <Show when={props.meta || props.metaAction}>
             <span class="flex min-w-0 items-center gap-1">
               <Show when={props.meta}>
-                <span class="truncate font-mono text-caption text-ink-4">{props.meta}</span>
+                <span class="truncate text-caption text-ink-3 tabular-nums">{props.meta}</span>
               </Show>
               {props.metaAction}
             </span>
@@ -122,11 +114,8 @@ export const RailField = (props: RailFieldProps) => {
 };
 
 interface WorkspaceHeaderProps {
-  eyebrow?: JSX.Element;
   title: JSX.Element;
-  /** Count pill displayed next to the title. */
   count?: JSX.Element;
-  /** Mono breadcrumb of the query (`res.partner · search_read`). */
   path?: JSX.Element;
   actions?: JSX.Element;
   class?: string;
@@ -141,13 +130,10 @@ export const WorkspaceHeader = (props: WorkspaceHeaderProps) => (
     )}
   >
     <div class="flex min-w-0 items-baseline gap-2">
-      <Show when={props.eyebrow}>
-        <Eyebrow class="shrink-0">{props.eyebrow}</Eyebrow>
-      </Show>
-      <h2 class="flex shrink-0 items-center gap-1.5 font-display text-base font-semibold tracking-tight whitespace-nowrap text-ink">
+      <h2 class="flex shrink-0 items-center gap-1.5 font-display text-base font-medium whitespace-nowrap text-ink">
         {props.title}
         <Show when={props.count !== undefined}>
-          <CountPill>{props.count}</CountPill>
+          <span class="text-ui font-normal text-ink-3 tabular-nums">{props.count}</span>
         </Show>
       </h2>
       <Show when={props.path}>
@@ -190,7 +176,6 @@ export const Panel = (props: JSX.HTMLAttributes<HTMLElement> & { children: JSX.E
 };
 
 interface RailProps {
-  eyebrow: string;
   title: string;
   headerEnd?: JSX.Element;
   footer: JSX.Element;
@@ -208,15 +193,10 @@ export const Rail = (props: RailProps) => {
         railCollapsed() ? "hidden" : undefined,
       )}
     >
-      <header class="flex shrink-0 items-start justify-between gap-2.5 border-b border-line-soft px-3.5 pt-3 pb-2.5">
-        <div class="min-w-0">
-          <Eyebrow>{props.eyebrow}</Eyebrow>
-          <h1 class="mt-0.5 truncate font-display text-base font-semibold tracking-tight text-ink">
-            {props.title}
-          </h1>
-        </div>
+      <header class="flex shrink-0 items-center justify-between gap-2.5 border-b border-line-soft px-3.5 py-3">
+        <h1 class="min-w-0 truncate font-display text-base font-medium text-ink">{props.title}</h1>
         <Show when={headerEnd()}>
-          <span class="mt-0.5 shrink-0">{headerEnd()}</span>
+          <span class="shrink-0">{headerEnd()}</span>
         </Show>
       </header>
 

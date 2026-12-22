@@ -29,13 +29,8 @@ import {
 import { HIGHLIGHT_CLASSES, createHighlighter, scrollIntoViewIfHidden } from "./highlighter";
 import { readDatabaseInfo } from "./page-info";
 import type { DatabaseInfo, ElementTarget, FieldInfo, ViewInfo } from "./types";
-import { loadOutsideFields, outsideFieldsKey, readViewInfo } from "./view-info";
-import {
-  findPickTarget,
-  findTargetElements,
-  isScannedNode,
-  readPickedElement,
-} from "./view-scanner";
+import { loadOutsideFields, outsideFieldsKey, readPickedInfo, readViewInfo } from "./view-info";
+import { findPickTarget, findTargetElements, isScannedNode } from "./view-scanner";
 
 export interface FieldDetailsTarget {
   model: string;
@@ -136,7 +131,7 @@ const createSidebarStore = () => {
 
   const picked = createMemo(() => {
     const element = selectedElement();
-    return element ? readPickedElement(element) : null;
+    return element ? readPickedInfo(element) : null;
   });
 
   createEffect(() => {

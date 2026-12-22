@@ -28,9 +28,8 @@ interface InfoSectionProps {
 }
 
 const headerClasses =
-  "flex min-h-9 w-full items-center gap-2 bg-surface px-3 text-start text-ink transition-colors duration-150 ease-theme";
+  "flex min-h-9 w-full items-center gap-2.5 bg-transparent px-4 text-start text-ink transition-colors duration-150 ease-theme";
 
-/** Info card of the technical list (database, record, website): titled copyable rows. */
 export const InfoSection = (props: InfoSectionProps) => {
   const sidebar = useSidebar();
   const visibleRows = () =>
@@ -39,16 +38,14 @@ export const InfoSection = (props: InfoSectionProps) => {
 
   const header = () => (
     <>
-      <span class="flex shrink-0 text-primary">
-        <HugeiconsIcon icon={props.icon} size={14} strokeWidth={1.6} />
+      <span class="flex shrink-0 text-ink-3">
+        <HugeiconsIcon icon={props.icon} size={16} strokeWidth={1.6} />
       </span>
-      <h3 class="m-0 min-w-0 truncate font-display text-title font-semibold tracking-tight">
-        {props.title}
-      </h3>
+      <h3 class="m-0 min-w-0 truncate text-ui font-medium">{props.title}</h3>
       <span class="ms-auto flex shrink-0 items-center gap-2">
         {props.aside}
         <Show when={props.collapseId}>
-          <span class="font-mono text-ui text-ink-3">{visibleRows().length}</span>
+          <span class="text-ui text-ink-3 tabular-nums">{visibleRows().length}</span>
           <HugeiconsIcon
             icon={ArrowRight01Icon}
             size={13}
@@ -61,14 +58,14 @@ export const InfoSection = (props: InfoSectionProps) => {
   );
 
   return (
-    <section class="ot-card overflow-hidden bg-surface-2">
+    <section class="border-b border-solid border-line">
       <Show when={props.collapseId} fallback={<div class={headerClasses}>{header()}</div>}>
         {(id) => (
           <button
             type="button"
             onClick={() => sidebar.toggleSection(id())}
             aria-expanded={isExpanded()}
-            class={`${headerClasses} cursor-pointer hover:bg-surface-3`}
+            class={`${headerClasses} cursor-pointer hover:bg-surface-2`}
             title={
               isExpanded()
                 ? t("technical_list.info_section.collapse")
@@ -80,7 +77,7 @@ export const InfoSection = (props: InfoSectionProps) => {
         )}
       </Show>
       <Show when={isExpanded()}>
-        <div class="flex flex-col border-t border-solid border-line">
+        <div class="flex flex-col border-t border-solid border-line-soft bg-surface-2 py-1">
           <Index each={visibleRows()}>
             {(row) => (
               <InfoItem

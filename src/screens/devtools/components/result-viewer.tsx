@@ -13,6 +13,7 @@ import { HugeiconsIcon, type IconData } from "@/components/ui/hugeicons-icon";
 import { LiveRegion } from "@/components/ui/live-region";
 import { PanelHeader } from "@/components/ui/panel";
 import { Segmented } from "@/components/ui/segmented";
+import { InfoTooltip } from "@/components/ui/tooltip";
 import { hasDateField } from "@/screens/devtools/components/calendar-utils";
 import { Panel, WorkspaceHeader } from "@/screens/devtools/components/devtools-ui";
 import { openRecords } from "@/screens/devtools/components/record-actions";
@@ -91,25 +92,17 @@ export const ResultViewer = (props: ResultViewerProps) => {
     />
   );
 
-  /** Right-click hint, next to the view switch (full text on wide panels, icon only otherwise). */
   const contextMenuHint = () => (
-    <span
-      class="inline-flex shrink-0 items-center gap-1.5 text-caption text-ink-4"
-      title={t("devtools.result_viewer.context_menu_hint")}
-    >
-      <HugeiconsIcon icon={InformationCircleIcon} size={13} strokeWidth={1.6} />
-      <span class="max-xl:sr-only">{t("devtools.result_viewer.context_menu_hint")}</span>
-    </span>
+    <InfoTooltip
+      label={t("options.shell.more_info")}
+      content={t("devtools.result_viewer.context_menu_hint")}
+      icon={<HugeiconsIcon icon={InformationCircleIcon} size={14} strokeWidth={1.6} />}
+    />
   );
 
-  /** Model, then the records and fields counts once loaded. */
   const headerPath = () => (
-    <Show when={queryModel()}>
-      {queryModel()}
-      <Show when={hasRecords() && !resultStore.loading}>
-        {" · "}
-        <PaginationInfo showRecords fieldCount={sortedFieldNames(records()!).length} />
-      </Show>
+    <Show when={queryModel() && hasRecords() && !resultStore.loading}>
+      <PaginationInfo showRecords fieldCount={sortedFieldNames(records()!).length} />
     </Show>
   );
 
@@ -257,7 +250,13 @@ export const ResultViewer = (props: ResultViewerProps) => {
         }
       >
         <section class="flex min-h-0 flex-1 flex-col overflow-hidden bg-surface">
-          <WorkspaceHeader title={props.title} path={headerPath()} actions={headerActions()} />
+          <WorkspaceHeader
+            title={
+              <span classList={{ "font-mono": !!queryModel() }}>{queryModel() ?? props.title}</span>
+            }
+            path={headerPath()}
+            actions={headerActions()}
+          />
           {states(() => recordsView(viewMode()))}
         </section>
       </Show>

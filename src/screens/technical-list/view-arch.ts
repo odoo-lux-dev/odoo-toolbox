@@ -69,6 +69,19 @@ export const formatFieldValue = (value: unknown, type: string): string => {
   }
 };
 
+const X2MANY_TYPES = new Set(["one2many", "many2many"]);
+
+export const readX2many = (
+  { fields, values }: Pick<ViewArch, "fields" | "values">,
+  name: string,
+): { count: number; relation: string } | null => {
+  const relation = fields[name]?.relation;
+  if (!relation || !X2MANY_TYPES.has(fields[name]?.type ?? "")) return null;
+  const list = values[name] as { currentIds?: unknown; resIds?: unknown } | null | undefined;
+  const ids = list?.currentIds ?? list?.resIds;
+  return Array.isArray(ids) ? { count: ids.length, relation } : null;
+};
+
 const fieldModifier = (
   node: Element,
   field: ModelField | undefined,

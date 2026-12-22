@@ -7,92 +7,70 @@ import { t } from "@/utils/i18n-page";
 
 import type { ButtonInfo } from "../types";
 import {
-  ConditionalHint,
-  DebugInfoList,
   HiddenBadge,
   InvisibleBadge,
-  TechnicalBadge,
-  TechnicalCard,
+  TechnicalEntries,
+  type TechnicalEntry,
+  TechnicalRow,
 } from "./technical-card";
 
 export const ButtonItem = (props: { button: ButtonInfo; selected?: boolean }) => {
   const debugInfo = () => props.button.debugInfo;
   const invisible = () => debugInfo()?.invisible ?? props.button.invisibleCondition;
+  const entries = (): TechnicalEntry[] => {
+    const info = debugInfo();
+    return [
+      {
+        label: t("technical_list.button_item.string"),
+        value: info?.string !== props.button.label && info?.string,
+      },
+      {
+        label: t("technical_list.button_item.invisible_condition"),
+        value: isDynamicCondition(invisible()) && invisible(),
+      },
+      { label: t("technical_list.button_item.context"), value: info?.context },
+      { label: t("technical_list.button_item.confirm"), value: info?.confirm },
+      { label: t("technical_list.button_item.help"), value: info?.help },
+      { label: t("technical_list.button_item.icon"), value: info?.icon },
+    ];
+  };
 
   return (
-    <TechnicalCard
+    <TechnicalRow
       target={{ kind: "button", name: props.button.name, type: props.button.type }}
       selected={props.selected}
-    >
-      <div class="flex items-start justify-between gap-2">
+      type={props.button.type}
+      hasFlags={!!props.button.label || !!invisible() || !!props.button.hotkey}
+      name={
         <CopyableText
           value={props.button.name}
           title={t("technical_list.button_item.copy_hint")}
           class="text-xs"
         />
-        <TechnicalBadge
-          tone={props.button.type === "object" ? "primary" : "warning"}
-          title={props.button.type}
-          class="max-w-[45%] shrink-0"
-        >
-          {props.button.type}
-        </TechnicalBadge>
-      </div>
-
-      <Show when={props.button.label}>
-        <p class="m-0 mt-1.5 text-xs text-ink-2">{props.button.label}</p>
-      </Show>
-
-      <Show when={invisible()}>
-        <div class="mt-2 flex flex-wrap gap-1">
-          <HiddenBadge reason={props.button.hiddenReason} />
-          <InvisibleBadge value={invisible()} />
-        </div>
-      </Show>
-
-      <Show when={isDynamicCondition(invisible())}>
-        <ConditionalHint>{t("technical_list.button_item.conditional_hint")}</ConditionalHint>
-      </Show>
-
-      <Show when={debugInfo()}>
-        {(info) => (
-          <DebugInfoList
-            items={[
-              {
-                key: "string",
-                label: t("technical_list.button_item.string"),
-                value: info().string,
-              },
-              {
-                key: "invisible",
-                label: t("technical_list.button_item.invisible_condition"),
-                value: info().invisible,
-                condition: () => isDynamicCondition(info().invisible),
-              },
-              {
-                key: "context",
-                label: t("technical_list.button_item.context"),
-                value: info().context,
-                serialize: true,
-              },
-              {
-                key: "confirm",
-                label: t("technical_list.button_item.confirm"),
-                value: info().confirm,
-              },
-              { key: "help", label: t("technical_list.button_item.help"), value: info().help },
-              { key: "icon", label: t("technical_list.button_item.icon"), value: info().icon },
-            ]}
-          />
-        )}
-      </Show>
-
-      <Show when={props.button.hotkey}>
-        <div class="mt-2 flex items-center gap-1.5 text-ui text-ink-3">
-          <span>{t("technical_list.button_item.hotkey")}</span>
-          <Kbd size="sm">{props.button.hotkey}</Kbd>
-        </div>
-      </Show>
-    </TechnicalCard>
+      }
+      flags={
+        <span class="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
+          <Show when={props.button.label}>
+            <span class="max-w-full min-w-0 truncate text-ui text-ink-2" title={props.button.label}>
+              {props.button.label}
+            </span>
+          </Show>
+          <Show when={invisible()}>
+            <HiddenBadge reason={props.button.hiddenReason} />
+            <InvisibleBadge value={invisible()} />
+          </Show>
+          <Show when={props.button.hotkey}>
+            <span
+              class="inline-flex items-center gap-1 text-ui text-ink-3"
+              title={t("technical_list.button_item.hotkey")}
+            >
+              <Kbd size="sm">{props.button.hotkey}</Kbd>
+            </span>
+          </Show>
+        </span>
+      }
+    >
+      <TechnicalEntries items={entries()} />
+    </TechnicalRow>
   );
 };

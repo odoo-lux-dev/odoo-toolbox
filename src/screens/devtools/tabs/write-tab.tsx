@@ -74,8 +74,7 @@ export const WriteTab = () => {
         <QueryFormSidebar
           title={t("devtools.nav.write")}
           method="write"
-          methodTone="warning"
-          recordIds={{ help: t("devtools.write.record_ids_help"), required: true }}
+          recordIds={{ required: true }}
           primaryAction={{ label: t("devtools.write.load_records"), run: loadTargetRecords }}
           onClear={draft.clear}
           isLoading={mutation.isRunning()}
@@ -84,7 +83,6 @@ export const WriteTab = () => {
       }
       title={t("devtools.write.title")}
       headerActions={<JsonDraftActions draft={draft} busy={mutation.isRunning()} />}
-      warningTitle={t("devtools.write.warning")}
       warningText={t("devtools.write.warning_desc")}
       caption={updatedRecordsCaption}
     >

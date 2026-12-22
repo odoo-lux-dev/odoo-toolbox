@@ -152,7 +152,7 @@ export const ModelActions = (props: { model: string; info: ControllerInfo }) => 
   const closeModal = () => setOpenModal(null);
 
   return (
-    <div class="flex flex-wrap items-center gap-1.5 border-t border-solid border-line bg-surface px-3 py-2">
+    <div class="flex flex-wrap items-center gap-1.5 border-t border-solid border-line-soft bg-surface-2 px-4 py-2">
       <For each={actions}>
         {(action) => (
           <Show when={(action.visible?.() ?? true) && (!action.run || viewsAvailable)}>

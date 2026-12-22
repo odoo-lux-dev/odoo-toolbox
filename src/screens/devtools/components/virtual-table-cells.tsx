@@ -74,10 +74,10 @@ export const PivotCorner = (props: { width: number; height: number }) => (
         class="stroke-line-strong"
       />
     </svg>
-    <span class="absolute inset-y-0 inset-s-2 flex items-center font-mono text-caption font-medium text-ink-3 uppercase">
+    <span class="absolute inset-y-0 inset-s-2 flex items-center text-caption font-medium text-ink-3">
       {t("devtools.virtual_table.fields_header")}
     </span>
-    <span class="absolute inset-y-0 inset-e-2 flex items-center font-mono text-caption font-medium text-ink-3 uppercase">
+    <span class="absolute inset-y-0 inset-e-2 flex items-center text-caption font-medium text-ink-3">
       {t("devtools.virtual_table.ids_header")}
     </span>
   </div>

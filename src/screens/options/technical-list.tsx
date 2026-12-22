@@ -47,7 +47,6 @@ const TechnicalListCard = () => {
     <OptionCard
       card={TechnicalListOption}
       icon={SidebarRightIcon}
-      tone="accent"
       description={t("options.settings.technical_sidebar_desc")}
       info={<TechnicalListInfo />}
       keywords="technical sidebar fields database context inspector panel position"
