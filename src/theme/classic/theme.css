@@ -312,7 +312,13 @@
       }
 
       & .btn-soft.btn-accent {
+        --btn-bg: var(--ot-accent-soft);
         --btn-fg: var(--ot-accent-strong);
+        --btn-border: transparent;
+      }
+
+      & .btn-soft.btn-accent:hover {
+        --btn-bg: var(--ot-accent-tint);
       }
 
       & :is(.input, .select, .textarea):focus,
