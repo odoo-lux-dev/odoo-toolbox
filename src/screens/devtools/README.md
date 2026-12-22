@@ -1,7 +1,7 @@
 # DevTools panel
 
 The "Odoo Toolbox" tab of the browser DevTools. It explores and changes Odoo data through
-JSON-RPC against the inspected page. Read [`AGENTS.md`](../../../AGENTS.md) sections 4 and 5
+JSON-RPC against the inspected page. Read [`AGENTS.md`](../../../AGENTS.md) and [`messaging.md`](../../../.claude/rules/messaging.md)
 first.
 
 ## Entry and wiring

@@ -2,7 +2,7 @@
 
 The floating button and side panel that show the technical context of the current Odoo page:
 fields, buttons, record and view information, database and website metadata. Read
-[`AGENTS.md`](../../../AGENTS.md) sections 4 and 7 first.
+[`AGENTS.md`](../../../AGENTS.md) ("Execution contexts") first.
 
 ## Lifecycle
 

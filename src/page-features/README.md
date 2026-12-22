@@ -1,7 +1,7 @@
 # In-page features
 
 Features that change Odoo pages. They run in the page itself, so they see `window.odoo` and the
-DOM, but they have no extension API. Read [`AGENTS.md`](../../AGENTS.md) sections 4 and 7 first.
+DOM, but they have no extension API. Read [`AGENTS.md`](../../AGENTS.md) ("Execution contexts") first.
 
 ## How they run
 

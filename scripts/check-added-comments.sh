@@ -48,4 +48,4 @@ if [[ -z "$comments" ]]; then
 fi
 
 printf 'Comment lines added:\n\n%s\n\n' "$comments"
-echo "AGENTS.md §13: keep only the comments a reader of the code alone would get wrong; delete the rest."
+echo 'AGENTS.md, "Comments": keep only the comments a reader of the code alone would get wrong; delete the rest.'

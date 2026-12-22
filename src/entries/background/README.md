@@ -2,7 +2,7 @@
 
 `index.ts` is the extension's background: the only context with every extension API
 (`declarativeNetRequest`, `alarms`, `commands`, `contextMenus`, `scripting` on any tab). Read
-[`AGENTS.md`](../../../AGENTS.md) section 4 for the other contexts.
+[`AGENTS.md`](../../../AGENTS.md) ("Execution contexts") for the other contexts.
 
 ## What it does
 
@@ -54,7 +54,7 @@ Related modules outside this folder:
    - otherwise `getDebugModeUrl()` gives the target URL and the tab is updated.
 
 Why there are two mechanisms: the network rules avoid rendering a page without debug mode,
-but they can only target hosts already known. See `AGENTS.md` section 8.
+but they can only target hosts already known. See [`debug-mode.md`](../../../.claude/rules/debug-mode.md).
 
 ## Rules when editing
 
