@@ -128,7 +128,7 @@ export const archFieldPath = (element: Element): string[] => {
 };
 
 export interface PickedArchTarget {
-  tag: "field" | "button" | "page";
+  tag: "field" | "column" | "button" | "page";
   name: string;
   fieldPath: string[];
   subview?: "list" | "kanban";
@@ -137,7 +137,11 @@ export interface PickedArchTarget {
 const subviewOf = (element: Element) =>
   ancestorsOf(element).find((ancestor) => SUBVIEW_TAGS.has(ancestor.tagName))?.tagName;
 
-export const archNameOf = (element: Element) => element.getAttribute("name") ?? "";
+/** Odoo names a `<column>` without a name after its first field. */
+export const archNameOf = (element: Element) =>
+  element.getAttribute("name") ??
+  (element.tagName === "column" ? element.querySelector("field")?.getAttribute("name") : null) ??
+  "";
 
 export const findArchElements = (doc: Document, target: PickedArchTarget): Element[] => {
   const candidates = [...doc.getElementsByTagName(target.tag)].filter(

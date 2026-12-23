@@ -740,6 +740,9 @@ technical_list:
     outside_view: "Fuori vista"
     outside_view_hint: "Assente da questa vista: caricato dal server"
     copy_hint: Clicca per copiare il nome del campo
+    copy_column_hint: "Clicca per copiare il nome della colonna"
+    column_count: "$1 campo/i"
+    column_fields: "Campi di questa colonna"
     invisible_when: "Invisibile quando: $1"
     invisible: Invisibile
     invisible_conditional: Invisibile*

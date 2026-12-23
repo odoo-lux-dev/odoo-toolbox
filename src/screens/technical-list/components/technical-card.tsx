@@ -14,6 +14,7 @@ interface TechnicalRowProps {
   /** Page element(s) highlighted while the row is hovered. */
   target: ElementTarget;
   selected?: boolean;
+  parent?: ElementTarget;
   name: JSX.Element;
   hasFlags: boolean;
   flags?: JSX.Element;
@@ -28,12 +29,19 @@ export const TechnicalRow = (props: TechnicalRowProps) => {
   return (
     <div
       onMouseEnter={() => sidebar.highlight(props.target)}
-      onMouseLeave={sidebar.clearHighlight}
+      onMouseLeave={() =>
+        props.parent ? sidebar.highlight(props.parent) : sidebar.clearHighlight()
+      }
       class={cx(
-        "rounded-box border border-solid bg-surface px-3 py-2 transition-colors duration-150 ease-theme",
-        props.selected
-          ? "border-accent"
-          : "border-line focus-within:border-line-strong hover:border-line-strong",
+        "px-3 py-2",
+        props.parent
+          ? "border-t border-solid border-line-soft"
+          : cx(
+              "rounded-box border border-solid bg-surface transition-colors duration-150 ease-theme",
+              props.selected
+                ? "border-accent"
+                : "border-line focus-within:border-line-strong hover:border-line-strong",
+            ),
       )}
     >
       <div class="flex min-h-6 items-center gap-2">

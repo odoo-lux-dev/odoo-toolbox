@@ -741,6 +741,9 @@ technical_list:
     outside_view: "Outside view"
     outside_view_hint: "Not in this view: loaded from the server"
     copy_hint: Click to copy field name
+    copy_column_hint: "Click to copy column name"
+    column_count: "$1 field(s)"
+    column_fields: "Fields in this column"
     invisible_when: "Invisible when: $1"
     invisible: Invisible
     invisible_conditional: Invisible*

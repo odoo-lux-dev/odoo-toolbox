@@ -740,6 +740,9 @@ technical_list:
     outside_view: "Hors vue"
     outside_view_hint: "Absent de cette vue : chargé depuis le serveur"
     copy_hint: Cliquez pour copier le nom du champ
+    copy_column_hint: "Cliquez pour copier le nom de la colonne"
+    column_count: "$1 champ(s)"
+    column_fields: "Champs de cette colonne"
     invisible_when: "Invisible quand : $1"
     invisible: Invisible
     invisible_conditional: Invisible*

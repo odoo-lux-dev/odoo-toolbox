@@ -18,6 +18,8 @@ import type {
 
 const FIELD_SELECTOR =
   ".o_field_widget[name], .o_field_widget[data-name], .o_field_cell[name], .o_field_cell[data-name]";
+export const COLUMN_FIELD_SELECTOR = ".o_column_group_field[data-field-name]";
+const CELL_SELECTOR = ".o_field_cell[name], .o_field_cell[data-name]";
 const BUTTON_SELECTOR =
   'button[type="object"][name], button[type="object"][id], button[type="action"][name], button[type="action"][id]';
 /** Any node whose insertion/removal can change the scan result. */
@@ -33,6 +35,7 @@ export const isButtonElement = (element: Element) => element.matches(BUTTON_SELE
 
 const fieldNameOf = (element: Element) =>
   element.getAttribute("name") || element.getAttribute("data-name") || "";
+const columnFieldNameOf = (element: Element) => element.getAttribute("data-field-name") ?? "";
 const buttonNameOf = (element: Element) =>
   element.getAttribute("name") || element.getAttribute("id") || "";
 const buttonTypeOf = (element: Element) => element.getAttribute("type") as ButtonType;
@@ -107,7 +110,7 @@ const valueFromDom = (element: Element): string => {
   );
   const value = input
     ? input.value
-    : element.classList.contains("o_field_cell")
+    : element.matches(`.o_field_cell, ${COLUMN_FIELD_SELECTOR}`)
       ? (element.textContent?.trim() ?? "")
       : (element.querySelector("span:not(.fa), div:last-child")?.textContent?.trim() ?? "");
   return previewValue(value);
@@ -116,6 +119,36 @@ const valueFromDom = (element: Element): string => {
 /** A modifier can apply when always on, conditional, or applied right now (class only). */
 export const canApply = (value: Modifier, appliedNow = false) =>
   isDebugTrue(value) || (!!value && isDynamicCondition(value)) || appliedNow;
+
+const readColumnField = (element: Element): FieldInfo => {
+  const widget = element.querySelector(".o_field_widget");
+  // The field alone in its cell leaves its modifier classes on the cell.
+  const hasClass = (name: string) =>
+    !!element.closest(`${COLUMN_FIELD_SELECTOR}.${name}, .o_field_cell.${name}`);
+  return {
+    name: columnFieldNameOf(element),
+    type: widget ? typeFromClasses(widget) : "",
+    label: "",
+    value: valueFromDom(element),
+    canBeRequired: hasClass("o_required_modifier"),
+    canBeReadonly: hasClass("o_readonly_modifier"),
+    canBeInvisible: false,
+  };
+};
+
+const readColumn = (cell: Element, fieldElements: Element[]): FieldInfo => ({
+  name: fieldNameOf(cell),
+  type: "column",
+  label: labelFromDom(cell),
+  value: "",
+  canBeRequired: false,
+  canBeReadonly: false,
+  canBeInvisible: false,
+  column: {
+    listField: fieldNameOf(cell.closest(".o_field_widget") ?? cell.ownerDocument.body) || undefined,
+    fields: readUnique(fieldElements, columnFieldNameOf, readColumnField),
+  },
+});
 
 const readField = (element: Element, tooltips: TooltipIndex): FieldInfo => {
   const name = fieldNameOf(element);
@@ -169,12 +202,29 @@ const readUnique = <T extends { name: string }>(
   return Array.from(unique.values(), read).sort((a, b) => a.name.localeCompare(b.name));
 };
 
+/** Every row counts: a section or a note does not show the same fields as a product line. */
+const columnFieldsByName = (root: ParentNode) => {
+  const columns = new Map<string, Element[]>();
+  for (const element of root.querySelectorAll(COLUMN_FIELD_SELECTOR)) {
+    const cell = element.closest(CELL_SELECTOR);
+    if (!cell) continue;
+    const name = fieldNameOf(cell);
+    columns.set(name, [...(columns.get(name) ?? []), element]);
+  }
+  return columns;
+};
+
 export const scanElements = (root: ParentNode = document) => {
   const tooltips = readTooltips(root);
+  const columnFields = columnFieldsByName(root);
+  const fieldElements = [...root.querySelectorAll(FIELD_SELECTOR)].filter(
+    (element) => !element.closest(COLUMN_FIELD_SELECTOR),
+  );
   return {
-    technicalFields: readUnique(root.querySelectorAll(FIELD_SELECTOR), fieldNameOf, (el) =>
-      readField(el, tooltips),
-    ),
+    technicalFields: readUnique(fieldElements, fieldNameOf, (element) => {
+      const grouped = element.matches(CELL_SELECTOR) && columnFields.get(fieldNameOf(element));
+      return grouped ? readColumn(element, grouped) : readField(element, tooltips);
+    }),
     technicalButtons: readUnique(
       root.querySelectorAll(BUTTON_SELECTOR),
       (el) => buttonKey(buttonTypeOf(el), buttonNameOf(el)),
@@ -190,6 +240,8 @@ export const readPickedElement = (
   element: Element,
   root: ParentNode = document,
 ): PickedElement | null => {
+  const columnFields = [...element.querySelectorAll(`:scope > ${COLUMN_FIELD_SELECTOR}`)];
+  if (columnFields.length > 0) return { field: readColumn(element, columnFields) };
   if (isFieldElement(element)) return { field: readField(element, readTooltips(root)) };
   if (isButtonElement(element)) return { button: readButton(element, readTooltips(root)) };
   return null;
@@ -205,8 +257,10 @@ const depthBetween = (child: Element, ancestor: Element) => {
 
 /** Field or button element designated by a click/hover on `start`, if any. */
 export const findPickTarget = (start: Element): Element | null => {
+  const groupedCell = start.closest(COLUMN_FIELD_SELECTOR)?.closest(CELL_SELECTOR);
+  if (groupedCell && !isButtonElement(start)) return groupedCell;
   if (isFieldElement(start) || isButtonElement(start)) return start;
-  const cell = start.closest(".o_field_cell[name], .o_field_cell[data-name]");
+  const cell = start.closest(CELL_SELECTOR);
   if (cell) return cell;
   const widget = start.closest(".o_field_widget[name], .o_field_widget[data-name]");
   if (widget && depthBetween(start, widget) <= MAX_WIDGET_PICK_DEPTH) return widget;
@@ -230,6 +284,14 @@ export const findTargetElements = (
         (el) => el.getAttribute("name") === target.name || el.id === target.name,
       ),
     );
+  }
+  if (target.column) {
+    return Array.from(root.querySelectorAll(COLUMN_FIELD_SELECTOR)).filter((element) => {
+      const cell = element.closest(CELL_SELECTOR);
+      return (
+        columnFieldNameOf(element) === target.name && cell && fieldNameOf(cell) === target.column
+      );
+    });
   }
   const matches = outermost(
     Array.from(root.querySelectorAll(".o_field_widget, .o_field_cell")).filter(

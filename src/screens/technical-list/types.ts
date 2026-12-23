@@ -48,6 +48,14 @@ export interface FieldInfo {
   invisibleCondition?: string;
   hiddenReason?: HiddenReason;
   debugInfo?: DebugFieldInfo;
+  column?: GroupedColumn;
+}
+
+/** `<column>` of an Odoo 20 list, which shows several fields in one cell. */
+export interface GroupedColumn {
+  /** X2many field that shows the list; undefined for the list of the main view. */
+  listField?: string;
+  fields: FieldInfo[];
 }
 
 export interface ButtonInfo {
@@ -112,5 +120,5 @@ export interface DatabaseInfo {
 
 /** Element of the Odoo page a panel card points at. */
 export type ElementTarget =
-  | { kind: "field"; name: string }
+  | { kind: "field"; name: string; column?: string }
   | { kind: "button"; name: string; type: ButtonType };

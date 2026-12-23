@@ -64,6 +64,23 @@ test("finds the notebook tabs of Odoo 20, which are buttons", () => {
   expect(readPickedArchTarget(tab)).toEqual({ tag: "page", name: "other", fieldPath: [] });
 });
 
+test("reads the fields of a list column that groups several", () => {
+  document.querySelector("tr")!.innerHTML = `<td class="o_data_cell o_field_cell" name="group">
+      <div class="o_column_group_field" data-field-name="name" id="grouped"><span>Desk</span></div>
+    </td>`;
+  const grouped = document.getElementById("grouped")!;
+  const target = { tag: "field", name: "name", fieldPath: ["line_ids"] };
+
+  expect(findPageMatch(archField(2))).toEqual({ kind: "exact", elements: [grouped] });
+  expect(findXPathPickTarget(grouped.querySelector("span")!)).toBe(grouped);
+  expect(readPickedArchTarget(grouped)).toEqual(target);
+  expect(readPickedArchTarget(document.querySelector("td")!)).toEqual({
+    tag: "column",
+    name: "group",
+    fieldPath: ["line_ids"],
+  });
+});
+
 test("readPickedArchTarget reads the x2many path of a picked cell", () => {
   expect(readPickedArchTarget(document.getElementById("line-name")!)).toEqual({
     tag: "field",

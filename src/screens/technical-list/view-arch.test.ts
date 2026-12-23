@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import {
   buildOutsideFields,
+  describeColumn,
   formatFieldValue,
   readHiddenElements,
   readX2many,
@@ -216,6 +217,44 @@ describe("readX2many", () => {
   test("is unknown for other types and for fields the record does not hold", () => {
     expect(readX2many({ fields, values: { name: "S0001" } }, "name")).toBeNull();
     expect(readX2many({ fields, values: {} }, "line_ids")).toBeNull();
+  });
+});
+
+test("describeColumn reads the fields in the model of the list that shows the column", () => {
+  const grouped = (name: string) => ({
+    name,
+    type: "",
+    label: "",
+    value: "Desk",
+    canBeRequired: false,
+    canBeReadonly: false,
+    canBeInvisible: false,
+  });
+  const arch = archOf(
+    `<form><field name="note"/><field name="order_line"><list><column name="product">
+      <field name="product_id" string="Product" required="not display_type" invisible="display_type"/>
+    </column></list></field></form>`,
+    {
+      order_line: {
+        resModel: "sale.order.line",
+        fields: {
+          product_id: { type: "many2one", string: "Variant", relation: "product.product" },
+        },
+      },
+    },
+  );
+  const column = {
+    ...grouped("product"),
+    column: { listField: "order_line", fields: [grouped("product_id")] },
+  };
+
+  expect(describeColumn(column, arch).column?.fields[0]).toMatchObject({
+    type: "m2o",
+    label: "Product",
+    value: "Desk",
+    canBeRequired: true,
+    canBeInvisible: true,
+    debugInfo: { resModel: "sale.order.line", relation: "product.product" },
   });
 });
 

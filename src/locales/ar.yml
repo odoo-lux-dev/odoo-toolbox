@@ -740,6 +740,9 @@ technical_list:
     outside_view: "خارج العرض"
     outside_view_hint: "غير موجود في هذا العرض: محمَّل من الخادم"
     copy_hint: انقر لنسخ اسم الحقل
+    copy_column_hint: "انقر لنسخ اسم العمود"
+    column_count: "$1 حقل/حقول"
+    column_fields: "حقول هذا العمود"
     invisible_when: "غير مرئي عندما: $1"
     invisible: غير مرئي
     invisible_conditional: غير مرئي*

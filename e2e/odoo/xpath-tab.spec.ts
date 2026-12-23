@@ -195,6 +195,29 @@ test("opens the closed notebook tab that holds the match", async ({ page, odoo }
   await expect(openTab).toBeHidden();
 });
 
+test("shows a column that groups several fields", async ({ page, odoo }) => {
+  await openFirstRecord(page, odoo, "/odoo/sales");
+  const cells = page.locator(".o_field_cell[name='product_and_description']");
+  await expect(page.locator(".o_field_x2many .o_data_row").first()).toBeVisible();
+  test.skip((await cells.count()) === 0, "This Odoo version has no grouped columns");
+  await openPanel(page);
+  const column = panel(page)
+    .locator("div.rounded-box")
+    .filter({ has: page.getByText("product_and_description", { exact: true }) });
+
+  await expect(column.getByText("Fields in this column")).toBeVisible();
+  await expect(column.getByText("sale.order.line", { exact: true }).first()).toBeVisible();
+
+  const groupedField = cells.locator("[data-field-name]").first();
+  const name = await groupedField.getAttribute("data-field-name");
+  await column.getByText(name!, { exact: true }).hover();
+  await expect(groupedField).toHaveClass(/x-odoo-field-highlighted/);
+
+  await column.getByRole("button", { name: "XPath", exact: true }).last().click();
+  await expect(xpathInput(page)).toHaveValue(/column\[@name='product_and_description'\]$/);
+  await expect(panel(page).getByText("1 match(es)")).toBeVisible();
+});
+
 test("picks a cell of the order lines", async ({ page, odoo }) => {
   await openFirstRecord(page, odoo, "/odoo/sales");
   await openXPathTab(page);

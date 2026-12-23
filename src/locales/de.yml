@@ -740,6 +740,9 @@ technical_list:
     outside_view: "Außerhalb der Ansicht"
     outside_view_hint: "Nicht in dieser Ansicht: vom Server geladen"
     copy_hint: Klicken Sie, um den Feldnamen zu kopieren
+    copy_column_hint: "Klicken Sie, um den Spaltennamen zu kopieren"
+    column_count: "$1 Feld(er)"
+    column_fields: "Felder in dieser Spalte"
     invisible_when: "Unsichtbar wenn: $1"
     invisible: Unsichtbar
     invisible_conditional: Unsichtbar*

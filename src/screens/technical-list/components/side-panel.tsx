@@ -19,8 +19,8 @@ import { PANEL_ATTRIBUTE, useSidebar, type SidebarTab } from "../sidebar-store";
 import { ButtonItem } from "./button-item";
 import { DatabaseInfoSection } from "./database-info";
 import { ElementFiltersCard } from "./element-filters";
+import { FieldCard } from "./field-card";
 import { FieldDetailsModal } from "./field-details-modal";
-import { FieldItem } from "./field-item";
 import { RecordInfoSection } from "./record-info";
 import { ViewFinderModal } from "./view-finder-modal";
 import { WebsiteInfoSection } from "./website-info";
@@ -218,7 +218,7 @@ const PanelContent = () => {
           <ElementFiltersCard />
           <Show when={fields().length > 0}>
             <ListSection title={t("technical_list.side_panel.fields_list")} count={fields().length}>
-              <For each={fields()}>{(field) => <FieldItem field={field} />}</For>
+              <For each={fields()}>{(field) => <FieldCard field={field} />}</For>
             </ListSection>
           </Show>
           <Show when={buttons().length > 0}>
@@ -281,7 +281,7 @@ const SelectionContent = () => {
           <div>
             <SelectionHeading title={t("technical_list.side_panel.selected_field")} />
             <div class="px-3">
-              <FieldItem field={value.field} selected />
+              <FieldCard field={value.field} selected />
             </div>
           </div>
         ) : (
