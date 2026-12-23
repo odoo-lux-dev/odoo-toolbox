@@ -5,22 +5,27 @@ import { settingsService } from "@/services/settings-service";
 import type { StoredSettings } from "@/types";
 import { getDefaultSettings } from "@/utils/settings-schema";
 
-let store: Accessor<StoredSettings> | undefined;
+interface SettingsStore {
+  settings: Accessor<StoredSettings>;
+  loaded: Promise<void>;
+}
 
-/**
- * Stored settings of the extension page, kept in sync with the storage. Starts
- * with the defaults, so readers never handle a missing value. One store per page,
- * created on first use and alive as long as the page.
- */
-export const useSettings = (): Accessor<StoredSettings> => {
+let store: SettingsStore | undefined;
+
+const getStore = (): SettingsStore => {
   store ??= createRoot(() => {
     const [settings, setSettings] = createSignal(getDefaultSettings());
-    settingsService
+    const loaded = settingsService
       .getSettings()
-      .then(setSettings)
+      .then((stored) => void setSettings(stored))
       .catch((error) => Logger.error("Failed to load the settings:", error));
     settingsService.watchSettings(setSettings);
-    return settings;
+    return { settings, loaded };
   });
   return store;
 };
+
+/** Holds the defaults until the stored settings are loaded. One store per page. */
+export const useSettings = (): Accessor<StoredSettings> => getStore().settings;
+
+export const settingsLoaded = (): Promise<void> => getStore().loaded;
