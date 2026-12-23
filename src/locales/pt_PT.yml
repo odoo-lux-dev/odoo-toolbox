@@ -450,6 +450,7 @@ options:
     appearance_desc: "Tema e acessibilidade das páginas da extensão"
     odoo_desc: "Ajudas para o backend e ferramentas de desenvolvimento"
     odoosh_desc: "Ligações de branch, acessibilidade e ferramentas de logs"
+    popup_desc: "Ligações apresentadas no popup da extensão"
     shortcuts_desc: "Atalhos de teclado dos comandos da extensão"
     interface_title: "Detalhes da interface"
     interface_desc: "Opções de apresentação que não alteram o funcionamento do Odoo"
@@ -465,13 +466,16 @@ options:
     toolbar_hint: "Arraste as linhas para reordenar. Mude o nome, associe ou remova um projeto nas ações da linha."
     auto_saved: "Guardado automaticamente"
     task_link_set: "Ligação de tarefa"
-    task_link_none: "Sem ligação de tarefa"
+    no_links: "Sem ligações"
+    links_one: "1 ligação"
+    links_other: "$1 ligações"
     footnote: "Os favoritos são partilhados com o popup da extensão. A ordem dos projetos é guardada com a sua configuração."
   sidebar:
     appearance: "Aspeto"
     title: Odoo Toolbox
     odoo: Odoo
     odoo_sh: Odoo.sh
+    popup: "Popup"
     shortcuts: "Atalhos"
     documentation: Documentação
     report_bug: Reportar um erro
@@ -483,13 +487,26 @@ options:
     delete_desc: Tem a certeza de que pretende eliminar "$1" dos favoritos?
     edit_name: Editar nome de $1
     save_changes: Guardar alterações
-    edit_task_link: Editar ligação de tarefa de $1
     reset_changes: Repor alterações
     delete_favorite: Eliminar $1 dos favoritos
-    task_link_title: Editar ligação de tarefa para $1
-    task_link_desc: Definir uma ligação de tarefa personalizada para este projeto.
     task_link_placeholder: "https://www.odoo.com/odoo/project.task/{{task_id}}"
     link_incorrect: A ligação parece incorreta. Por favor, verifique.
+  links:
+    title: "Ligações do popup"
+    desc: "Apresentadas no cabeçalho do popup, por esta ordem."
+    project_title: "Ligações de $1"
+    popup_section: "No popup"
+    project_desc: "Apresentadas abaixo do projeto, por esta ordem."
+    branches_section: "Nas páginas de ramos do Odoo.sh"
+    branches_desc: "{{task_id}} é substituído pelo número encontrado no nome do ramo. Deixe vazio para usar a ligação de tarefa das definições."
+    edit_project: "Editar as ligações de $1"
+    name: "Nome"
+    url: "URL"
+    add: "Adicionar"
+    edit_item: "Editar $1"
+    delete_item: "Eliminar $1"
+    delete_title: "Eliminar ligação?"
+    delete_desc: "Tem a certeza de que pretende eliminar «$1»?"
   backup:
     importing: A importar as suas definições...
     export: Exportar
@@ -641,16 +658,13 @@ browser_context_menu:
   domain_path: Ignorar o modo debug neste caminho (este domínio)
 popup:
   search_label: "Pesquisar projetos"
-  open_sh: "Abrir os projetos Odoo.sh"
-  open_runbot: "Abrir o Runbot"
   title: "Projetos"
   search_placeholder: "Procurar um projeto"
   no_match: "Sem resultados"
   no_match_hint: "Experimente outro nome de projeto."
   results_count_one: "1 projeto"
   results_count_other: "$1 projetos"
-  header_sh: Odoo.sh
-  header_runbot: Runbot
+  links: "Ligações"
   footer:
     light_theme: Mudar para tema claro
     dark_theme: Mudar para tema escuro

@@ -1,4 +1,10 @@
-import { CloudIcon, KeyboardIcon, PaintBoardIcon, Wrench01Icon } from "@hugeicons/core-free-icons";
+import {
+  AppWindowIcon,
+  CloudIcon,
+  KeyboardIcon,
+  PaintBoardIcon,
+  Wrench01Icon,
+} from "@hugeicons/core-free-icons";
 
 import type { IconData } from "@/components/ui/hugeicons-icon";
 import { AccessibilityOption, UiThemeOption } from "@/screens/options/appearance-options";
@@ -7,6 +13,7 @@ import {
   InterfaceDetailsOption,
   OdooShEnhancementsOption,
 } from "@/screens/options/details-options";
+import { PopupLinksOption } from "@/screens/options/popup-links-option";
 import { PrintOption } from "@/screens/options/print-option";
 import { DebugModeOption, DefaultColorSchemeOption } from "@/screens/options/radio-options";
 import { ShortcutsOption } from "@/screens/options/shortcuts-option";
@@ -44,6 +51,13 @@ export const SETTINGS_SECTIONS = [
     description: "options.sections.odoosh_desc",
     keywords: "odoo.sh sh",
     wide: [TaskLinkOption, OdooShEnhancementsOption],
+  },
+  {
+    id: "popup-options",
+    icon: AppWindowIcon,
+    label: "options.sidebar.popup",
+    description: "options.sections.popup_desc",
+    wide: [PopupLinksOption],
   },
   {
     id: "appearance-options",

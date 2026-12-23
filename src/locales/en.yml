@@ -450,6 +450,7 @@ options:
     appearance_desc: "Theme and accessibility of the extension pages"
     odoo_desc: "Backend helpers and developer tools"
     odoosh_desc: "Branch links, accessibility and log tools"
+    popup_desc: "Links shown in the extension popup"
     shortcuts_desc: "Keyboard shortcuts of the extension commands"
     interface_title: "Interface details"
     interface_desc: "Optional display choices that do not change how Odoo works"
@@ -465,13 +466,16 @@ options:
     toolbar_hint: "Drag rows to reorder. Rename, link or remove a project from its row actions."
     auto_saved: "Auto-saved"
     task_link_set: "Task link"
-    task_link_none: "No task link"
+    no_links: "No links"
+    links_one: "1 link"
+    links_other: "$1 links"
     footnote: "Favorites are shared with the extension popup. Project order is stored with your configuration."
   sidebar:
     appearance: "Appearance"
     title: Odoo Toolbox
     odoo: Odoo
     odoo_sh: Odoo.sh
+    popup: "Popup"
     shortcuts: "Shortcuts"
     documentation: Documentation
     report_bug: Report a bug
@@ -483,13 +487,26 @@ options:
     delete_desc: Are you sure you want to delete "$1" from favorites?
     edit_name: Edit $1 name
     save_changes: Save changes
-    edit_task_link: Edit $1 task link
     reset_changes: Reset changes
     delete_favorite: Delete $1 from favorites
-    task_link_title: Edit task link for $1
-    task_link_desc: Set a custom task link for this project.
     task_link_placeholder: "https://www.odoo.com/odoo/project.task/{{task_id}}"
     link_incorrect: Link seems incorrect. Please verify.
+  links:
+    title: "Popup links"
+    desc: "Shown in the header of the popup, in this order."
+    project_title: "Links of $1"
+    popup_section: "In the popup"
+    project_desc: "Shown under the project, in this order."
+    branches_section: "On Odoo.sh branch pages"
+    branches_desc: "{{task_id}} is replaced by the number found in the branch name. Leave empty to use the task link of the settings."
+    edit_project: "Edit the links of $1"
+    name: "Name"
+    url: "URL"
+    add: "Add"
+    edit_item: "Edit $1"
+    delete_item: "Delete $1"
+    delete_title: "Delete link?"
+    delete_desc: 'Are you sure you want to delete "$1"?'
   backup:
     importing: Importing your settings...
     export: Export
@@ -642,16 +659,13 @@ browser_context_menu:
 
 popup:
   search_label: "Search projects"
-  open_sh: "Open Odoo.sh projects"
-  open_runbot: "Open Runbot"
   title: "Projects"
   search_placeholder: "Find a project"
   no_match: "No match"
   no_match_hint: "Try another project name."
   results_count_one: "1 project"
   results_count_other: "$1 projects"
-  header_sh: Odoo.sh
-  header_runbot: Runbot
+  links: "Links"
   footer:
     light_theme: Switch to light theme
     dark_theme: Switch to dark theme

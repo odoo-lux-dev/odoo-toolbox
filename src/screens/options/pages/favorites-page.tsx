@@ -11,8 +11,8 @@ import { matchesQuery } from "@/components/ui/command-registry";
 import { HugeiconsIcon } from "@/components/ui/hugeicons-icon";
 import { LiveRegion } from "@/components/ui/live-region";
 import { useFavorites } from "@/hooks/use-favorites";
+import { FavoriteLinksModal } from "@/screens/options/components/favorite-links-modal";
 import { FavoriteRow } from "@/screens/options/components/favorite-row";
-import { FavoriteTaskLinkModal } from "@/screens/options/components/favorite-task-link-modal";
 import { NoSearchResults, PageHeader } from "@/screens/options/components/page-header";
 import { SCROLL_CONTAINER_ID, searchQuery } from "@/screens/options/options-nav";
 import { NoFavoritesState } from "@/screens/shared/no-favorites-state";
@@ -25,16 +25,14 @@ import { favoriteLabel } from "@/utils/favorites";
 
 export const FavoritesPage = () => {
   const { favorites, loading } = useFavorites();
-  const [taskLinkFavorite, setTaskLinkFavorite] = createSignal<Favorite | null>(null);
+  const [linksFavoriteName, setLinksFavoriteName] = createSignal<string>();
+  const linksFavorite = () => favorites().find(({ name }) => name === linksFavoriteName());
   const [editingRowName, setEditingRowName] = createSignal<string | null>(null);
 
   const count = () => favorites().length;
   const matches = (favorite: Favorite) =>
     matchesQuery(`${favoriteLabel(favorite)} ${favorite.name}`, searchQuery());
   const visibleCount = createMemo(() => favorites().filter(matches).length);
-
-  const handleSaveTaskLink = (name: string, taskLink: string) =>
-    favoritesService.setProjectTaskUrl(name, taskLink);
 
   const handleReorder = (fromIndex: number, toIndex: number, position: "before" | "after") =>
     favoritesService.reorderFavorites(reorderArray(favorites(), fromIndex, toIndex, position));
@@ -156,7 +154,7 @@ export const FavoritesPage = () => {
                       isOtherRowEditing={
                         editingRowName() !== null && editingRowName() !== favorite.name
                       }
-                      onEditTaskLink={setTaskLinkFavorite}
+                      onEditLinks={() => setLinksFavoriteName(favorite.name)}
                       onEdition={(isEditing) => setEditingRowName(isEditing ? favorite.name : null)}
                     />
                     <Show when={sortable.dropTarget()?.index === index()}>
@@ -185,12 +183,11 @@ export const FavoritesPage = () => {
             <span>{t("options.favorites_list.footnote")}</span>
           </p>
 
-          <Show when={taskLinkFavorite()}>
+          <Show when={linksFavorite()}>
             {(favorite) => (
-              <FavoriteTaskLinkModal
+              <FavoriteLinksModal
                 favorite={favorite()}
-                onClose={() => setTaskLinkFavorite(null)}
-                onConfirm={handleSaveTaskLink}
+                onClose={() => setLinksFavoriteName(undefined)}
               />
             )}
           </Show>

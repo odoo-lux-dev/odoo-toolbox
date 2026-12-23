@@ -450,6 +450,7 @@ options:
     appearance_desc: "سمة صفحات الإضافة وإمكانية الوصول إليها"
     odoo_desc: "أدوات مساعدة للواجهة الخلفية وأدوات للمطورين"
     odoosh_desc: "روابط الفروع وإمكانية الوصول وأدوات السجلات"
+    popup_desc: "الروابط المعروضة في النافذة المنبثقة للإضافة"
     shortcuts_desc: "اختصارات لوحة المفاتيح لأوامر الإضافة"
     interface_title: "تفاصيل الواجهة"
     interface_desc: "خيارات عرض اختيارية لا تغيّر طريقة عمل Odoo"
@@ -465,13 +466,16 @@ options:
     toolbar_hint: "اسحب الصفوف لإعادة ترتيبها. أعد التسمية أو اربط أو احذف مشروعًا من إجراءات الصف."
     auto_saved: "حفظ تلقائي"
     task_link_set: "رابط المهمة"
-    task_link_none: "لا يوجد رابط مهمة"
+    no_links: "لا توجد روابط"
+    links_one: "رابط واحد"
+    links_other: "الروابط: $1"
     footnote: "تتم مشاركة المفضلة مع النافذة المنبثقة للإضافة. يُحفظ ترتيب المشاريع مع إعداداتك."
   sidebar:
     appearance: "المظهر"
     title: Odoo Toolbox
     odoo: Odoo
     odoo_sh: Odoo.sh
+    popup: "النافذة المنبثقة"
     shortcuts: "الاختصارات"
     documentation: الوثائق
     report_bug: الإبلاغ عن خطأ
@@ -483,13 +487,26 @@ options:
     delete_desc: هل أنت متأكد من أنك تريد حذف "$1" من المفضلة؟
     edit_name: تعديل اسم $1
     save_changes: حفظ التغييرات
-    edit_task_link: تعديل رابط مهمة $1
     reset_changes: إعادة التعيين
     delete_favorite: حذف $1 من المفضلة
-    task_link_title: تعديل رابط المهمة لـ $1
-    task_link_desc: تعيين رابط مهمة مخصص لهذا المشروع.
     task_link_placeholder: "https://www.odoo.com/odoo/project.task/{{task_id}}"
     link_incorrect: يبدو الرابط غير صحيح. يرجى التحقق.
+  links:
+    title: "روابط النافذة المنبثقة"
+    desc: "تظهر في رأس النافذة المنبثقة بهذا الترتيب."
+    project_title: "روابط $1"
+    popup_section: "في النافذة المنبثقة"
+    project_desc: "تظهر أسفل المشروع بهذا الترتيب."
+    branches_section: "في صفحات فروع Odoo.sh"
+    branches_desc: "يُستبدل {{task_id}} بالرقم الموجود في اسم الفرع. اتركه فارغًا لاستخدام رابط المهمة من الإعدادات."
+    edit_project: "تعديل روابط $1"
+    name: "الاسم"
+    url: "URL"
+    add: "إضافة"
+    edit_item: "تعديل $1"
+    delete_item: "حذف $1"
+    delete_title: "حذف الرابط؟"
+    delete_desc: "هل أنت متأكد أنك تريد حذف «$1»؟"
   backup:
     importing: جارٍ استيراد إعداداتك...
     export: تصدير
@@ -641,16 +658,13 @@ browser_context_menu:
   domain_path: تجاهل وضع التصحيح على هذا المسار (هذا النطاق)
 popup:
   search_label: "البحث في المشاريع"
-  open_sh: "فتح مشاريع Odoo.sh"
-  open_runbot: "فتح Runbot"
   title: "المشاريع"
   search_placeholder: "ابحث عن مشروع"
   no_match: "لا توجد نتائج"
   no_match_hint: "جرّب اسم مشروع آخر."
   results_count_one: "مشروع واحد"
   results_count_other: "$1 مشاريع"
-  header_sh: Odoo.sh
-  header_runbot: Runbot
+  links: "الروابط"
   footer:
     light_theme: التبديل إلى السمة الفاتحة
     dark_theme: التبديل إلى السمة الداكنة

@@ -58,6 +58,14 @@ describe("parseConfigFile", () => {
     );
   });
 
+  test("accepts favorites with custom links and rejects unsafe ones", () => {
+    const withLink = (url: string) => ({ ...validFavorite, links: [{ name: "Runbot", url }] });
+    expect(parse({ favorites: [withLink("https://runbot.example.com")] }).valid).toBe(true);
+    expect(message({ favorites: [validFavorite, withLink("javascript:alert(1)")] })).toContain(
+      "index 1: 'links'",
+    );
+  });
+
   test("reports the first malformed record with its index", () => {
     expect(message({ favorites: "nope" })).toContain("must be an array");
     expect(message({ favorites: [validFavorite, { display_name: "bad" }] })).toContain("index 1");
