@@ -491,7 +491,6 @@ options:
     task_link_placeholder: "https://www.odoo.com/odoo/project.task/{{task_id}}"
     link_incorrect: Koppeling lijkt onjuist. Controleer a.u.b.
   backup:
-    exporting: Uw instellingen exporteren...
     importing: Uw instellingen importeren...
     export: Exporteren
     restore: Herstellen

@@ -38,11 +38,10 @@ const showStatus = (next: BackupStatus | null, clearAfter?: number) => {
 };
 
 export const exportConfiguration = async () => {
-  showStatus({ message: t("options.backup.exporting"), tone: "info" });
+  showStatus(null);
   try {
     const config = await configurationService.exportConfiguration();
     downloadJson(`odoo-toolbox-config-${new Date().toISOString().split("T")[0]}.json`, config);
-    showStatus(null);
   } catch (error) {
     Logger.error("An error occured during the export:", error);
     showStatus({
