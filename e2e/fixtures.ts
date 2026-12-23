@@ -17,13 +17,12 @@ import { odooServer } from "./odoo/versions";
 
 export const EXTENSION_PATH = path.resolve(import.meta.dirname, "../dist/chrome-mv3");
 
-declare const chrome: typeof browser;
-
 type StorageArea = "local" | "sync";
 
 export interface ExtensionHelpers {
   id: string;
   waitForInstall: () => Promise<void>;
+  syncNow: () => Promise<void>;
   setSettings: (settings: Partial<StoredSettings>) => Promise<void>;
   readStorage: <T = unknown>(area: StorageArea, key: string) => Promise<T | undefined>;
   getSetting: <K extends keyof StoredSettings>(
@@ -86,34 +85,44 @@ export const createHelpers = (context: BrowserContext, worker: Worker): Extensio
   const readStorage = <T>(area: StorageArea, key: string) =>
     worker.evaluate(
       async ([storageArea, storageKey]) =>
-        (await chrome.storage[storageArea].get(storageKey))[storageKey],
+        (await browser.storage[storageArea].get(storageKey))[storageKey],
       [area, key] as const,
     ) as Promise<T | undefined>;
 
   const writeStorage = async (area: StorageArea, key: string, value: unknown) => {
     await worker.evaluate(
       ([storageArea, storageKey, storageValue]) =>
-        chrome.storage[storageArea].set({ [storageKey]: storageValue }),
+        browser.storage[storageArea].set({ [storageKey]: storageValue }),
       [area, key, value] as const,
     );
   };
 
   const getTabId = (url: string) =>
     worker.evaluate(
-      async (tabUrl) => (await chrome.tabs.query({})).find((tab) => tab.url === tabUrl)?.id,
+      async (tabUrl) => (await browser.tabs.query({})).find((tab) => tab.url === tabUrl)?.id,
       url,
     );
 
-  // The install handler copies the sync data over the local data, then creates the alarm.
+  // The install handler merges the local and synced data, then creates the alarm.
   const waitForInstall = async () => {
     await expect
-      .poll(() => worker.evaluate(() => chrome.alarms.get("persist-local-data")))
+      .poll(() => worker.evaluate(() => browser.alarms.get("persist-local-data")))
       .toBeTruthy();
+  };
+
+  // The extension waits 2 minutes before its first write to `sync:`.
+  const syncNow = async () => {
+    await waitForInstall();
+    await worker.evaluate(async () => {
+      await browser.storage.session.set({ firstSyncAt: 0 });
+      await browser.alarms.create("persist-local-data", { when: Date.now(), periodInMinutes: 1 });
+    });
   };
 
   return {
     id,
     waitForInstall,
+    syncNow,
     readStorage,
     writeStorage,
     getSetting: async (key, area = "local") =>
@@ -127,14 +136,14 @@ export const createHelpers = (context: BrowserContext, worker: Worker): Extensio
     },
     waitForDebugModeRules: async () => {
       await expect
-        .poll(() => worker.evaluate(() => chrome.declarativeNetRequest.getDynamicRules()))
+        .poll(() => worker.evaluate(() => browser.declarativeNetRequest.getDynamicRules()))
         .not.toHaveLength(0);
     },
     getTabId,
     getBadgeText: async (url) => {
       const tabId = await getTabId(url);
       if (tabId === undefined) return null;
-      return worker.evaluate((id) => chrome.action.getBadgeText({ tabId: id }), tabId);
+      return worker.evaluate((id) => browser.action.getBadgeText({ tabId: id }), tabId);
     },
     openPage: async (pagePath) => {
       const page = await context.newPage();

@@ -1,4 +1,5 @@
-const CHROME_STORAGE_FAVORITES_KEY = "starredProjects";
+/** Written by the versions up to 1.9.7, and never by later ones. */
+const LEGACY_FAVORITES_KEY = "starredProjects";
 const CHROME_STORAGE_SETTINGS_KEY = "settings";
 const CHROME_STORAGE_QUICK_DOMAINS_KEY = "quickDomains";
 
@@ -21,7 +22,7 @@ export {
   RUNBOT_URL,
   GITHUB_REPO_URL,
   isUrlOrEmpty,
-  CHROME_STORAGE_FAVORITES_KEY,
+  LEGACY_FAVORITES_KEY,
   CHROME_STORAGE_QUICK_DOMAINS_KEY,
   CHROME_STORAGE_SETTINGS_KEY,
 };

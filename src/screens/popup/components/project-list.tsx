@@ -13,6 +13,7 @@ import { useSlashFocus } from "@/hooks/use-slash-focus";
 import { openFavoriteInNewTab, openFavoriteInTab } from "@/screens/popup/actions";
 import { NoFavoritesState } from "@/screens/shared/no-favorites-state";
 import { t } from "@/services/i18n-service";
+import { favoriteLabel } from "@/utils/favorites";
 
 import { ProjectItem } from "./project-item";
 
@@ -53,7 +54,7 @@ export const ProjectList = () => {
 
   const filtered = createMemo(() =>
     favorites().filter((favorite) =>
-      matchesQuery(`${favorite.display_name} ${favorite.name}`, query()),
+      matchesQuery(`${favoriteLabel(favorite)} ${favorite.name}`, query()),
     ),
   );
 

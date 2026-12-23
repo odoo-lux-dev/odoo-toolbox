@@ -7,35 +7,27 @@ import type { ImportedConfig } from "@/utils/config-validation";
 import { errorMessage } from "@/utils/error-message";
 
 interface SyncedData {
-  persist: () => Promise<void>;
+  sync: () => Promise<boolean>;
   isSynced: () => Promise<boolean>;
   watch: (callback: () => void) => () => void;
 }
 
 const SYNCED_DATA = {
   settings: {
-    persist: () => settingsService.persistSettingsToSync(),
-    isSynced: () => settingsService.isSettingsSynced(),
+    sync: () => settingsService.sync(),
+    isSynced: () => settingsService.isSynced(),
     watch: (callback) => settingsService.watchSettings(callback),
   },
-  favorites: {
-    persist: () => favoritesService.persistToSync(),
-    isSynced: () => favoritesService.isSynced(),
-    watch: (callback) => favoritesService.watch(callback),
-  },
-  quickDomains: {
-    persist: () => quickDomainsService.persistToSync(),
-    isSynced: () => quickDomainsService.isSynced(),
-    watch: (callback) => quickDomainsService.watch(callback),
-  },
+  favorites: favoritesService,
+  quickDomains: quickDomainsService,
 } satisfies Record<string, SyncedData>;
 
 export type SyncedPart = keyof typeof SYNCED_DATA;
 const SYNCED_PARTS = Object.keys(SYNCED_DATA) as SyncedPart[];
 
 /**
- * Outcome of the last copy of the local data to `sync:`. The browser gives no signal once the
- * data reaches the account, so this is the last moment both copies matched.
+ * The browser gives no signal once the data reaches the account: `syncedAt` is only the last
+ * moment the local data and `sync:` matched.
  */
 export interface SyncStatus {
   syncedAt?: number;
@@ -44,12 +36,12 @@ export interface SyncStatus {
 
 const syncStatus = createStore<SyncStatus>("syncStatus", { init: () => ({}) });
 
-/** Copies the local data to `sync:` and records the outcome; rethrows the first failure. */
-const persistDataToSync = async (): Promise<void> => {
-  const results = await Promise.allSettled(SYNCED_PARTS.map((part) => SYNCED_DATA[part].persist()));
+const syncAllParts = async (): Promise<void> => {
+  const results = await Promise.allSettled(SYNCED_PARTS.map((part) => SYNCED_DATA[part].sync()));
   const failed = results.findIndex((result) => result.status === "rejected");
   if (failed === -1) {
-    await syncStatus.set({ syncedAt: Date.now() });
+    const allComplete = results.every((result) => result.status === "fulfilled" && result.value);
+    if (allComplete) await syncStatus.set({ syncedAt: Date.now() });
     return;
   }
   const reason = (results[failed] as PromiseRejectedResult).reason;
@@ -60,9 +52,12 @@ const persistDataToSync = async (): Promise<void> => {
   throw reason;
 };
 
+// Locked, as the background and an import from the options page can run it at once.
+const syncData = (): Promise<void> => navigator.locks.request("sync-data", syncAllParts);
+
 /** The user data as a whole (settings, favorites, quick domains): cloud sync and backups. */
 export const configurationService = {
-  persistDataToSync,
+  syncData,
   getSyncStatus: syncStatus.get,
 
   async isDataSynced(): Promise<boolean> {
@@ -77,27 +72,6 @@ export const configurationService = {
       ...SYNCED_PARTS.map((part) => SYNCED_DATA[part].watch(callback)),
     ];
     return () => stops.forEach((stop) => stop());
-  },
-
-  /** Replaces the local data with the data synced to the browser account. */
-  async alignLocalDataWithSyncedData(): Promise<void> {
-    // Read the raw sync storage: for an empty one (Firefox Sync not run yet or disabled),
-    // WXT returns the defaults, which would override the local settings.
-    if (Object.keys(await browser.storage.sync.get()).length === 0) {
-      Logger.warn("Sync storage is empty, keeping the local data");
-      return;
-    }
-    const [favorites, settings, quickDomains] = await Promise.all([
-      favoritesService.getSynced(),
-      settingsService.getSyncedSettings(),
-      quickDomainsService.getSynced(),
-    ]);
-    await Promise.all([
-      favoritesService.set(favorites),
-      settingsService.setSettings(settings),
-      quickDomainsService.set(quickDomains),
-    ]);
-    Logger.info("Local data aligned with cloud data");
   },
 
   async exportConfiguration(): Promise<Required<ImportedConfig>> {
@@ -116,7 +90,7 @@ export const configurationService = {
       config.favorites && favoritesService.set(config.favorites),
       config.quickDomains && quickDomainsService.set(config.quickDomains),
     ]);
-    await persistDataToSync();
+    await syncData();
     Logger.info("Configuration imported and synced to cloud");
   },
 };

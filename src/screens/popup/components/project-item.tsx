@@ -6,6 +6,7 @@ import { HugeiconsIcon } from "@/components/ui/hugeicons-icon";
 import { openFavoriteInTab } from "@/screens/popup/actions";
 import type { Favorite } from "@/types";
 import { odooShProjectUrl } from "@/utils/constants";
+import { favoriteLabel } from "@/utils/favorites";
 
 export const ProjectItem = (props: { favorite: Favorite }) => {
   const handleClick = (event: MouseEvent) => {
@@ -24,19 +25,12 @@ export const ProjectItem = (props: { favorite: Favorite }) => {
   return (
     <li class="border-line-soft not-first:border-t">
       <a href={odooShProjectUrl(props.favorite.name)} class="ot-row group" onClick={handleClick}>
-        <Avatar
-          name={props.favorite.display_name || props.favorite.name}
-          colorKey={props.favorite.name}
-        />
+        <Avatar name={favoriteLabel(props.favorite)} colorKey={props.favorite.name} />
         <span class="flex min-w-0 flex-1 flex-col">
           <span class="truncate text-body/tight font-medium text-ink">
-            {props.favorite.display_name || props.favorite.name}
+            {favoriteLabel(props.favorite)}
           </span>
-          <Show
-            when={
-              props.favorite.display_name && props.favorite.display_name !== props.favorite.name
-            }
-          >
+          <Show when={favoriteLabel(props.favorite) !== props.favorite.name}>
             <span class="mt-0.5 truncate font-mono text-meta/tight text-ink-3">
               {props.favorite.name}
             </span>

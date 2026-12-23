@@ -67,7 +67,16 @@ const startUpdatableExtension = async (userDataDir: string, headless: boolean) =
   return { context, loadExtension, close };
 };
 
-const updateExtension = async (testInfo: TestInfo, from: string, to: string, headless: boolean) => {
+type StoredData = Record<"local" | "sync", Record<string, unknown>>;
+
+/** `stored` replaces everything the first version stored, as an older one would have left it. */
+const updateExtension = async (
+  testInfo: TestInfo,
+  from: string,
+  to: string,
+  headless: boolean,
+  stored?: StoredData,
+) => {
   const extensionPath = testInfo.outputPath("extension");
   await cp(EXTENSION_PATH, extensionPath, { recursive: true });
   await setManifestVersion(extensionPath, from);
@@ -81,20 +90,29 @@ const updateExtension = async (testInfo: TestInfo, from: string, to: string, hea
     ...(await before.extension.readStorage<object>("local", "settings")),
     enableDebugMode: "1",
   });
+  if (stored) {
+    await before.worker.evaluate(async ({ local, sync }) => {
+      await browser.storage.local.clear();
+      await browser.storage.sync.clear();
+      await browser.storage.local.set(local);
+      await browser.storage.sync.set(sync);
+    }, stored);
+  }
 
   await setManifestVersion(extensionPath, to);
   const { extension } = await loadExtension(extensionPath, before.worker);
+  await extension.syncNow();
   return { context, extension, close };
 };
 
 // Closes the browsers of a failed test too: a leftover CDP connection breaks the next test.
 const updateTest = test.extend<{
-  update: (from: string, to: string) => ReturnType<typeof updateExtension>;
+  update: (from: string, to: string, stored?: StoredData) => ReturnType<typeof updateExtension>;
 }>({
   update: async ({ headless }, use, testInfo) => {
     const opened: (() => Promise<void>)[] = [];
-    await use(async (from, to) => {
-      const updated = await updateExtension(testInfo, from, to, headless);
+    await use(async (from, to, stored) => {
+      const updated = await updateExtension(testInfo, from, to, headless, stored);
       opened.push(updated.close);
       return updated;
     });
@@ -121,6 +139,79 @@ test("replaces the local data with the synced data on startup", async ({ headles
 
   await expect.poll(() => second.extension.getSetting("enableDebugMode")).toBe("assets");
   await second.context.close();
+});
+
+test("keeps the unsynced local changes on startup, and reports a full sync storage", async ({
+  headless,
+}, testInfo) => {
+  const userDataDir = testInfo.outputPath("profile");
+  const first = await startExtension(userDataDir, { headless });
+  await first.extension.waitForInstall();
+  // 7 kB each: 20 of them exceed the 100 kB of the sync storage.
+  const projects = Array.from({ length: 20 }, (_, index) => ({
+    name: `project-${index}`,
+    taskLink: `https://example.com/${"x".repeat(7000)}`,
+  }));
+  await first.extension.writeStorage("local", "projects", projects);
+  await first.context.close();
+
+  const second = await startExtension(userDataDir, { headless });
+  await second.extension.syncNow();
+  await expect
+    .poll(() => second.extension.readStorage("local", "syncStatus"))
+    .toMatchObject({ error: { part: "favorites", message: expect.stringMatching(/quota/i) } });
+  expect(await second.extension.readStorage("local", "projects")).toEqual(projects);
+  expect(await second.extension.readStorage("sync", "projectOrder")).toBeUndefined();
+
+  await second.extension.writeStorage("local", "projects", projects.slice(0, 10));
+  await second.context.close();
+  const third = await startExtension(userDataDir, { headless });
+  await third.extension.syncNow();
+  await expect
+    .poll(() => third.extension.readStorage("sync", "projectOrder"))
+    .toEqual(projects.slice(0, 10).map(({ name }) => name));
+  await expect
+    .poll(() => third.extension.readStorage("local", "syncStatus"))
+    .toEqual({ syncedAt: expect.any(Number) });
+  await third.context.close();
+});
+
+updateTest("migrates the favorites of an older version in their order", async ({ update }) => {
+  // Too large for the single item the older versions wrote: their last saves failed.
+  const starredProjects = Array.from({ length: 100 }, (_, index) => ({
+    name: `project-${index}`,
+    display_name: index === 7 ? "Renamed" : `project-${index}`,
+    sequence: 99 - index,
+    task_link: index === 3 ? "https://example.com/{{task_id}}" : "",
+  }));
+  const synced = [{ name: "elsewhere", display_name: "elsewhere", sequence: 0, task_link: "" }];
+  const { extension } = await update("1.9.7", "1.9.8", {
+    local: { starredProjects },
+    sync: { starredProjects: synced, starredProjects$: { v: 3 } },
+  });
+
+  const names = starredProjects.map(({ name }) => name).toReversed();
+  await expect
+    .poll(() => extension.readStorage("sync", "projectOrder"))
+    .toEqual([...names, "elsewhere"]);
+  expect(await extension.readStorage("sync", "project:project-7")).toEqual({
+    displayName: "Renamed",
+  });
+  expect(await extension.readStorage("local", "projects")).toEqual([
+    ...names.map((name) => ({
+      name,
+      ...(name === "project-7" && { displayName: "Renamed" }),
+      ...(name === "project-3" && { taskLink: "https://example.com/{{task_id}}" }),
+    })),
+    { name: "elsewhere" },
+  ]);
+  expect(await extension.readStorage("local", "starredProjects")).toEqual(starredProjects);
+  expect(await extension.readStorage("sync", "starredProjects")).toEqual(synced);
+
+  const { page, errors } = await extension.openPage("popup.html");
+  await expect(page.getByRole("listitem").first()).toContainText("project-99");
+  await expect(page.getByRole("link", { name: /Renamed/ })).toContainText("project-7");
+  expect(errors).toEqual([]);
 });
 
 updateTest(

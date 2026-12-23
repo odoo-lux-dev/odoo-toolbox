@@ -18,6 +18,7 @@ import { favoritesService } from "@/services/favorites-service";
 import { t } from "@/services/i18n-service";
 import type { Favorite } from "@/types";
 import { odooShProjectUrl } from "@/utils/constants";
+import { favoriteLabel } from "@/utils/favorites";
 
 export const FavoriteRow = (props: {
   favorite: Favorite;
@@ -27,13 +28,14 @@ export const FavoriteRow = (props: {
   onEditTaskLink: (favorite: Favorite) => void;
   onEdition: (isEditing: boolean) => void;
 }) => {
+  const label = () => favoriteLabel(props.favorite);
   const [isEditing, setIsEditing] = createSignal(false);
-  const [displayName, setDisplayName] = createSignal(props.favorite.display_name);
+  const [displayName, setDisplayName] = createSignal(label());
 
   const rename = (name: string) => favoritesService.renameFavorite(props.favorite.name, name);
 
   const startEditing = () => {
-    setDisplayName(props.favorite.display_name);
+    setDisplayName(label());
     setIsEditing(true);
     props.onEdition(true);
   };
@@ -44,7 +46,7 @@ export const FavoriteRow = (props: {
   };
 
   const handleSave = async () => {
-    if (displayName() !== props.favorite.display_name) await rename(displayName());
+    if (displayName() !== label()) await rename(displayName());
     stopEditing();
   };
 
@@ -55,14 +57,14 @@ export const FavoriteRow = (props: {
   };
 
   const handleAbort = () => {
-    setDisplayName(props.favorite.display_name);
+    setDisplayName(label());
     stopEditing();
   };
 
   const handleDelete = async () => {
     const confirmed = await confirm({
       title: t("options.favorites.delete_title"),
-      message: t("options.favorites.delete_desc", [props.favorite.display_name]),
+      message: t("options.favorites.delete_desc", [label()]),
       confirmText: t("common.delete"),
       variant: "danger",
     });
@@ -94,17 +96,14 @@ export const FavoriteRow = (props: {
         ref={props.handleRef}
         type="button"
         class="grid h-target-sm w-4.5 cursor-grab place-items-center rounded-tight text-ink-4 hover:text-ink active:cursor-grabbing"
-        aria-label={t("options.favorites_list.reorder", [props.favorite.display_name])}
-        title={t("options.favorites_list.reorder", [props.favorite.display_name])}
+        aria-label={t("options.favorites_list.reorder", [label()])}
+        title={t("options.favorites_list.reorder", [label()])}
         onKeyDown={handleHandleKeyDown}
       >
         <HugeiconsIcon icon={DragDropVerticalIcon} size={14} strokeWidth={2} />
       </button>
 
-      <Avatar
-        name={props.favorite.display_name || props.favorite.name}
-        colorKey={props.favorite.name}
-      />
+      <Avatar name={label()} colorKey={props.favorite.name} />
 
       <div class="flex min-w-0 flex-col">
         <Show
@@ -122,7 +121,7 @@ export const FavoriteRow = (props: {
                 if (props.isOtherRowEditing) e.preventDefault();
               }}
             >
-              {props.favorite.display_name}
+              {label()}
             </a>
           }
         >
@@ -135,7 +134,7 @@ export const FavoriteRow = (props: {
             size="sm"
             fullWidth
             class="min-w-0"
-            aria-label={t("options.favorites.edit_name", [props.favorite.display_name])}
+            aria-label={t("options.favorites.edit_name", [label()])}
           />
         </Show>
         <span class="mt-px truncate font-mono text-meta text-ink-3">{props.favorite.name}</span>
@@ -144,14 +143,14 @@ export const FavoriteRow = (props: {
       <span
         class={cx(
           "inline-flex items-center gap-1 text-meta whitespace-nowrap max-sm:hidden",
-          props.favorite.task_link ? "text-accent" : "text-ink-4",
+          props.favorite.taskLink ? "text-accent" : "text-ink-4",
         )}
-        title={props.favorite.task_link || undefined}
+        title={props.favorite.taskLink || undefined}
       >
-        <Show when={props.favorite.task_link}>
+        <Show when={props.favorite.taskLink}>
           <HugeiconsIcon icon={Link01Icon} size={11} strokeWidth={1.8} />
         </Show>
-        {props.favorite.task_link
+        {props.favorite.taskLink
           ? t("options.favorites_list.task_link_set")
           : t("options.favorites_list.task_link_none")}
       </span>
@@ -162,7 +161,7 @@ export const FavoriteRow = (props: {
           label={
             isEditing()
               ? t("options.favorites.save_changes")
-              : t("options.favorites.edit_name", [props.favorite.display_name])
+              : t("options.favorites.edit_name", [label()])
           }
           icon={
             <HugeiconsIcon
@@ -176,7 +175,7 @@ export const FavoriteRow = (props: {
         />
         <ToolButton
           size="sm"
-          label={t("options.favorites.edit_task_link", [props.favorite.display_name])}
+          label={t("options.favorites.edit_task_link", [label()])}
           icon={<HugeiconsIcon icon={Link01Icon} size={15} strokeWidth={1.8} />}
           onClick={() => props.onEditTaskLink(props.favorite)}
           disabled={isEditing() || props.isOtherRowEditing}
@@ -187,7 +186,7 @@ export const FavoriteRow = (props: {
           label={
             isEditing()
               ? t("options.favorites.reset_changes")
-              : t("options.favorites.delete_favorite", [props.favorite.display_name])
+              : t("options.favorites.delete_favorite", [label()])
           }
           icon={
             <HugeiconsIcon

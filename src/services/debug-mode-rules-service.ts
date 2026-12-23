@@ -2,8 +2,9 @@ import { type Browser } from "wxt/browser";
 
 import { Logger } from "@/services/logger";
 import { settingsService } from "@/services/settings-service";
-import { createStore, sameValue } from "@/services/synced-store";
+import { createStore } from "@/services/synced-store";
 import { buildDebugModeRules } from "@/utils/debug-mode-rules";
+import { sameValue } from "@/utils/three-way-merge";
 
 /**
  * Each host costs two regex rules, and browsers cap them (1000 in Chrome): the oldest hosts

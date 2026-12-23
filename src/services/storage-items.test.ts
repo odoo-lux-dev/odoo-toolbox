@@ -24,18 +24,19 @@ await import("@/services/settings-service");
 const RELEASED_VERSIONS: Record<string, number> = {
   "local:settings": 9,
   "sync:settings": 19,
-  "local:starredProjects": 1,
-  "sync:starredProjects": 3,
+  "local:projects": 1,
+  "local:legacyFavoritesMerged": 1,
   "local:quickDomains": 1,
   "sync:quickDomains": 1,
   "local:devtools_history": 3,
   "local:odooHosts": 1,
 };
+// `starredProjects` (local 1, sync 3) is only read, without a storage item: see `parseFavorites`.
 
 describe("storage item versions", () => {
   test("every released item is still defined, at its released version", () => {
     const defined = Object.fromEntries(
-      [...definedItems].map(([key, options]) => [key, options.version ?? 1]),
+      [...definedItems].map(([key, options]) => [key, options?.version ?? 1]),
     );
     expect(defined).toEqual(RELEASED_VERSIONS);
   });
@@ -64,15 +65,6 @@ describe("storage migrations", () => {
     expect(value).toMatchObject({ defaultColorScheme: "none" });
   });
 
-  test("sync favorites: project names become sorted favorites", async () => {
-    const { value, version } = await migrate("sync:starredProjects", ["beta", "alpha"], 1);
-    expect(version).toBe(3);
-    expect(value).toEqual([
-      { name: "alpha", display_name: "alpha", sequence: 0, task_link: "" },
-      { name: "beta", display_name: "beta", sequence: 1, task_link: "" },
-    ]);
-  });
-
   test("history: actions gain pinned and label", async () => {
     const action = { id: "a", type: "search", timestamp: 1, model: "res.partner" };
     const { value, version } = await migrate("local:devtools_history", [action], 1);
@@ -81,8 +73,8 @@ describe("storage migrations", () => {
   });
 
   test("an item stored at the current version is left as is", async () => {
-    const favorites = [{ name: "x", display_name: "x", sequence: 0, task_link: "t" }];
-    const { value } = await migrate("sync:starredProjects", favorites, 3);
-    expect(value).toEqual(favorites);
+    const action = { id: "a", type: "search", timestamp: 1, model: "res.partner" };
+    const { value } = await migrate("local:devtools_history", [action], 3);
+    expect(value).toEqual([action]);
   });
 });

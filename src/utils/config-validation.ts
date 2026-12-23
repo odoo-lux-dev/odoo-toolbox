@@ -1,4 +1,6 @@
 import type { Favorite, QuickDomain, StoredSettings } from "@/types";
+import { isCustomLink } from "@/utils/custom-links";
+import { parseFavorites } from "@/utils/favorites";
 import { findInvalidSettings, isSettingKey, sanitizeSettings } from "@/utils/settings-schema";
 
 export interface ImportedConfig {
@@ -14,12 +16,16 @@ const invalid = (message: string): ParseResult => ({ valid: false, message });
 
 type FieldTypes = Record<string, "string" | "number">;
 
-const FAVORITE_FIELDS: FieldTypes = {
-  name: "string",
+const PROJECT_FIELDS: FieldTypes = { name: "string" };
+/** Current fields, then those of the backups made up to version 1.9.7. */
+const OPTIONAL_PROJECT_FIELDS: FieldTypes = {
+  displayName: "string",
+  taskLink: "string",
   display_name: "string",
   sequence: "number",
   task_link: "string",
 };
+
 const QUICK_DOMAIN_FIELDS: FieldTypes = {
   id: "string",
   name: "string",
@@ -28,21 +34,35 @@ const QUICK_DOMAIN_FIELDS: FieldTypes = {
 };
 
 /** First problem of a list of records (`undefined` when every record has the fields). */
-const listError = (label: string, list: unknown, fields: FieldTypes): string | undefined => {
+const listError = (
+  label: string,
+  list: unknown,
+  fields: FieldTypes,
+  optional: FieldTypes = {},
+): string | undefined => {
   if (!Array.isArray(list)) return `'${label}' must be an array.`;
   for (const [index, item] of list.entries()) {
     const where = `${label} at index ${index}`;
     if (typeof item !== "object" || item === null) return `${where} must be an object.`;
     const missing = Object.keys(fields).filter((prop) => !Object.hasOwn(item, prop));
     if (missing.length > 0) return `${where} is missing required properties: ${missing.join(", ")}`;
-    const wrong = Object.entries(fields).filter(
-      ([prop, type]) => typeof (item as Record<string, unknown>)[prop] !== type,
-    );
+    const values = item as Record<string, unknown>;
+    const wrong = [
+      ...Object.entries(fields),
+      ...Object.entries(optional).filter(([prop]) => values[prop] !== undefined),
+    ].filter(([prop, type]) => typeof values[prop] !== type);
     if (wrong.length > 0) {
       return `${where}: ${wrong.map(([prop, type]) => `'${prop}' must be a ${type}`).join(", ")}.`;
     }
   }
   return undefined;
+};
+
+const linksError = (favorites: { links?: unknown }[]): string | undefined => {
+  const index = favorites.findIndex(
+    ({ links }) => links !== undefined && !(Array.isArray(links) && links.every(isCustomLink)),
+  );
+  return index === -1 ? undefined : `favorites at index ${index}: 'links' is invalid.`;
 };
 
 /**
@@ -75,9 +95,11 @@ export const parseConfigFile = (file: unknown): ParseResult => {
   }
 
   if (favorites !== undefined) {
-    const error = listError("favorites", favorites, FAVORITE_FIELDS);
+    const error =
+      listError("favorites", favorites, PROJECT_FIELDS, OPTIONAL_PROJECT_FIELDS) ??
+      linksError(favorites as Favorite[]);
     if (error) return invalid(error);
-    config.favorites = favorites as Favorite[];
+    config.favorites = parseFavorites(favorites);
   }
 
   if (quickDomains !== undefined) {
