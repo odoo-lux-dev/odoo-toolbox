@@ -1,5 +1,5 @@
 import { Search01Icon } from "@hugeicons/core-free-icons";
-import { createMemo, createSignal, For, Index, Match, Show, Switch } from "solid-js";
+import { createMemo, createSignal, For, Match, Show, Switch } from "solid-js";
 
 import { CountPill } from "@/components/ui/chip";
 import { matchesQuery } from "@/components/ui/command-registry";
@@ -31,24 +31,8 @@ const NoResults = () => (
   </div>
 );
 
-const LoadingSkeleton = () => (
-  <div class={LIST_CARD} aria-hidden="true">
-    <Index each={["w-[62%]", "w-[48%]", "w-[62%]", "w-[48%]"]}>
-      {(width) => (
-        <div class="ot-row border-line-soft not-first:border-t">
-          <span class="ot-skeleton size-target flex-none" data-pulse="" />
-          <span class="flex flex-1 flex-col gap-1.25">
-            <span class={`ot-skeleton h-2 ${width()}`} data-pulse="" />
-            <span class="ot-skeleton h-1.5 w-[34%]" data-pulse="" />
-          </span>
-        </div>
-      )}
-    </Index>
-  </div>
-);
-
 export const ProjectList = () => {
-  const { favorites, loading } = useFavorites();
+  const { favorites } = useFavorites();
   const [query, setQuery] = createSignal("");
   let searchInput: HTMLInputElement | undefined;
 
@@ -60,7 +44,6 @@ export const ProjectList = () => {
 
   /** Screen reader announcement of the list state (the visual states are not live). */
   const announcement = () => {
-    if (loading()) return t("common.loading_favorites");
     if (favorites().length === 0) return t("common.no_favorites");
     if (!query().trim()) return "";
     const count = filtered().length;
@@ -88,11 +71,11 @@ export const ProjectList = () => {
       <div class="flex items-center justify-between gap-2">
         <h1 class="flex items-baseline gap-2 font-display text-xl font-medium text-ink">
           {t("popup.title")}
-          <CountPill>{loading() ? "–" : favorites().length}</CountPill>
+          <CountPill>{favorites().length}</CountPill>
         </h1>
       </div>
 
-      <Show when={loading() || favorites().length > 0}>
+      <Show when={favorites().length > 0}>
         {/* Label read by screen readers; a theme may show it (`.ot-field-label`) */}
         <label for="project-search" class="ot-field-label mt-2.5" data-slot="popup-search-label">
           {t("popup.search_label")}
@@ -124,9 +107,6 @@ export const ProjectList = () => {
       <LiveRegion message={announcement()} />
       <div class="mt-2.5 min-h-0 flex-1 overflow-y-auto pe-1 pb-3">
         <Switch>
-          <Match when={loading()}>
-            <LoadingSkeleton />
-          </Match>
           <Match when={favorites().length === 0}>
             <div class={LIST_CARD}>
               <NoFavoritesState />

@@ -7,6 +7,7 @@ import type { Favorite } from "@/types";
 interface FavoritesStore {
   favorites: Accessor<Favorite[]>;
   loading: Accessor<boolean>;
+  loaded: Promise<void>;
 }
 
 let store: FavoritesStore | undefined;
@@ -16,13 +17,13 @@ export const useFavorites = (): FavoritesStore => {
   store ??= createRoot(() => {
     const [favorites, setFavorites] = createSignal<Favorite[]>([]);
     const [loading, setLoading] = createSignal(true);
-    favoritesService
+    const loaded = favoritesService
       .get()
-      .then(setFavorites)
+      .then((stored) => void setFavorites(stored))
       .catch((error) => Logger.error("Failed to load the favorites:", error))
       .finally(() => setLoading(false));
     favoritesService.watch(setFavorites);
-    return { favorites, loading };
+    return { favorites, loading, loaded };
   });
   return store;
 };
