@@ -740,6 +740,9 @@ technical_list:
     outside_view: "Buiten weergave"
     outside_view_hint: "Niet in deze weergave: van de server geladen"
     copy_hint: Klik om veldnaam te kopiëren
+    copy_column_hint: "Klik om kolomnaam te kopiëren"
+    column_count: "$1 veld(en)"
+    column_fields: "Velden in deze kolom"
     invisible_when: "Onzichtbaar wanneer: $1"
     invisible: Onzichtbaar
     invisible_conditional: Onzichtbaar*

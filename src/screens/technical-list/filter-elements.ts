@@ -71,6 +71,11 @@ export const filterElements = (
   const matches = (item: { name: string; label: string; canBeInvisible: boolean }) =>
     words.every((word) => `${item.name} ${item.label}`.toLowerCase().includes(word)) &&
     matchesModifier(filters.invisible, item.canBeInvisible);
+  const matchesField = (field: FieldInfo) =>
+    matches(field) &&
+    (!filters.fieldType || field.type === filters.fieldType) &&
+    matchesModifier(filters.required, field.canBeRequired) &&
+    matchesModifier(filters.readonly, field.canBeReadonly);
   // Buttons are never required nor readonly, and have no field type.
   const keepButtons =
     filters.kind !== "fields" &&
@@ -81,12 +86,8 @@ export const filterElements = (
     fields:
       filters.kind === "buttons"
         ? []
-        : pool.fields.filter(
-            (field) =>
-              matches(field) &&
-              (!filters.fieldType || field.type === filters.fieldType) &&
-              matchesModifier(filters.required, field.canBeRequired) &&
-              matchesModifier(filters.readonly, field.canBeReadonly),
+        : pool.fields.filter((field) =>
+            [field, ...(field.column?.fields ?? [])].some(matchesField),
           ),
     buttons: keepButtons ? pool.buttons.filter(matches) : [],
   };
@@ -95,8 +96,9 @@ export const filterElements = (
 export const fieldTypesOf = (info: FilterSource, outsideFields: FieldInfo[]) =>
   [
     ...new Set(
-      [...(info?.technicalFields ?? []), ...(info?.hidden?.fields ?? []), ...outsideFields].map(
-        (field) => field.type,
-      ),
+      [...(info?.technicalFields ?? []), ...(info?.hidden?.fields ?? []), ...outsideFields]
+        .flatMap((field) => [field, ...(field.column?.fields ?? [])])
+        .map((field) => field.type)
+        .filter(Boolean),
     ),
   ].sort();

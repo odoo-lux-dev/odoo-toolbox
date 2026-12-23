@@ -132,6 +132,21 @@ describe("filterElements", () => {
   });
 });
 
+test("keeps a column when one of its fields matches", () => {
+  const column = field("product", {
+    type: "column",
+    column: { fields: [field("product_id", { type: "m2o", canBeRequired: true })] },
+  });
+  const columnInfo = { technicalFields: [column, field("note")], technicalButtons: [] };
+  const names = (patch: Partial<ElementFilters>) =>
+    filterElements(columnInfo, [], { ...DEFAULT_FILTERS, ...patch }).fields.map(({ name }) => name);
+
+  expect(names({ searchTerm: "product_id" })).toEqual(["product"]);
+  expect(names({ fieldType: "m2o", required: "only" })).toEqual(["product"]);
+  expect(names({ fieldType: "m2o", required: "exclude" })).toEqual([]);
+  expect(fieldTypesOf(columnInfo, [])).toEqual(["char", "column", "m2o"]);
+});
+
 test("fieldTypesOf lists the distinct types of every group", () => {
   expect(fieldTypesOf(info, [field("token", { type: "text" })])).toEqual(["char", "m2o", "text"]);
 });

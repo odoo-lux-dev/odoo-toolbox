@@ -18,7 +18,7 @@ import {
   TechnicalRow,
 } from "./technical-card";
 
-export const FieldItem = (props: { field: FieldInfo; selected?: boolean }) => {
+export const FieldItem = (props: { field: FieldInfo; selected?: boolean; column?: string }) => {
   const sidebar = useSidebar();
   const debugInfo = () => props.field.debugInfo;
   const invisible = () => debugInfo()?.invisible ?? props.field.invisibleCondition;
@@ -32,7 +32,9 @@ export const FieldItem = (props: { field: FieldInfo; selected?: boolean }) => {
     debugInfo()?.related ||
     debugInfo()?.store;
 
-  const target = () => ({ kind: "field", name: props.field.name }) as const;
+  const target = () => ({ kind: "field", name: props.field.name, column: props.column }) as const;
+  const columnTarget = () =>
+    props.column ? ({ kind: "field", name: props.column } as const) : undefined;
   const currentModel = () => sidebar.viewInfo()?.currentModel;
   const model = () => debugInfo()?.resModel ?? currentModel() ?? "";
   const detailsLoading = () => {
@@ -72,6 +74,7 @@ export const FieldItem = (props: { field: FieldInfo; selected?: boolean }) => {
     <TechnicalRow
       target={target()}
       selected={props.selected}
+      parent={columnTarget()}
       type={props.field.type}
       hasFlags={!!(props.field.label || hasBadge())}
       name={

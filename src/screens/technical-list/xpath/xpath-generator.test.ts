@@ -77,3 +77,12 @@ test("findArchTwins finds the same field elsewhere in the view, not in another s
   expect(findArchTwins(second)).toEqual([first, second]);
   expect(findArchTwins(inLines)).toEqual([inLines]);
 });
+
+test("findArchElement finds a column without a name by its first field", () => {
+  const doc = new DOMParser().parseFromString(
+    `<list><column><field name="product_id"/><field name="name"/></column></list>`,
+    "text/xml",
+  );
+  const target = { tag: "column" as const, name: "product_id", fieldPath: [] };
+  expect(findArchElement(doc, target)?.tagName).toBe("column");
+});

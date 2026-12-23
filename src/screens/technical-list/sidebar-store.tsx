@@ -46,6 +46,8 @@ export interface ViewFinderRequest {
 /** Marks the panel root: clicks inside it are never picked. */
 export const PANEL_ATTRIBUTE = "data-technical-list-panel";
 
+const columnOf = (target: ElementTarget) => (target.kind === "field" ? target.column : undefined);
+
 const eventTarget = (event: Event) => (event.composedPath()[0] as Element | undefined) ?? null;
 
 /**
@@ -396,7 +398,11 @@ const createSidebarStore = () => {
     viewFinder,
     isFindingViews: (target: ElementTarget) => {
       const pending = viewFinder.pending()?.target;
-      return pending?.kind === target.kind && pending.name === target.name;
+      return (
+        pending?.kind === target.kind &&
+        pending.name === target.name &&
+        columnOf(pending) === columnOf(target)
+      );
     },
     openViewFinder: (target: ElementTarget, selected: boolean) => {
       const element = selected ? selectedElement() : null;

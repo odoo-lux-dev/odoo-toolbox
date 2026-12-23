@@ -1,9 +1,9 @@
 // The web client keeps no link from the rendered elements to the arch: they are matched by
 // name, inside the same x2many sub-view.
-import { findPickTarget, findTargetElements } from "../view-scanner";
+import { COLUMN_FIELD_SELECTOR, findPickTarget, findTargetElements } from "../view-scanner";
 import { archFieldPath, archNameOf, type PickedArchTarget } from "./xpath-generator";
 
-const FIELD_SELECTOR = ".o_field_widget, .o_field_cell";
+const FIELD_SELECTOR = `.o_field_widget, .o_field_cell, ${COLUMN_FIELD_SELECTOR}`;
 const X2MANY_WIDGET_SELECTOR = ".o_field_widget[name], .o_field_widget[data-name]";
 // Notebook tabs are links in Odoo 19.0, buttons from saas-19.3.
 const NOTEBOOK_TAB_SELECTOR = ".o_notebook_headers :is(a, button)[name]";
@@ -29,7 +29,9 @@ const pageFieldPath = (element: Element): string[] => {
 };
 
 const fieldNameOf = (element: Element) =>
-  element.getAttribute("name") || element.getAttribute("data-name");
+  element.getAttribute("name") ||
+  element.getAttribute("data-name") ||
+  element.getAttribute("data-field-name");
 
 const samePath = (a: string[], b: string[]) => a.join("/") === b.join("/");
 
@@ -50,6 +52,8 @@ const renderedElements = (archElement: Element, root: ParentNode): Element[] => 
   switch (archElement.tagName) {
     case "field":
       return inSameSubview(byName(FIELD_SELECTOR, name, root));
+    case "column":
+      return inSameSubview(byName(".o_field_cell", name, root));
     case "button": {
       const type = archElement.getAttribute("type");
       if (type !== "object" && type !== "action") return [];
@@ -86,7 +90,9 @@ export const closedTabOf = ({ kind, elements: [nearest] }: PageMatch): HTMLEleme
     : null;
 
 export const findXPathPickTarget = (start: Element): Element | null =>
-  findPickTarget(start) ?? start.closest(NOTEBOOK_TAB_SELECTOR);
+  start.closest(COLUMN_FIELD_SELECTOR) ??
+  findPickTarget(start) ??
+  start.closest(NOTEBOOK_TAB_SELECTOR);
 
 const subviewOfPage = (element: Element): PickedArchTarget["subview"] => {
   if (element.closest(".o_list_renderer")) return "list";
@@ -99,7 +105,9 @@ export const readPickedArchTarget = (element: Element): PickedArchTarget | null 
   if (isNotebookTab(element)) {
     return { tag: "page", name: element.getAttribute("name") ?? "", fieldPath };
   }
-  const tag = element.matches("button") ? "button" : "field";
+  const isColumn =
+    element.matches(".o_field_cell") && !!element.querySelector(COLUMN_FIELD_SELECTOR);
+  const tag = isColumn ? "column" : element.matches("button") ? "button" : "field";
   const name = fieldNameOf(element) || element.id;
   if (!name) return null;
   return fieldPath.length > 0

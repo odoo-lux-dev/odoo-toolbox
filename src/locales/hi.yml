@@ -740,6 +740,9 @@ technical_list:
     outside_view: "व्यू के बाहर"
     outside_view_hint: "इस व्यू में नहीं: सर्वर से लोड किया गया"
     copy_hint: Field नाम कॉपी करने के लिए क्लिक करें
+    copy_column_hint: "कॉलम का नाम कॉपी करने के लिए क्लिक करें"
+    column_count: "$1 फ़ील्ड"
+    column_fields: "इस कॉलम के फ़ील्ड"
     invisible_when: "जब यह अदृश्य हो: $1"
     invisible: अदृश्य
     invisible_conditional: अदृश्य*

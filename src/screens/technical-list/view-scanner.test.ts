@@ -86,6 +86,44 @@ describe("scanElements", () => {
   });
 });
 
+describe("list columns that group several fields", () => {
+  beforeEach(() => {
+    document.body.innerHTML = `
+      <div class="o_field_widget" name="order_line"><table><tbody>
+        <tr><td class="o_field_cell" name="product"><div class="o_column_group_field" data-field-name="name">Section</div></td></tr>
+        <tr><td class="o_field_cell" name="product">
+          <div class="o_column_group_field o_required_modifier" data-field-name="product_id"><div class="o_field_widget o_field_many2one" name="product_id"><input value="Desk"></div></div>
+          <div class="o_column_group_field" data-field-name="name">Large desk</div>
+        </td></tr>
+      </tbody></table></div>
+      <div class="o_field_widget" name="name" id="form-name"></div>`;
+  });
+
+  test("lists the column with the fields of all its rows", () => {
+    const fields = scanElements().technicalFields;
+
+    expect(fields.map((field) => field.name)).toEqual(["name", "order_line", "product"]);
+    const column = fields[2]!;
+    expect(column.type).toBe("column");
+    expect(column.column?.listField).toBe("order_line");
+    expect(column.column?.fields).toMatchObject([
+      { name: "name", value: "Section" },
+      { name: "product_id", value: "Desk", type: "m2o", canBeRequired: true },
+    ]);
+  });
+
+  test("picks the whole cell, and points at a field of the column only", () => {
+    const cell = document.querySelectorAll("td")[1]!;
+
+    expect(findPickTarget(document.querySelector("input")!)).toBe(cell);
+    expect(readPickedElement(cell)).toMatchObject({
+      field: { name: "product", column: { fields: [{ name: "name" }, { name: "product_id" }] } },
+    });
+    const targets = findTargetElements({ kind: "field", name: "name", column: "product" });
+    expect(targets.map((element) => element.textContent)).toEqual(["Section", "Large desk"]);
+  });
+});
+
 describe("findPickTarget", () => {
   test("picks the list cell around the clicked node", () => {
     document.body.innerHTML = `<table><tr><td class="o_field_cell" name="amount"><span><b id="start">1</b></span></td></tr></table>`;

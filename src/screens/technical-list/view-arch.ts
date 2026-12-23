@@ -88,9 +88,11 @@ const fieldModifier = (
   attr: "readonly" | "required",
 ) => node.getAttribute(attr) ?? (field?.[attr] ? "True" : null);
 
-const readHiddenField = (node: Element, invisible: string, arch: ViewArch): FieldInfo => {
+type ModelSource = Pick<ViewArch, "fields" | "resModel">;
+
+const readArchField = (node: Element, { fields, resModel }: ModelSource) => {
   const name = node.getAttribute("name")!;
-  const field = arch.fields[name];
+  const field = fields[name];
   const type = field?.type ?? "";
   const label = node.getAttribute("string") ?? field?.string ?? "";
   const readonly = fieldModifier(node, field, "readonly");
@@ -99,12 +101,8 @@ const readHiddenField = (node: Element, invisible: string, arch: ViewArch): Fiel
     name,
     type: shortType(type),
     label,
-    value: previewValue(formatFieldValue(arch.values[name], type)),
     canBeRequired: canApply(required),
     canBeReadonly: canApply(readonly),
-    canBeInvisible: true,
-    invisibleCondition: invisible,
-    hiddenReason: "invisible",
     debugInfo: {
       name,
       label,
@@ -112,7 +110,7 @@ const readHiddenField = (node: Element, invisible: string, arch: ViewArch): Fiel
       widget: node.getAttribute("widget"),
       context: node.getAttribute("context"),
       domain: null,
-      invisible,
+      invisible: node.getAttribute("invisible"),
       column_invisible: node.getAttribute("column_invisible"),
       readonly,
       required,
@@ -121,9 +119,52 @@ const readHiddenField = (node: Element, invisible: string, arch: ViewArch): Fiel
       related: field?.related || null,
       store: field?.store ?? null,
       selection: field?.selection || null,
-      resModel: arch.resModel,
+      resModel,
     },
   };
+};
+
+const readHiddenField = (node: Element, invisible: string, arch: ViewArch): FieldInfo => {
+  const field = readArchField(node, arch);
+  return {
+    ...field,
+    value: previewValue(formatFieldValue(arch.values[field.name], field.debugInfo.type)),
+    canBeInvisible: true,
+    invisibleCondition: invisible,
+    hiddenReason: "invisible",
+    debugInfo: { ...field.debugInfo, invisible },
+  };
+};
+
+const modelOfList = (arch: ViewArch, listField: string | undefined): ModelSource | null => {
+  if (!listField) return arch;
+  const list = arch.values[listField] as Partial<ModelSource> | null | undefined;
+  return list?.fields && list.resModel ? { fields: list.fields, resModel: list.resModel } : null;
+};
+
+/** The page only tells the names and the values of grouped fields: the arch gives the rest. */
+export const describeColumn = (item: FieldInfo, arch: ViewArch): FieldInfo => {
+  const column = item.column;
+  const source = column && modelOfList(arch, column.listField);
+  if (!source) return item;
+  const nodes = [...arch.xmlDoc.querySelectorAll("column > field")].filter(
+    (node) =>
+      (node.parentElement!.closest("field")?.getAttribute("name") ?? undefined) ===
+      column.listField,
+  );
+  const describe = (field: FieldInfo): FieldInfo => {
+    const node = nodes.find((candidate) => candidate.getAttribute("name") === field.name);
+    if (!node) return field;
+    const described = readArchField(node, source);
+    return {
+      ...field,
+      ...described,
+      canBeRequired: field.canBeRequired || described.canBeRequired,
+      canBeReadonly: field.canBeReadonly || described.canBeReadonly,
+      canBeInvisible: canApply(described.debugInfo.invisible),
+    };
+  };
+  return { ...item, column: { ...column, fields: column.fields.map(describe) } };
 };
 
 const readHiddenButton = (node: Element, invisible: string): ButtonInfo => {
