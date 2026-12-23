@@ -1,5 +1,5 @@
 import { Cancel01Icon } from "@hugeicons/core-free-icons";
-import { createEffect, createSignal, createUniqueId, Show, type JSX } from "solid-js";
+import { createEffect, createSignal, createUniqueId, onCleanup, Show, type JSX } from "solid-js";
 
 import { HugeiconsIcon } from "@/components/ui/hugeicons-icon";
 import { IconTile, type IconTileTone } from "@/components/ui/icon-tile";
@@ -13,6 +13,9 @@ const deepActiveElement = (): HTMLElement | null => {
   while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
   return active instanceof HTMLElement ? active : null;
 };
+
+const exitTransitionEnd = (dialog: HTMLDialogElement) =>
+  Promise.allSettled(dialog.getAnimations().map((animation) => animation.finished));
 
 export type ModalSize = "sm" | "md" | "lg" | "xl" | "full";
 export type ModalIconTone = IconTileTone;
@@ -48,6 +51,10 @@ export const Modal = (props: ModalProps) => {
   // `showModal()` makes the rest of the page inert (focus stays in the dialog);
   // the trigger is remembered so focus goes back to it on close.
   let returnFocus: HTMLElement | null = null;
+  let disposed = false;
+  onCleanup(() => {
+    disposed = true;
+  });
 
   createEffect(() => {
     const dialog = dialogRef();
@@ -59,10 +66,15 @@ export const Modal = (props: ModalProps) => {
     if (!props.open && dialog.open) dialog.close();
   });
 
-  const handleClose = () => {
+  const handleClose = async (event: Event & { currentTarget: HTMLDialogElement }) => {
+    const dialog = event.currentTarget;
     const trigger = returnFocus;
     returnFocus = null;
     if (trigger?.isConnected) queueMicrotask(() => trigger.focus());
+
+    // Parents drop the content in onClose: doing it earlier collapses the box while it fades out.
+    await exitTransitionEnd(dialog);
+    if (disposed || dialog.open) return;
     props.onClose?.();
   };
 
