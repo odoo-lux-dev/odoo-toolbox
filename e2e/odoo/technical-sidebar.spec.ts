@@ -210,3 +210,41 @@ test("shows how many records an x2many field holds", async ({ page, odoo }) => {
   await expect(panel(page).getByText("Selected field")).toBeVisible();
   await expect(value).toBeVisible();
 });
+
+test("opens a modal only once its data is loaded", async ({ page, odoo }) => {
+  await openFirstRecord(page, odoo, "/odoo/sales");
+  await openPanel(page);
+  await panel(page)
+    .getByRole("button", { name: /^Record\s*\d/ })
+    .click();
+
+  const openings = [
+    { name: "View", request: "**/ir.ui.view/**" },
+    { name: "Access", request: "**/ir.*access/**" },
+    { name: "Data", request: "**/sale.order/read*" },
+    { name: "Details", request: "**/ir.model.fields/**" },
+  ];
+  for (const { name, request } of openings) {
+    const { promise: released, resolve: release } = Promise.withResolvers<void>();
+    await page.route(request, async (route) => {
+      await released;
+      await route.continue();
+    });
+    const button = panel(page).getByRole("button", { name, exact: true }).first();
+    const openModal = page.locator("dialog[open]");
+
+    await button.click();
+    const loading = panel(page).getByRole("button", { name: "Loading..." });
+    await expect(loading).toHaveAttribute("aria-busy", "true");
+    await expect(openModal).toHaveCount(0);
+
+    release();
+    await expect(openModal).toBeVisible();
+    await expect(loading).toHaveCount(0);
+
+    await page.keyboard.press("Escape");
+    await expect(openModal).toHaveCount(0);
+    await expect(button).toBeFocused();
+    await page.unroute(request);
+  }
+});

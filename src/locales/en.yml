@@ -678,12 +678,15 @@ technical_list:
     show: Show technical information
     title: Technical list
   side_panel:
+    elements_tab: "Elements"
+    xpath_tab: "XPath"
     search_placeholder: Search fields and buttons...
     required_only: Required
     readonly_only: Readonly
     fields_only: Fields
     buttons_only: Buttons
     exit_selection: Exit selection mode
+    select: "Select"
     select_element: Select element
     close: Close panel
     fields_list: Fields
@@ -757,7 +760,6 @@ technical_list:
     invisible_condition: Invisible if
   field_details:
     title: "Field Details - $1"
-    loading: Loading field details...
     not_found: Field not found
     more_details: Details
     name: Name
@@ -834,7 +836,6 @@ technical_list:
     no_domain: No domain restriction
     no_access_rights: No access rights defined
     no_record_rules: No record rules defined
-    loading_access: Loading access data...
     granted: Granted
     not_granted: Not granted
     permissions: Permissions
@@ -843,9 +844,64 @@ technical_list:
     restrictions_desc: Restrictions are combined together with a logical AND operator.
     no_permissions: No permissions defined
     no_restrictions: No restrictions defined
+  xpath:
+    view_label: "$1 view"
+    show_arch: "Show the combined arch"
+    reload: "Reload the arch"
+    placeholder: '//field[@name=''partner_id''] or <xpath expr="..." position="after">'
+    input_label: "XPath expression or inheritance spec"
+    clear: "Clear"
+    pick_not_in_arch: "This element was not found in the arch of its view."
+    steps: "How the expression narrows down"
+    steps_part: "Part of the expression"
+    steps_found: "Elements found"
+    did_you_mean: "Did you mean:"
+    on_page_inside: "Rendered inside"
+    on_page_inside_hint: "This tag has no element of its own on the page: what it contains is highlighted instead."
+    open_tab: "Open “$1” tab"
+    open_tab_hint: "This element is in another tab: $1"
+    show_in_arch: "Show in arch"
+    added_by: "Added by $1"
+    depends_hint: "Your module must depend on $1."
+    invalid: "Invalid"
+    not_found: "Not found"
+    match_count: "$1 match(es)"
+    not_elements: "The expression also matches non-element nodes: Odoo needs an element."
+    other_matches: "$1 other match(es), ignored by Odoo"
+    copy: "Copy"
+    position: "Position"
+    no_xml_id: "The XML ID of the displayed view is unknown: replace the inherit_id reference."
+    invalid_xml: "Invalid XML"
+    empty_hint: "Paste an xpath expression, an inheritance spec or a whole inherited view, or pick an element on the page to generate its xpath."
+    no_spec: "No inheritance spec found: specs are <xpath> elements, or elements with a position attribute."
+    inherit_mismatch: "This spec inherits $1, but the displayed view is $2. Check that $1 is this view or one of its parents."
+    no_view: "No view to test"
+    no_view_hint: "Open a form, list or kanban view to test xpath expressions on its arch."
+    load_error: "Could not load the arch"
+    processed_arch: "Arch returned by get_views (reading ir.ui.view requires the Settings rights): it is already processed, and the views that added each node are unknown."
+    arch_title: "Combined arch - $1"
+    card_action: "XPath"
+    back_to_main: "Back to the main view"
+    arch_source: "Arch to show"
+    arch_this_view: "View that adds it"
+    arch_combined: "Combined arch"
+    node_not_located: "The node could not be located in this view: it may have been moved or replaced by another view."
+    load: "Load the arch"
+    load_hint: "The arch of $1 is read from the server when you ask for it."
+    invalid_xml_line: "Invalid XML, line $1"
+    xml_unclosed: "<$1> is not closed"
+    xml_unopened: "</$1> closes nothing"
+    view_action: "View"
+    views_title: "Views that add $1"
+    arch_action: "Arch"
+    reload_action: "Reload"
+    copy_expression: "Copy the expression"
+    copy_as: "Copy as"
+    copy_whole_view: "Whole view"
+    found_before: "Found by the previous step: $1"
+    all_parents: "Show all the parents"
   view_modal:
     title: "Views - $1"
-    loading: Loading views...
     not_found: No view found
     base_view: Base View
     inherited_views: Inherited Views
@@ -890,7 +946,6 @@ technical_list:
     no_elements: No technical elements
     element_count: "$1 elements"
   record_data:
-    loading: Loading record data...
     copy_json: Copy JSON to clipboard
   info_item:
     click_to_copy: Click to copy

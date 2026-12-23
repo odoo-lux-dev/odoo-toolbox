@@ -1,3 +1,4 @@
+import { SourceCodeIcon, ViewIcon } from "@hugeicons/core-free-icons";
 import { Show } from "solid-js";
 
 import { CopyableText } from "@/components/ui/copyable-text";
@@ -5,8 +6,10 @@ import { Kbd } from "@/components/ui/kbd";
 import { isDynamicCondition } from "@/utils/field-utils";
 import { t } from "@/utils/i18n-page";
 
+import { useSidebar } from "../sidebar-store";
 import type { ButtonInfo } from "../types";
 import {
+  CardAction,
   HiddenBadge,
   InvisibleBadge,
   TechnicalEntries,
@@ -15,6 +18,9 @@ import {
 } from "./technical-card";
 
 export const ButtonItem = (props: { button: ButtonInfo; selected?: boolean }) => {
+  const sidebar = useSidebar();
+  const target = () =>
+    ({ kind: "button", name: props.button.name, type: props.button.type }) as const;
   const debugInfo = () => props.button.debugInfo;
   const invisible = () => debugInfo()?.invisible ?? props.button.invisibleCondition;
   const entries = (): TechnicalEntry[] => {
@@ -37,7 +43,7 @@ export const ButtonItem = (props: { button: ButtonInfo; selected?: boolean }) =>
 
   return (
     <TechnicalRow
-      target={{ kind: "button", name: props.button.name, type: props.button.type }}
+      target={target()}
       selected={props.selected}
       type={props.button.type}
       hasFlags={!!props.button.label || !!invisible() || !!props.button.hotkey}
@@ -68,6 +74,21 @@ export const ButtonItem = (props: { button: ButtonInfo; selected?: boolean }) =>
             </span>
           </Show>
         </span>
+      }
+      actions={
+        <>
+          <CardAction
+            icon={SourceCodeIcon}
+            label={t("technical_list.xpath.card_action")}
+            onClick={() => sidebar.openInXPath(target(), !!props.selected)}
+          />
+          <CardAction
+            icon={ViewIcon}
+            label={t("technical_list.xpath.view_action")}
+            loading={sidebar.isFindingViews(target())}
+            onClick={() => sidebar.openViewFinder(target(), !!props.selected)}
+          />
+        </>
       }
     >
       <TechnicalEntries items={entries()} />

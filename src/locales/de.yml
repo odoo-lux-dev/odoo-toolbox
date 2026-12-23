@@ -677,12 +677,15 @@ technical_list:
     show: Technische Informationen anzeigen
     title: Technische Liste
   side_panel:
+    elements_tab: "Elemente"
+    xpath_tab: "XPath"
     search_placeholder: Felder und Buttons suchen...
     required_only: Pflichtfelder
     readonly_only: Schreibgeschützte
     fields_only: Felder
     buttons_only: Buttons
     exit_selection: Auswahlmodus verlassen
+    select: "Auswählen"
     select_element: Element auswählen
     close: Panel schließen
     fields_list: "Felder"
@@ -756,7 +759,6 @@ technical_list:
     invisible_condition: Unsichtbar wenn
   field_details:
     title: "Felddetails - $1"
-    loading: Felddetails werden geladen...
     not_found: Feld nicht gefunden
     more_details: Details
     name: Name
@@ -833,7 +835,6 @@ technical_list:
     no_domain: Keine Domain-Einschränkung
     no_access_rights: Keine Zugriffsrechte definiert
     no_record_rules: Keine Datensatzregeln definiert
-    loading_access: Zugriffsdaten werden geladen...
     granted: Gewährt
     not_granted: Nicht gewährt
     permissions: Berechtigungen
@@ -842,9 +843,64 @@ technical_list:
     restrictions_desc: Einschränkungen werden mit einem logischen UND-Operator kombiniert.
     no_permissions: Keine Berechtigungen definiert
     no_restrictions: Keine Einschränkungen definiert
+  xpath:
+    view_label: "Ansicht $1"
+    show_arch: "Kombinierte Arch anzeigen"
+    reload: "Arch neu laden"
+    placeholder: '//field[@name=''partner_id''] oder <xpath expr="..." position="after">'
+    input_label: "XPath-Ausdruck oder Vererbungs-Spec"
+    clear: "Leeren"
+    pick_not_in_arch: "Dieses Element wurde in der Arch seiner Ansicht nicht gefunden."
+    steps: "Ausdruck Schritt für Schritt"
+    steps_part: "Teil des Ausdrucks"
+    steps_found: "Gefundene Elemente"
+    did_you_mean: "Meinten Sie:"
+    on_page_inside: "Darin angezeigt"
+    on_page_inside_hint: "Dieses Tag hat kein eigenes Element auf der Seite: stattdessen wird sein Inhalt hervorgehoben."
+    open_tab: "Reiter „$1“ öffnen"
+    open_tab_hint: "Dieses Element ist in einem anderen Reiter: $1"
+    show_in_arch: "In der Arch anzeigen"
+    added_by: "Hinzugefügt von $1"
+    depends_hint: "Ihr Modul muss von $1 abhängen."
+    invalid: "Ungültig"
+    not_found: "Nicht gefunden"
+    match_count: "$1 Treffer"
+    not_elements: "Der Ausdruck trifft auch Knoten, die keine Elemente sind: Odoo braucht ein Element."
+    other_matches: "$1 weitere Treffer, von Odoo ignoriert"
+    copy: "Kopieren"
+    position: "Position"
+    no_xml_id: "Die XML-ID der angezeigten Ansicht ist unbekannt: Ersetzen Sie die inherit_id-Referenz."
+    invalid_xml: "Ungültiges XML"
+    empty_hint: "Fügen Sie einen XPath-Ausdruck, eine Vererbungs-Spec oder eine ganze geerbte Ansicht ein, oder wählen Sie ein Element der Seite, um seinen XPath zu erzeugen."
+    no_spec: "Keine Vererbungs-Spec gefunden: Specs sind <xpath>-Elemente oder Elemente mit einem position-Attribut."
+    inherit_mismatch: "Diese Spec erbt von $1, aber die angezeigte Ansicht ist $2. Prüfen Sie, ob $1 diese Ansicht oder eine ihrer Eltern ist."
+    no_view: "Keine Ansicht zum Testen"
+    no_view_hint: "Öffnen Sie eine Formular-, Listen- oder Kanban-Ansicht, um XPath-Ausdrücke auf ihrer Arch zu testen."
+    load_error: "Arch konnte nicht geladen werden"
+    processed_arch: "Arch von get_views (ir.ui.view lesen erfordert Einstellungsrechte): Sie ist bereits verarbeitet, und die Ansichten, die die Knoten hinzugefügt haben, sind unbekannt."
+    arch_title: "Kombinierte Arch - $1"
+    card_action: "XPath"
+    back_to_main: "Zurück zur Hauptansicht"
+    arch_source: "Anzuzeigende Arch"
+    arch_this_view: "Ansicht, die es hinzufügt"
+    arch_combined: "Kombinierte Arch"
+    node_not_located: "Der Knoten wurde in dieser Ansicht nicht gefunden: Eine andere Ansicht hat ihn vielleicht verschoben oder ersetzt."
+    load: "Arch laden"
+    load_hint: "Die Arch von $1 wird erst auf Anfrage vom Server gelesen."
+    invalid_xml_line: "Ungültiges XML, Zeile $1"
+    xml_unclosed: "<$1> ist nicht geschlossen"
+    xml_unopened: "</$1> schließt nichts"
+    view_action: "Ansicht"
+    views_title: "Ansichten, die $1 hinzufügen"
+    arch_action: "Arch"
+    reload_action: "Neu laden"
+    copy_expression: "Ausdruck kopieren"
+    copy_as: "Kopieren als"
+    copy_whole_view: "Ganze Ansicht"
+    found_before: "Vom vorherigen Schritt gefunden: $1"
+    all_parents: "Alle übergeordneten Elemente anzeigen"
   view_modal:
     title: "Ansichten - $1"
-    loading: Ansichten werden geladen...
     not_found: Keine Ansicht gefunden
     base_view: Basisansicht
     inherited_views: Vererbte Ansichten
@@ -889,7 +945,6 @@ technical_list:
     no_elements: Keine technischen Elemente
     element_count: "$1 Elemente"
   record_data:
-    loading: Datensatzdaten werden geladen...
     copy_json: JSON in die Zwischenablage kopieren
   info_item:
     click_to_copy: Klicken Sie zum Kopieren

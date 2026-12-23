@@ -1,4 +1,4 @@
-import { InformationCircleIcon } from "@hugeicons/core-free-icons";
+import { InformationCircleIcon, SourceCodeIcon, ViewIcon } from "@hugeicons/core-free-icons";
 import { Show } from "solid-js";
 
 import { CopyableText } from "@/components/ui/copyable-text";
@@ -32,12 +32,13 @@ export const FieldItem = (props: { field: FieldInfo; selected?: boolean }) => {
     debugInfo()?.related ||
     debugInfo()?.store;
 
+  const target = () => ({ kind: "field", name: props.field.name }) as const;
   const currentModel = () => sidebar.viewInfo()?.currentModel;
-  const openDetails = () =>
-    sidebar.openFieldDetails({
-      model: debugInfo()?.resModel ?? currentModel() ?? "",
-      fieldName: props.field.name,
-    });
+  const model = () => debugInfo()?.resModel ?? currentModel() ?? "";
+  const detailsLoading = () => {
+    const pending = sidebar.fieldDetails.pending();
+    return pending?.fieldName === props.field.name && pending.model === model();
+  };
 
   const entries = (): TechnicalEntry[] => {
     const info = debugInfo();
@@ -69,7 +70,7 @@ export const FieldItem = (props: { field: FieldInfo; selected?: boolean }) => {
 
   return (
     <TechnicalRow
-      target={{ kind: "field", name: props.field.name }}
+      target={target()}
       selected={props.selected}
       type={props.field.type}
       hasFlags={!!(props.field.label || hasBadge())}
@@ -111,11 +112,29 @@ export const FieldItem = (props: { field: FieldInfo; selected?: boolean }) => {
         </span>
       }
       actions={
-        <CardAction
-          icon={InformationCircleIcon}
-          label={t("technical_list.field_details.more_details")}
-          onClick={openDetails}
-        />
+        <>
+          <CardAction
+            icon={InformationCircleIcon}
+            label={t("technical_list.field_details.more_details")}
+            loading={detailsLoading()}
+            onClick={() =>
+              void sidebar.fieldDetails.open({ model: model(), fieldName: props.field.name })
+            }
+          />
+          <CardAction
+            icon={SourceCodeIcon}
+            label={t("technical_list.xpath.card_action")}
+            onClick={() => sidebar.openInXPath(target(), !!props.selected)}
+          />
+          <Show when={props.field.hiddenReason !== "outside"}>
+            <CardAction
+              icon={ViewIcon}
+              label={t("technical_list.xpath.view_action")}
+              loading={sidebar.isFindingViews(target())}
+              onClick={() => sidebar.openViewFinder(target(), !!props.selected)}
+            />
+          </Show>
+        </>
       }
     >
       <TechnicalEntries items={entries()} />

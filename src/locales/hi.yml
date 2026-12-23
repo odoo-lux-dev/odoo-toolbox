@@ -677,12 +677,15 @@ technical_list:
     show: तकनीकी जानकारी दिखाएं
     title: तकनीकी सूची
   side_panel:
+    elements_tab: "एलिमेंट"
+    xpath_tab: "XPath"
     search_placeholder: Fields और buttons खोजें...
     required_only: आवश्यक
     readonly_only: केवल पढ़ने योग्य
     fields_only: Fields
     buttons_only: Buttons
     exit_selection: Selection mode से बाहर निकलें
+    select: "चुनें"
     select_element: Element चुनें
     close: panel बंद करें
     fields_list: "Fields"
@@ -756,7 +759,6 @@ technical_list:
     invisible_condition: अदृश्य यदि
   field_details:
     title: "Field विवरण - $1"
-    loading: Field विवरण लोड हो रहे हैं...
     not_found: Field नहीं मिला
     more_details: विवरण
     name: नाम
@@ -833,7 +835,6 @@ technical_list:
     no_domain: कोई domain प्रतिबंध नहीं
     no_access_rights: कोई access rights परिभाषित नहीं
     no_record_rules: कोई record rules परिभाषित नहीं
-    loading_access: Access डेटा लोड हो रहा है...
     granted: अनुमत
     not_granted: अनुमत नहीं
     permissions: अनुमतियां
@@ -842,9 +843,64 @@ technical_list:
     restrictions_desc: प्रतिबंध एक लॉजिकल AND ऑपरेटर के साथ संयोजित होते हैं।
     no_permissions: कोई अनुमति परिभाषित नहीं है
     no_restrictions: कोई प्रतिबंध परिभाषित नहीं है
+  xpath:
+    view_label: "$1 व्यू"
+    show_arch: "संयुक्त arch दिखाएँ"
+    reload: "arch फिर से लोड करें"
+    placeholder: '//field[@name=''partner_id''] या <xpath expr="..." position="after">'
+    input_label: "XPath एक्सप्रेशन या इनहेरिटेंस स्पेक"
+    clear: "साफ़ करें"
+    pick_not_in_arch: "यह एलिमेंट अपने व्यू के arch में नहीं मिला।"
+    steps: "एक्सप्रेशन का विवरण"
+    steps_part: "एक्सप्रेशन का भाग"
+    steps_found: "मिले एलिमेंट"
+    did_you_mean: "क्या आपका मतलब था:"
+    on_page_inside: "अंदर दिखाया गया"
+    on_page_inside_hint: "पेज पर इस टैग का अपना कोई एलिमेंट नहीं है: इसकी जगह इसकी सामग्री हाइलाइट की जाती है।"
+    open_tab: "“$1” टैब खोलें"
+    open_tab_hint: "यह एलिमेंट दूसरे टैब में है: $1"
+    show_in_arch: "arch में दिखाएँ"
+    added_by: "$1 द्वारा जोड़ा गया"
+    depends_hint: "आपका मॉड्यूल $1 पर निर्भर होना चाहिए।"
+    invalid: "अमान्य"
+    not_found: "नहीं मिला"
+    match_count: "$1 परिणाम"
+    not_elements: "एक्सप्रेशन ऐसे नोड भी पाता है जो एलिमेंट नहीं हैं: Odoo को एक एलिमेंट चाहिए।"
+    other_matches: "$1 अन्य परिणाम, Odoo इन्हें अनदेखा करता है"
+    copy: "कॉपी करें"
+    position: "स्थिति"
+    no_xml_id: "दिखाए गए व्यू का XML ID अज्ञात है: inherit_id संदर्भ बदलें।"
+    invalid_xml: "अमान्य XML"
+    empty_hint: "एक xpath एक्सप्रेशन, इनहेरिटेंस स्पेक या पूरा इनहेरिटेड व्यू चिपकाएँ, या उसका xpath बनाने के लिए पेज पर एक एलिमेंट चुनें।"
+    no_spec: "कोई इनहेरिटेंस स्पेक नहीं मिला: स्पेक <xpath> एलिमेंट होते हैं, या position एट्रिब्यूट वाले एलिमेंट।"
+    inherit_mismatch: "यह स्पेक $1 से इनहेरिट करता है, लेकिन दिखाया गया व्यू $2 है। जाँचें कि $1 यही व्यू है या इसके किसी पैरेंट में से एक।"
+    no_view: "परीक्षण के लिए कोई व्यू नहीं"
+    no_view_hint: "इसके arch पर xpath एक्सप्रेशन परखने के लिए फ़ॉर्म, लिस्ट या कानबान व्यू खोलें।"
+    load_error: "arch लोड नहीं हो सका"
+    processed_arch: "get_views द्वारा लौटाया गया arch (ir.ui.view पढ़ने के लिए सेटिंग्स अधिकार चाहिए): यह पहले से प्रोसेस किया हुआ है, और हर नोड जोड़ने वाले व्यू अज्ञात हैं।"
+    arch_title: "संयुक्त arch - $1"
+    card_action: "XPath"
+    back_to_main: "मुख्य व्यू पर लौटें"
+    arch_source: "दिखाने के लिए arch"
+    arch_this_view: "इसे जोड़ने वाला व्यू"
+    arch_combined: "संयुक्त arch"
+    node_not_located: "इस व्यू में नोड नहीं मिला: हो सकता है किसी दूसरे व्यू ने इसे हटाया या बदल दिया हो।"
+    load: "arch लोड करें"
+    load_hint: "$1 का arch सर्वर से आपके कहने पर ही पढ़ा जाता है।"
+    invalid_xml_line: "अमान्य XML, पंक्ति $1"
+    xml_unclosed: "<$1> बंद नहीं है"
+    xml_unopened: "</$1> कुछ भी बंद नहीं करता"
+    view_action: "व्यू"
+    views_title: "$1 जोड़ने वाले व्यू"
+    arch_action: "Arch"
+    reload_action: "फिर से लोड करें"
+    copy_expression: "एक्सप्रेशन कॉपी करें"
+    copy_as: "इस रूप में कॉपी करें"
+    copy_whole_view: "पूरा व्यू"
+    found_before: "पिछले चरण में मिले: $1"
+    all_parents: "सभी पैरेंट दिखाएँ"
   view_modal:
     title: "Views - $1"
-    loading: Views लोड हो रहे हैं...
     not_found: कोई view नहीं मिला
     base_view: Base View
     inherited_views: Inherited Views
@@ -889,7 +945,6 @@ technical_list:
     no_elements: कोई technical element नहीं
     element_count: "$1 तत्व"
   record_data:
-    loading: रिकॉर्ड डेटा लोड हो रहा है...
     copy_json: clipboard पर JSON कॉपी करें
   info_item:
     click_to_copy: कॉपी करने के लिए क्लिक करें

@@ -30,20 +30,21 @@ and `sidebar-store.tsx` listens to it.
 
 ## Structure
 
-| File                                                      | Role                                                                                                                                                                                                           |
-| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `view-scanner.ts`                                         | Reads the page DOM: fields (`.o_field_widget`, `.o_field_cell` with `name`), buttons (`button[type="object"                                                                                                    | "action"]`), website info. Pure DOM, no Solid, no `window.odoo`. Also finds the element under a click (`findPickTarget`, limited depth) |
-| `page-info.ts`                                            | Reads `window.odoo` through `owl-runtime`: controller, model, view type, database and debug mode. `readViewArch` finds the view controller in the Owl tree (Odoo 17+) for its arch, fields and record          |
-| `view-arch.ts`                                            | Pure: `invisible` condition of each arch element (own or container, `column_invisible`), elements hidden right now (evaluated on the form record or the first list row), and the model fields outside the view |
-| `filter-elements.ts`                                      | Filters the elements (search, kind, required/readonly/invisible only or excluded, field type) and adds the hidden and outside ones                                                                             |
-| `search-tokens.ts`                                        | Search query language: parses the tokens (`is:invisible`, `-is:readonly`, `show:hidden`, `type:m2o`...), lists the active ones and suggests completions                                                        |
-| `view-info.ts`                                            | Builds the view info from the page (scan, controller, arch) and loads the fields outside the view                                                                                                              |
-| `highlighter.ts`, `highlight-*.ts`                        | Highlights Odoo elements: card hover, pointer hover, selection (`HIGHLIGHT_CLASSES`). The frames are drawn in a fixed layer that follows them. The palette is in the theme                                     |
-| `panel-layout.ts`                                         | Pads the Odoo body on the panel side while the panel is open (desktop), and moves the floating button. On narrow screens the panel covers the page                                                             |
-| `sidebar-store.tsx`                                       | Solid context: scanned elements, filters, selection, expanded state, scroll into view                                                                                                                          |
-| `components/`                                             | Sidebar, floating button, cards, field and button items, record info, database and website info, field details modal, access modal (ACLs, record rules), view modal, record data viewer, XML formatting        |
-| `types.ts`                                                | Element and info types                                                                                                                                                                                         |
-| `technical-list.css` (in `page-features/technical-list/`) | Styles of the shadow root                                                                                                                                                                                      |
+| File                                                      | Role                                                                                                                                                                                                                               |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `view-scanner.ts`                                         | Reads the page DOM: fields (`.o_field_widget`, `.o_field_cell` with `name`), buttons (`button[type="object"                                                                                                                        | "action"]`), website info. Pure DOM, no Solid, no `window.odoo`. Also finds the element under a click (`findPickTarget`, limited depth) |
+| `page-info.ts`                                            | Reads `window.odoo` through `owl-runtime`: controller, model, view type, database and debug mode. `readViewArch` finds the view controller in the Owl tree (Odoo 17+) for its arch, fields and record                              |
+| `view-arch.ts`                                            | Pure: `invisible` condition of each arch element (own or container, `column_invisible`), elements hidden right now (evaluated on the form record or the first list row), and the model fields outside the view                     |
+| `filter-elements.ts`                                      | Filters the elements (search, kind, required/readonly/invisible only or excluded, field type) and adds the hidden and outside ones                                                                                                 |
+| `search-tokens.ts`                                        | Search query language: parses the tokens (`is:invisible`, `-is:readonly`, `show:hidden`, `type:m2o`...), lists the active ones and suggests completions                                                                            |
+| `view-info.ts`                                            | Builds the view info from the page (scan, controller, arch) and loads the fields outside the view                                                                                                                                  |
+| `highlighter.ts`, `highlight-*.ts`                        | Highlights Odoo elements: card hover, pointer hover, selection (`HIGHLIGHT_CLASSES`). The frames are drawn in a fixed layer that follows them. The palette is in the theme                                                         |
+| `panel-layout.ts`                                         | Pads the Odoo body on the panel side while the panel is open (desktop), and moves the floating button. On narrow screens the panel covers the page                                                                                 |
+| `sidebar-store.tsx`                                       | Solid context: scanned elements, filters, selection, expanded state, scroll into view                                                                                                                                              |
+| `components/`                                             | Sidebar, floating button, cards, field and button items, record info, database and website info, field details modal, access modal (ACLs, record rules), view modal, record data viewer, XML formatting, XPath tab and arch viewer |
+| `xpath/`                                                  | XPath tab: loads the arch, traces an expression step by step, generates one from a picked element (see below)                                                                                                                      |
+| `types.ts`                                                | Element and info types                                                                                                                                                                                                             |
+| `technical-list.css` (in `page-features/technical-list/`) | Styles of the shadow root                                                                                                                                                                                                          |
 
 ## Rules
 
@@ -58,10 +59,13 @@ and `sidebar-store.tsx` listens to it.
   falls back to the system font stacks (see `src/theme/README.md`).
 - Keep the panel accessible: keyboard use, focus and announcements come from the shared
   components (`Modal`, `Tabs`, `LiveRegion`).
+- `modal-loader.ts`: a modal that needs data opens once it is loaded (or on the error); until then
+  its button shows "Loading...". Closing the panel or leaving the tab cancels the opening.
 - `page-info.ts` and `sidebar-store.tsx` may read `window.odoo`, because they run in the page
   world. `view-scanner.ts` and `view-arch.ts` must not depend on Odoo's JS API.
 - The sidebar never calls the server on its own: each call follows a click (model actions,
   "Outside view" filter...). Invisible elements come from the arch the web client already holds.
+  The XPath tab waits for a click on each view it has not read yet.
 - "Required", "Readonly" and "Invisible" are three-state filters (only, excluded, off) on what
   the element can be. "Invisible" also uses the `invisible` expressions of the arch, so it
   works without debug mode. The "Off-page elements" switches (collapsed section) add the elements the
@@ -69,8 +73,50 @@ and `sidebar-store.tsx` listens to it.
 - Every active filter shows as a tag in the search box, written as the token that sets it
   (`activeTokens`): typing that token again gives the same filter.
 
+## XPath tab
+
+Odoo applies an inheritance spec to the combined **arch**, not to the rendered page, so the
+tab works on the arch:
+
+- `arch-source.ts`: the displayed view is `env.config.viewId` of the main controller (16+),
+  else the default primary view. Its arch comes from `ir.ui.view.get_combined_arch()` with
+  `inherit_branding`, which marks each node with the view that added it (`data-oe-id`). The
+  marks are removed before any evaluation. Reading `ir.ui.view` needs the Settings rights:
+  other users get the processed arch of `get_views`, without the owner views.
+- `arch-branding.ts`: reads the marks, then removes them. A node's path in the arch of its own
+  view lets the arch viewer show that view with the node highlighted.
+- `locate-view.ts`: finds the arch node of a picked element. Dialogs are found through the
+  Owl tree (`findViewOfElement`); an x2many without an inline sub-view renders its comodel's
+  default view, which the tab then loads instead of the main view.
+- `xpath-expression.ts`: splits an expression into steps and predicates, and rewrites
+  Odoo's `hasclass()` (an lxml extension) into XPath 1.0 for `document.evaluate`.
+- `inheritance-spec.ts`: reads a bare expression, specs, a whole view or `<record>`. A spec
+  that is not an `<xpath>` is turned into the expression `locate_node` would match.
+- `spec-rewrite.ts`: applies a suggestion or a parent to one spec of the pasted text and leaves the
+  rest as typed.
+- `parser-error.ts`: line and cause of invalid XML, from the browser's own error page.
+- `xpath-trace.ts`: evaluates each prefix, stops at the first part that matches nothing,
+  and proposes close tags or attribute values found by the previous part.
+- `xpath-generator.ts`: expression of a picked field, button or notebook page: its name, then
+  named ancestors (`//field[@name='x']//list`), then classes, then a position.
+- `arch-page-map.ts`: arch node to page elements and back, by name inside the same x2many
+  sub-view; nodes that are not rendered fall back to what is rendered inside or around them.
+- `components/arch-trail.tsx`: the path to the match, in one line that does not move: a click on a
+  parent targets it, inside the pasted spec when it holds an expression, and dashes the path down to
+  the element it was reached from. `element-tag.ts` picks the
+  attribute of a label: the name as is, `#id`, `.class`, `"string"`, or `for=` written out.
+- `arch-print.ts`: the arch viewer's indented lines, with the line range of each element.
+
+A selected element follows the switch to the XPath tab, and the field and button cards have an
+"XPath" action that opens the tab on their element. Their "View" action
+(`components/view-finder-modal.tsx`) lists the views that add the element, wherever it appears on
+the page, and shows it highlighted in their XML. An element the view hides is searched by name in
+the main view; fields outside the view have no such action.
+
 ## Tests
 
 `view-scanner.test.ts`, `view-arch.test.ts`, `filter-elements.test.ts`, `search-tokens.test.ts`, `highlighter.test.ts`, `highlight-geometry.test.ts`,
-`highlight-styles.test.ts` and `components/xml-format.test.ts` cover the pure parts. The sidebar
-itself is checked in a loaded extension on an Odoo page: `e2e/odoo/technical-sidebar.spec.ts`.
+`highlight-styles.test.ts`, `components/xml-format.test.ts` and `xpath/*.test.ts` cover the pure parts
+(happy-dom has no XPath: the trace tests answer the evaluated prefixes themselves). The sidebar
+itself is checked in a loaded extension on an Odoo page: `e2e/odoo/technical-sidebar.spec.ts` and
+`e2e/odoo/xpath-tab.spec.ts`.

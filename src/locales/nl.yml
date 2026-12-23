@@ -677,12 +677,15 @@ technical_list:
     show: Technische informatie tonen
     title: Technische lijst
   side_panel:
+    elements_tab: "Elementen"
+    xpath_tab: "XPath"
     search_placeholder: Velden en knoppen zoeken...
     required_only: Vereiste
     readonly_only: Alleen-lezen
     fields_only: Velden
     buttons_only: Knoppen
     exit_selection: Selectiemodus verlaten
+    select: "Selecteren"
     select_element: Element selecteren
     close: Paneel sluiten
     fields_list: "Velden"
@@ -756,7 +759,6 @@ technical_list:
     invisible_condition: Onzichtbaar als
   field_details:
     title: "Velddetails - $1"
-    loading: Velddetails laden...
     not_found: Veld niet gevonden
     more_details: Details
     name: Naam
@@ -833,7 +835,6 @@ technical_list:
     no_domain: Geen domeinbeperking
     no_access_rights: Geen toegangsrechten gedefinieerd
     no_record_rules: Geen recordregels gedefinieerd
-    loading_access: Toegangsgegevens laden...
     granted: Toegekend
     not_granted: Niet toegekend
     permissions: Machtigingen
@@ -842,9 +843,64 @@ technical_list:
     restrictions_desc: Beperkingen worden gecombineerd met een logische EN-operator.
     no_permissions: Geen machtigingen gedefinieerd
     no_restrictions: Geen beperkingen gedefinieerd
+  xpath:
+    view_label: "Weergave $1"
+    show_arch: "Gecombineerde arch tonen"
+    reload: "Arch opnieuw laden"
+    placeholder: '//field[@name=''partner_id''] of <xpath expr="..." position="after">'
+    input_label: "XPath-expressie of overervingsspec"
+    clear: "Wissen"
+    pick_not_in_arch: "Dit element is niet gevonden in de arch van zijn weergave."
+    steps: "Expressie stap voor stap"
+    steps_part: "Deel van de expressie"
+    steps_found: "Gevonden elementen"
+    did_you_mean: "Bedoelde u:"
+    on_page_inside: "Erin getoond"
+    on_page_inside_hint: "Deze tag heeft geen eigen element op de pagina: de inhoud ervan wordt gemarkeerd."
+    open_tab: "Tabblad ‘$1’ openen"
+    open_tab_hint: "Dit element staat in een ander tabblad: $1"
+    show_in_arch: "In de arch tonen"
+    added_by: "Toegevoegd door $1"
+    depends_hint: "Uw module moet afhangen van $1."
+    invalid: "Ongeldig"
+    not_found: "Niet gevonden"
+    match_count: "$1 resultaat/resultaten"
+    not_elements: "De expressie vindt ook nodes die geen elementen zijn: Odoo heeft een element nodig."
+    other_matches: "$1 andere resultaten, genegeerd door Odoo"
+    copy: "Kopiëren"
+    position: "Positie"
+    no_xml_id: "De XML ID van de getoonde weergave is onbekend: vervang de inherit_id-referentie."
+    invalid_xml: "Ongeldige XML"
+    empty_hint: "Plak een xpath-expressie, een overervingsspec of een volledige overgeërfde weergave, of kies een element op de pagina om de xpath te genereren."
+    no_spec: "Geen overervingsspec gevonden: specs zijn <xpath>-elementen, of elementen met een position-attribuut."
+    inherit_mismatch: "Deze spec erft van $1, maar de getoonde weergave is $2. Controleer of $1 deze weergave of een van haar ouders is."
+    no_view: "Geen weergave om te testen"
+    no_view_hint: "Open een formulier-, lijst- of kanbanweergave om xpath-expressies op de arch te testen."
+    load_error: "Kan de arch niet laden"
+    processed_arch: "Arch teruggegeven door get_views (ir.ui.view lezen vereist de rechten Instellingen): ze is al verwerkt, en de weergaven die elke node toevoegden zijn onbekend."
+    arch_title: "Gecombineerde arch - $1"
+    card_action: "XPath"
+    back_to_main: "Terug naar de hoofdweergave"
+    arch_source: "Te tonen arch"
+    arch_this_view: "Weergave die het toevoegt"
+    arch_combined: "Gecombineerde arch"
+    node_not_located: "De node kon niet in deze weergave worden gevonden: een andere weergave heeft hem misschien verplaatst of vervangen."
+    load: "Arch laden"
+    load_hint: "De arch van $1 wordt pas op verzoek van de server gelezen."
+    invalid_xml_line: "Ongeldige XML, regel $1"
+    xml_unclosed: "<$1> is niet gesloten"
+    xml_unopened: "</$1> sluit niets"
+    view_action: "Weergave"
+    views_title: "Weergaven die $1 toevoegen"
+    arch_action: "Arch"
+    reload_action: "Opnieuw laden"
+    copy_expression: "Expressie kopiëren"
+    copy_as: "Kopiëren als"
+    copy_whole_view: "Hele weergave"
+    found_before: "Gevonden door de vorige stap: $1"
+    all_parents: "Alle bovenliggende elementen tonen"
   view_modal:
     title: "Weergaven - $1"
-    loading: Weergaven laden...
     not_found: Geen weergave gevonden
     base_view: Basisweergave
     inherited_views: Overgeërfde weergaven
@@ -889,7 +945,6 @@ technical_list:
     no_elements: Geen technische elementen
     element_count: "$1 elementen"
   record_data:
-    loading: Recordgegevens laden...
     copy_json: JSON naar klembord kopiëren
   info_item:
     click_to_copy: Klik om te kopiëren

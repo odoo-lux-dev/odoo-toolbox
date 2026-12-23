@@ -12,19 +12,24 @@ import { Button, IconButton } from "@/components/ui/button";
 import { cx } from "@/components/ui/cx";
 import { HugeiconsIcon } from "@/components/ui/hugeicons-icon";
 import { StateMessage } from "@/components/ui/status";
+import { Tab, Tabs } from "@/components/ui/tabs";
 import { getDir, t } from "@/utils/i18n-page";
 
-import { PANEL_ATTRIBUTE, useSidebar } from "../sidebar-store";
+import { PANEL_ATTRIBUTE, useSidebar, type SidebarTab } from "../sidebar-store";
 import { ButtonItem } from "./button-item";
 import { DatabaseInfoSection } from "./database-info";
 import { ElementFiltersCard } from "./element-filters";
 import { FieldDetailsModal } from "./field-details-modal";
 import { FieldItem } from "./field-item";
 import { RecordInfoSection } from "./record-info";
+import { ViewFinderModal } from "./view-finder-modal";
 import { WebsiteInfoSection } from "./website-info";
+import { XPathPanel } from "./xpath-panel";
 
 export const TECHNICAL_PANEL_ID = "x-odoo-technical-list-panel";
 const PANEL_TITLE_ID = "x-odoo-technical-list-title";
+const TAB_PANEL_ID = "x-odoo-technical-list-tabpanel";
+const tabId = (tab: SidebarTab) => `x-odoo-technical-list-tab-${tab}`;
 
 const iconProps = { strokeWidth: 1.6 } as const;
 
@@ -42,35 +47,80 @@ const ErrorState = (props: { message: string; onRetry: () => void }) => (
   />
 );
 
+const SelectButton = () => {
+  const sidebar = useSidebar();
+  const active = () => sidebar.isSelectionMode();
+
+  return (
+    <Button
+      variant={active() ? "soft" : "outline"}
+      color={active() ? "accent" : undefined}
+      size="sm"
+      class={cx(
+        "gap-1.5 px-2.5 text-ui font-medium",
+        active() ? undefined : "border-line text-ink-2",
+      )}
+      aria-label={t("technical_list.side_panel.select_element")}
+      aria-pressed={active()}
+      title={
+        active()
+          ? t("technical_list.side_panel.exit_selection")
+          : t("technical_list.side_panel.select_element")
+      }
+      onClick={sidebar.toggleSelectionMode}
+    >
+      <HugeiconsIcon icon={Select02Icon} size={16} {...iconProps} />
+      <span class="max-[22rem]:hidden">{t("technical_list.side_panel.select")}</span>
+    </Button>
+  );
+};
+
+const SidePanelTabs = () => {
+  const sidebar = useSidebar();
+  const tabs = (): { id: SidebarTab; label: string }[] => [
+    { id: "elements", label: t("technical_list.side_panel.elements_tab") },
+    { id: "xpath", label: t("technical_list.side_panel.xpath_tab") },
+  ];
+
+  return (
+    <Tabs class="-mb-px min-w-0 px-1">
+      <For each={tabs()}>
+        {(tab) => (
+          <Tab
+            id={tabId(tab.id)}
+            aria-controls={TAB_PANEL_ID}
+            active={sidebar.activeTab() === tab.id}
+            onClick={() => sidebar.setActiveTab(tab.id)}
+          >
+            {tab.label}
+          </Tab>
+        )}
+      </For>
+    </Tabs>
+  );
+};
+
 const SidePanelHeader = () => {
   const sidebar = useSidebar();
 
   return (
-    <header class="flex flex-none items-center justify-between gap-2.5 border-b border-solid border-line py-3 ps-4 pe-3">
+    <header class="flex min-h-12 flex-none items-stretch justify-between gap-2.5 border-b border-solid border-line pe-3">
       <h2
         id={PANEL_TITLE_ID}
-        class="m-0 min-w-0 truncate font-display text-title font-medium text-ink"
+        class={
+          sidebar.isWebsite()
+            ? "m-0 min-w-0 self-center truncate ps-4 font-display text-title font-medium text-ink"
+            : "sr-only"
+        }
       >
         {t("technical_list.floating_button.title")}
       </h2>
+      <Show when={!sidebar.isWebsite()}>
+        <SidePanelTabs />
+      </Show>
       <div class="flex flex-none items-center gap-1">
         <Show when={sidebar.canSelect()}>
-          <IconButton
-            label={
-              sidebar.isSelectionMode()
-                ? t("technical_list.side_panel.exit_selection")
-                : t("technical_list.side_panel.select_element")
-            }
-            variant={sidebar.isSelectionMode() ? "soft" : "ghost"}
-            color={sidebar.isSelectionMode() ? "accent" : undefined}
-            size="sm"
-            circle={false}
-            square
-            aria-pressed={sidebar.isSelectionMode()}
-            onClick={sidebar.toggleSelectionMode}
-            class={sidebar.isSelectionMode() ? undefined : "text-ink-3"}
-            icon={<HugeiconsIcon icon={Select02Icon} size={16} {...iconProps} />}
-          />
+          <SelectButton />
         </Show>
         <IconButton
           label={t("technical_list.side_panel.close")}
@@ -317,7 +367,14 @@ export const SidePanel = () => {
       }}
     >
       <SidePanelHeader />
-      <Show when={!sidebar.isSelectionMode() && !sidebar.error() && sidebar.viewInfo()}>
+      <Show
+        when={
+          sidebar.activeTab() === "elements" &&
+          !sidebar.isSelectionMode() &&
+          !sidebar.error() &&
+          sidebar.viewInfo()
+        }
+      >
         {(info) => (
           <SidePanelSummary
             totalFields={info().technicalFields.length}
@@ -326,7 +383,12 @@ export const SidePanel = () => {
         )}
       </Show>
 
-      <div class="flex min-h-0 flex-1 flex-col overflow-y-auto pb-3 *:shrink-0">
+      <div
+        id={TAB_PANEL_ID}
+        role={sidebar.isWebsite() ? undefined : "tabpanel"}
+        aria-labelledby={sidebar.isWebsite() ? undefined : tabId(sidebar.activeTab())}
+        class="flex min-h-0 flex-1 flex-col overflow-y-auto pb-3 *:shrink-0"
+      >
         <Switch>
           <Match when={sidebar.error()}>
             {(error) => (
@@ -334,6 +396,9 @@ export const SidePanel = () => {
                 <ErrorState message={error()} onRetry={sidebar.refresh} />
               </div>
             )}
+          </Match>
+          <Match when={sidebar.activeTab() === "xpath" && !sidebar.isWebsite()}>
+            <XPathPanel />
           </Match>
           <Match when={sidebar.isSelectionMode()}>
             <SelectionContent />
@@ -346,6 +411,7 @@ export const SidePanel = () => {
 
       <SidePanelFooter />
       <FieldDetailsModal />
+      <ViewFinderModal />
     </aside>
   );
 };

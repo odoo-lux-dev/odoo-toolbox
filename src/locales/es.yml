@@ -677,12 +677,15 @@ technical_list:
     show: Mostrar información técnica
     title: Lista técnica
   side_panel:
+    elements_tab: "Elementos"
+    xpath_tab: "XPath"
     search_placeholder: Buscar campos y botones...
     required_only: Obligatorios
     readonly_only: Lectura
     fields_only: Campos
     buttons_only: Botones
     exit_selection: Salir del modo selección
+    select: "Seleccionar"
     select_element: Seleccionar elemento
     close: Cerrar panel
     fields_list: "Campos"
@@ -756,7 +759,6 @@ technical_list:
     invisible_condition: Invisible si
   field_details:
     title: "Detalles del campo - $1"
-    loading: Cargando detalles del campo...
     not_found: Campo no encontrado
     more_details: Detalles
     name: Nombre
@@ -833,7 +835,6 @@ technical_list:
     no_domain: Sin restricción de dominio
     no_access_rights: Sin derechos de acceso definidos
     no_record_rules: Sin reglas de registro definidas
-    loading_access: Cargando datos de acceso...
     granted: Concedido
     not_granted: No concedido
     permissions: Permisos
@@ -842,9 +843,64 @@ technical_list:
     restrictions_desc: Las restricciones se combinan con un operador lógico Y.
     no_permissions: Sin permisos definidos
     no_restrictions: Sin restricciones definidas
+  xpath:
+    view_label: "Vista $1"
+    show_arch: "Mostrar la arch combinada"
+    reload: "Recargar la arch"
+    placeholder: '//field[@name=''partner_id''] o <xpath expr="..." position="after">'
+    input_label: "Expresión XPath o spec de herencia"
+    clear: "Borrar"
+    pick_not_in_arch: "Este elemento no se encontró en la arch de su vista."
+    steps: "Detalle de la expresión"
+    steps_part: "Parte de la expresión"
+    steps_found: "Elementos encontrados"
+    did_you_mean: "¿Quiso decir:"
+    on_page_inside: "Mostrado dentro"
+    on_page_inside_hint: "Esta etiqueta no tiene un elemento propio en la página: se resalta su contenido."
+    open_tab: "Abrir la pestaña «$1»"
+    open_tab_hint: "Este elemento está en otra pestaña: $1"
+    show_in_arch: "Mostrar en la arch"
+    added_by: "Añadido por $1"
+    depends_hint: "Su módulo debe depender de $1."
+    invalid: "No válido"
+    not_found: "No encontrado"
+    match_count: "$1 resultado(s)"
+    not_elements: "La expresión también encuentra nodos que no son elementos: Odoo necesita un elemento."
+    other_matches: "$1 coincidencia(s) más, ignorada(s) por Odoo"
+    copy: "Copiar"
+    position: "Posición"
+    no_xml_id: "Se desconoce el XML ID de la vista mostrada: reemplace la referencia inherit_id."
+    invalid_xml: "XML no válido"
+    empty_hint: "Pegue una expresión xpath, una spec de herencia o una vista heredada completa, o elija un elemento de la página para generar su xpath."
+    no_spec: "No se encontró ninguna spec de herencia: las specs son elementos <xpath> o elementos con un atributo position."
+    inherit_mismatch: "Esta spec hereda de $1, pero la vista mostrada es $2. Compruebe que $1 es esta vista o uno de sus padres."
+    no_view: "Ninguna vista para probar"
+    no_view_hint: "Abra una vista de formulario, lista o kanban para probar expresiones xpath en su arch."
+    load_error: "No se pudo cargar la arch"
+    processed_arch: "Arch devuelta por get_views (leer ir.ui.view requiere los derechos de Ajustes): ya está procesada y se desconocen las vistas que añadieron cada nodo."
+    arch_title: "Arch combinada - $1"
+    card_action: "XPath"
+    back_to_main: "Volver a la vista principal"
+    arch_source: "Arch que mostrar"
+    arch_this_view: "Vista que lo añade"
+    arch_combined: "Arch combinada"
+    node_not_located: "No se pudo situar el nodo en esta vista: otra vista puede haberlo movido o reemplazado."
+    load: "Cargar la arch"
+    load_hint: "La arch de $1 se lee del servidor cuando usted lo pide."
+    invalid_xml_line: "XML no válido, línea $1"
+    xml_unclosed: "<$1> no está cerrada"
+    xml_unopened: "</$1> no cierra nada"
+    view_action: "Vista"
+    views_title: "Vistas que añaden $1"
+    arch_action: "Arch"
+    reload_action: "Recargar"
+    copy_expression: "Copiar la expresión"
+    copy_as: "Copiar como"
+    copy_whole_view: "Vista completa"
+    found_before: "Encontrados por el paso anterior: $1"
+    all_parents: "Mostrar todos los padres"
   view_modal:
     title: "Vistas - $1"
-    loading: Cargando vistas...
     not_found: Ninguna vista encontrada
     base_view: Vista base
     inherited_views: Vistas heredadas
@@ -889,7 +945,6 @@ technical_list:
     no_elements: Ningún elemento técnico
     element_count: "$1 elementos"
   record_data:
-    loading: Cargando datos del registro...
     copy_json: Copiar JSON al portapapeles
   info_item:
     click_to_copy: Haz clic para copiar
