@@ -11,7 +11,7 @@ interface FavoritesStore {
 
 let store: FavoritesStore | undefined;
 
-/** Favorite projects ordered by sequence, kept in sync with the storage (one store per page). */
+/** One store per page. */
 export const useFavorites = (): FavoritesStore => {
   store ??= createRoot(() => {
     const [favorites, setFavorites] = createSignal<Favorite[]>([]);

@@ -7,6 +7,7 @@ import { Modal } from "@/components/ui/modal";
 import { t } from "@/services/i18n-service";
 import type { Favorite } from "@/types";
 import { isUrlOrEmpty } from "@/utils/constants";
+import { favoriteLabel } from "@/utils/favorites";
 
 /** Mounted while editing: the form starts from the favorite on each opening. */
 export const FavoriteTaskLinkModal = (props: {
@@ -14,7 +15,7 @@ export const FavoriteTaskLinkModal = (props: {
   onClose: () => void;
   onConfirm: (name: string, taskLink: string) => Promise<void>;
 }) => {
-  const [taskLink, setTaskLink] = createSignal(props.favorite.task_link || "");
+  const [taskLink, setTaskLink] = createSignal(props.favorite.taskLink || "");
   const [hasError, setHasError] = createSignal(false);
 
   const handleSave = async () => {
@@ -30,7 +31,7 @@ export const FavoriteTaskLinkModal = (props: {
     <Modal
       open
       onClose={props.onClose}
-      title={t("options.favorites.task_link_title", [props.favorite.display_name])}
+      title={t("options.favorites.task_link_title", [favoriteLabel(props.favorite)])}
       description={t("options.favorites.task_link_desc")}
       footer={
         <>

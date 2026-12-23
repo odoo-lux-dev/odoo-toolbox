@@ -1,6 +1,7 @@
 import { bindProjectSearch } from "@/page-features/odoo-sh/project-search";
 import { compareProjects, STARRED_CLASS } from "@/page-features/odoo-sh/project-sort";
 import type { Favorite } from "@/types";
+import { favoriteLabel } from "@/utils/favorites";
 import { t } from "@/utils/i18n-page";
 
 /**
@@ -46,7 +47,7 @@ export const updateProjectList = (favorites: Favorite[]): void => {
     // An empty name keeps the non-favorites in Odoo's order (stable sort).
     const key = {
       starred: !!favorite,
-      sequence: favorite?.sequence ?? 0,
+      sequence: favorite ? favorites.indexOf(favorite) : 0,
       name: favorite ? name : "",
     };
     return { element, name, favorite, key };
@@ -72,7 +73,7 @@ export const updateProjectList = (favorites: Favorite[]): void => {
     }
 
     const nameCell = element.children[1] as HTMLElement | undefined;
-    if (nameCell) nameCell.textContent = favorite.display_name;
+    if (nameCell) nameCell.textContent = favoriteLabel(favorite);
   }
 
   projectMenu.querySelector(".scrollable-menu")?.append(...sorted.map(({ element }) => element));

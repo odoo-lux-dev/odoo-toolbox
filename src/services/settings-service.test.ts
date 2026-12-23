@@ -22,7 +22,9 @@ describe("settingsService", () => {
 
   test("upgrading from an old sync version keeps the fresh-install task defaults", async () => {
     await storeAtVersion(SYNC, { enableDebugMode: "1", enablePrintOptionsPDF: true }, 4);
-    const synced = await (await migratedSettingsService()).getSyncedSettings();
+    const service = await migratedSettingsService();
+    await service.sync();
+    const synced = await service.getSettings();
     expect(synced.taskUrl).toBe(getDefaultSettings().taskUrl);
     expect(synced.taskUrlRegex).toBe(getDefaultSettings().taskUrlRegex);
     expect(synced.enablePrintOptionsPDF).toBe(true);

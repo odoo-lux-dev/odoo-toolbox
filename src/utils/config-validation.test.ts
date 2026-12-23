@@ -26,9 +26,19 @@ describe("parseConfigFile", () => {
     });
     expect(result.valid && result.config).toEqual({
       settings: { ...getDefaultSettings(), enableDebugMode: "1", nostalgiaMode: true },
-      favorites: [validFavorite],
+      favorites: [{ name: "my-project", displayName: "My Project" }],
       quickDomains: [validDomain],
     });
+  });
+
+  test("accepts http(s) links on favorites only", () => {
+    const withLink = (url: string) => ({ name: "a", links: [{ name: "Runbot", url }] });
+    const file = { favorites: [withLink("https://runbot.example.com")] };
+    const result = parse(file);
+    expect(result.valid && result.config).toEqual(file);
+    expect(message({ favorites: [{ name: "a" }, withLink("javascript:alert(1)")] })).toContain(
+      "index 1: 'links'",
+    );
   });
 
   test("accepts every debug mode the settings allow (assets,tests)", () => {
@@ -50,8 +60,9 @@ describe("parseConfigFile", () => {
 
   test("reports the first malformed record with its index", () => {
     expect(message({ favorites: "nope" })).toContain("must be an array");
-    expect(message({ favorites: [validFavorite, { name: "bad" }] })).toContain("index 1");
+    expect(message({ favorites: [validFavorite, { display_name: "bad" }] })).toContain("index 1");
     expect(message({ favorites: [{ ...validFavorite, sequence: "0" }] })).toContain("'sequence'");
+    expect(message({ favorites: [{ name: "a", taskLink: 1 }] })).toContain("'taskLink'");
     expect(message({ favorites: [], quickDomains: [{ ...validDomain, id: 1 }] })).toContain("'id'");
   });
 });

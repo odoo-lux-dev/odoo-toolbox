@@ -7,6 +7,7 @@ import {
 } from "@/page-features/odoo-sh/project-sort";
 import { favoritesService } from "@/services/favorites-service";
 import type { Favorite } from "@/types";
+import { favoriteLabel } from "@/utils/favorites";
 import { t } from "@/utils/i18n-page";
 
 /** Sort key of a rendered project card / row; the star icon is the current favorite state. */
@@ -125,9 +126,9 @@ const decorateProjects = (view: ProjectView, favorites: Favorite[]) => {
     if (displayNameElement) {
       displayNameElement.classList.add("x-odoo-sh-project-name");
       if (favorite) {
-        displayNameElement.innerText = favorite.display_name;
-        project.dataset.odooShDisplayName = favorite.display_name;
-        project.dataset.odooShFavoriteSequence = String(favorite.sequence);
+        displayNameElement.innerText = favoriteLabel(favorite);
+        project.dataset.odooShDisplayName = favoriteLabel(favorite);
+        project.dataset.odooShFavoriteSequence = String(favorites.indexOf(favorite));
       }
     }
 

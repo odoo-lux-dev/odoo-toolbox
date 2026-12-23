@@ -1,6 +1,7 @@
 export type * from "./devtools.types";
 export type * from "./favorites.types";
 export type * from "./history.types";
+export type * from "./links.types";
 export type * from "./odoo.types";
 export type * from "./quick-domains.types";
 export type * from "./reports.types";

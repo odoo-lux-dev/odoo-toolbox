@@ -29,7 +29,7 @@ const handleProjectPage = async (): Promise<() => void> => {
   const getCurrentProject = () => {
     const name = window.location.href.match(REGEX_CURRENT_PROJECT_NAME)?.groups?.project_name;
     const favorite = name ? favorites.find((fav) => fav.name === name) : undefined;
-    return { name, favorite, taskUrl: favorite?.task_link || globalTaskUrl };
+    return { name, favorite, taskUrl: favorite?.taskLink || globalTaskUrl };
   };
 
   const handleAddedElement = (element: Element) => {
@@ -56,7 +56,7 @@ const handleProjectPage = async (): Promise<() => void> => {
   const observer = new MutationObserver((mutations) => {
     if (renameShProjectPage) {
       const { name, favorite } = getCurrentProject();
-      renameShProjectPageTitle(favorite?.display_name || name || "", name || "");
+      renameShProjectPageTitle(favorite?.displayName || name || "", name || "");
     }
     for (const mutation of mutations) {
       for (const node of mutation.addedNodes) {

@@ -21,6 +21,7 @@ import { settingsService } from "@/services/settings-service";
 import { updateService } from "@/services/update-service";
 import type { ImportedConfig } from "@/utils/config-validation";
 import { getDebugModeUrl, isBackendPath } from "@/utils/debug-mode-url";
+import { parseFavorites } from "@/utils/favorites";
 import { isRunbotBuildHost } from "@/utils/odoo-hosts";
 
 const sendTechnicalListCommand = async (action: TechnicalListAction) => {
@@ -44,15 +45,15 @@ const COMMANDS: Record<string, () => Promise<void>> = {
   "toggle-technical-list-selection": () => sendTechnicalListCommand("toggle-selection"),
 };
 
-const persistDataToSync = () =>
+const syncData = () =>
   configurationService
-    .persistDataToSync()
+    .syncData()
     .catch((error: unknown) =>
-      Logger.error("An error occured while saving data to the cloud", error),
+      Logger.error("An error occured while syncing data with the cloud", error),
     );
 
 const ALARMS: Record<string, { options: { periodInMinutes: number }; fn: () => void }> = {
-  "persist-local-data": { options: { periodInMinutes: 1 }, fn: persistDataToSync },
+  "persist-local-data": { options: { periodInMinutes: 1 }, fn: syncData },
 };
 
 const checkAndHandleAlarms = () => {
@@ -78,18 +79,12 @@ export default defineBackground(() => {
   debugModeRulesService.start();
 
   browser.runtime.onStartup.addListener(async () => {
-    await configurationService.alignLocalDataWithSyncedData();
+    await syncData();
     checkAndHandleAlarms();
   });
 
   browser.runtime.onInstalled.addListener(async (details) => {
-    // On an update, the local data just migrated is the reference: the sync copy can be older
-    // (persisted every minute, or by another browser) and would revert it.
-    if (details.reason === "install") {
-      await configurationService.alignLocalDataWithSyncedData();
-    } else {
-      await persistDataToSync();
-    }
+    await syncData();
     checkAndHandleAlarms();
 
     if (details.reason === "update" && details.previousVersion) {
@@ -212,8 +207,12 @@ export default defineBackground(() => {
 
     // Configs of the legacy extension may hold values the schema no longer accepts: the
     // stores clean them on write, so they are imported instead of rejected as a whole.
+    const config = request.config as ImportedConfig | undefined;
+    const favorites = Array.isArray(config?.favorites)
+      ? parseFavorites(config.favorites)
+      : undefined;
     configurationService
-      .importConfiguration(request.config as ImportedConfig)
+      .importConfiguration({ ...config, favorites })
       .then(() => {
         sendResponse({
           status: "success",

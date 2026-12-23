@@ -7,6 +7,7 @@ import { openFavoriteInTab, toggleTechnicalList } from "@/screens/popup/actions"
 import { appearanceCommands } from "@/screens/shared/appearance-commands";
 import { DEBUG_MODES, applyDebugMode } from "@/screens/shared/debug-modes";
 import { t } from "@/services/i18n-service";
+import { favoriteLabel } from "@/utils/favorites";
 
 /**
  * Popup registry: favorites and the footer tools. The DevTools panel is another
@@ -22,7 +23,7 @@ export const popupCommands = (): Command[] => {
       .favorites()
       .map((favorite): Command => ({
         id: `favorite:${favorite.name}`,
-        label: favorite.display_name,
+        label: favoriteLabel(favorite),
         hint: favorite.name,
         group: favoritesGroup,
         icon: StarIcon,

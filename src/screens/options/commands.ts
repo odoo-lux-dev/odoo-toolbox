@@ -20,6 +20,7 @@ import { settingCards, SETTINGS_SECTIONS } from "@/screens/options/sections";
 import { appearanceCommands } from "@/screens/shared/appearance-commands";
 import { changeLanguage, t } from "@/services/i18n-service";
 import { odooShProjectUrl } from "@/utils/constants";
+import { favoriteLabel } from "@/utils/favorites";
 
 /** Settings cards and their switches, as "go to" targets. */
 const settingTargets = () =>
@@ -68,7 +69,7 @@ export const optionsCommands = (): Command[] => {
       .favorites()
       .map((favorite): Command => ({
         id: `favorite:${favorite.name}`,
-        label: favorite.display_name,
+        label: favoriteLabel(favorite),
         hint: favorite.name,
         group: t("commands.group_favorites"),
         icon: FavouriteIcon,

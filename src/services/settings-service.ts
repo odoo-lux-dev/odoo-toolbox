@@ -1,9 +1,10 @@
 import { Logger } from "@/services/logger";
-import { createSyncedStore } from "@/services/synced-store";
+import { createStore, createSyncedStore, createSyncItem } from "@/services/synced-store";
 import { resolveColorScheme } from "@/theme/themes";
 import type { BooleanSettingKey, IgnoredDebugPath, SettingKey, StoredSettings } from "@/types";
 import { CHROME_STORAGE_SETTINGS_KEY } from "@/utils/constants";
 import { getDefaultSettings, sanitizeSettings } from "@/utils/settings-schema";
+import { mergeFields } from "@/utils/three-way-merge";
 
 type RawSettings = Record<string, unknown>;
 
@@ -30,13 +31,25 @@ const toIgnoredDebugPathKey = (path: IgnoredDebugPath): string => {
 };
 
 // Versions only move forward (WXT runs the migrations above the stored one).
-const store = createSyncedStore<StoredSettings>(CHROME_STORAGE_SETTINGS_KEY, {
-  init: getDefaultSettings,
-  normalize: sanitizeSettings,
-  version: 9,
-  migrations: { 2: migrateDefaultDarkMode },
-  sync: { init: getDefaultSettings, version: 19, migrations: { 11: migrateDefaultDarkMode } },
-});
+const store = createSyncedStore<StoredSettings>(
+  CHROME_STORAGE_SETTINGS_KEY,
+  createStore(CHROME_STORAGE_SETTINGS_KEY, {
+    init: getDefaultSettings,
+    normalize: sanitizeSettings,
+    version: 9,
+    migrations: { 2: migrateDefaultDarkMode },
+  }),
+  {
+    init: getDefaultSettings,
+    area: createSyncItem(CHROME_STORAGE_SETTINGS_KEY, {
+      // A browser with an older version drops the settings it does not know: they did not change.
+      parse: (stored, base) => sanitizeSettings({ ...base, ...stored }),
+      version: 19,
+      migrations: { 11: migrateDefaultDarkMode },
+    }),
+    merge: mergeFields,
+  },
+);
 
 class SettingsService {
   getSettings = store.get;
@@ -88,12 +101,8 @@ class SettingsService {
     );
   }
 
-  async getSyncedSettings(): Promise<StoredSettings> {
-    return sanitizeSettings(await store.getSynced());
-  }
-
-  persistSettingsToSync = store.persistToSync;
-  isSettingsSynced = store.isSynced;
+  sync = store.sync;
+  isSynced = store.isSynced;
 }
 
 export const settingsService = new SettingsService();

@@ -21,6 +21,7 @@ import { t } from "@/services/i18n-service";
 import type { Favorite } from "@/types";
 import { ODOO_SH_PROJECTS_URL } from "@/utils/constants";
 import { attachAutoScroll, createSortableList, reorderArray } from "@/utils/drag-drop";
+import { favoriteLabel } from "@/utils/favorites";
 
 export const FavoritesPage = () => {
   const { favorites, loading } = useFavorites();
@@ -29,7 +30,7 @@ export const FavoritesPage = () => {
 
   const count = () => favorites().length;
   const matches = (favorite: Favorite) =>
-    matchesQuery(`${favorite.display_name} ${favorite.name}`, searchQuery());
+    matchesQuery(`${favoriteLabel(favorite)} ${favorite.name}`, searchQuery());
   const visibleCount = createMemo(() => favorites().filter(matches).length);
 
   const handleSaveTaskLink = (name: string, taskLink: string) =>
