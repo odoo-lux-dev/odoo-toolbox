@@ -491,7 +491,6 @@ options:
     task_link_placeholder: "https://www.odoo.com/odoo/project.task/{{task_id}}"
     link_incorrect: Le lien semble incorrect. Veuillez vérifier.
   backup:
-    exporting: Exportation de vos paramètres...
     importing: Importation de vos paramètres...
     export: Exporter
     restore: Restaurer

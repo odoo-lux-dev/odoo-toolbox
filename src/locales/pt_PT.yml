@@ -491,7 +491,6 @@ options:
     task_link_placeholder: "https://www.odoo.com/odoo/project.task/{{task_id}}"
     link_incorrect: A ligação parece incorreta. Por favor, verifique.
   backup:
-    exporting: A exportar as suas definições...
     importing: A importar as suas definições...
     export: Exportar
     restore: Restaurar
