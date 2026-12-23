@@ -309,11 +309,13 @@
       & .btn-ghost:not(.btn-active):hover {
         --btn-bg: var(--ot-surface-3);
         --btn-border: transparent;
+        color: var(--ot-ink);
       }
 
       & .btn-soft.btn-accent {
         --btn-bg: var(--ot-accent-soft);
         --btn-fg: var(--ot-accent-strong);
+        --btn-rest-fg: var(--ot-accent-strong);
         --btn-border: transparent;
       }
 
