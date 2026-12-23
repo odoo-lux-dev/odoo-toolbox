@@ -248,3 +248,59 @@ export const getInheritedViews = (parentViewId: number) =>
   searchRead<ViewRecord>("ir.ui.view", [["inherit_id", "=", parentViewId]], VIEW_FIELDS, {
     order: "priority",
   });
+
+export interface ViewSummary {
+  id: number;
+  name: string;
+  xml_id: string | false;
+  inherit_id: Many2one;
+}
+
+export const getDefaultViewId = async (model: string, viewType: string) => {
+  const [view] = await searchRead<{ id: number }>(
+    "ir.ui.view",
+    [
+      ["model", "=", model],
+      ["type", "=", viewType],
+      ["mode", "=", "primary"],
+    ],
+    ["id"],
+    { limit: 1 },
+  );
+  return view?.id ?? null;
+};
+
+export const getBrandedCombinedArch = (viewId: number) =>
+  call<string>("ir.ui.view", "get_combined_arch", [[viewId]], {
+    context: { inherit_branding: true },
+  });
+
+export const getViewSummaries = (ids: number[]) =>
+  searchRead<ViewSummary>("ir.ui.view", [["id", "in", ids]], ["name", "xml_id", "inherit_id"]);
+
+/** Arch as the web client receives it: readable by any user, but already processed. */
+export const getProcessedArch = async (
+  model: string,
+  viewId: number | null,
+  viewType: string,
+): Promise<string> => {
+  const result = await call<{ views: Record<string, { arch: string }> }>(model, "get_views", [], {
+    views: [[viewId ?? false, viewType]],
+  });
+  return result.views[viewType].arch;
+};
+
+export const getViewArch = async (viewId: number): Promise<string> => {
+  const [view] = await searchRead<{ arch: string }>("ir.ui.view", [["id", "=", viewId]], ["arch"]);
+  return view?.arch ?? "";
+};
+
+export const getRelation = async (model: string, fieldName: string): Promise<string | null> => {
+  const fields = await call<Record<string, { relation?: string }>>(
+    model,
+    "fields_get",
+    [[fieldName]],
+    { attributes: ["relation"] },
+  );
+  return fields[fieldName]?.relation ?? null;
+};

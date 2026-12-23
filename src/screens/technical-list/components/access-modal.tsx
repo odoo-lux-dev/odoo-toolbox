@@ -1,11 +1,12 @@
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
-import { createResource, createSignal, For, Index, onCleanup, Show } from "solid-js";
+import { createSignal, For, Index, onCleanup, Show } from "solid-js";
 
 import { Button } from "@/components/ui/button";
 import { HugeiconsIcon } from "@/components/ui/hugeicons-icon";
 import { t } from "@/utils/i18n-page";
 
-import { loadAccessSections, type AccessRow, type AccessSection } from "./access-sources";
+import type { ModalLoader } from "../modal-loader";
+import type { AccessRow, AccessSection } from "./access-sources";
 import { AsyncModal } from "./async-modal";
 import {
   CRUD_COLUMNS,
@@ -179,36 +180,24 @@ const AccessSectionView = (props: { section: AccessSection; canOpenDetails: bool
 );
 
 export const AccessModal = (props: {
-  open: boolean;
-  onClose: () => void;
-  model: string;
+  loader: ModalLoader<string, AccessSection[]>;
   /** The web client can open the access records. */
   canOpenDetails: boolean;
-}) => {
-  const [sections] = createResource(
-    () => props.open && { model: props.model },
-    ({ model }) => loadAccessSections(model),
-  );
-
-  return (
-    <AsyncModal
-      open={props.open}
-      onClose={props.onClose}
-      title={t("technical_list.model_actions.access_modal_title", [props.model])}
-      size="xl"
-      boxClass="max-w-[900px]"
-      loadingLabel={t("technical_list.model_actions.loading_access")}
-      data={sections}
-    >
-      {(loaded) => (
-        <div class="space-y-6">
-          <For each={loaded}>
-            {(section) => (
-              <AccessSectionView section={section} canOpenDetails={props.canOpenDetails} />
-            )}
-          </For>
-        </div>
-      )}
-    </AsyncModal>
-  );
-};
+}) => (
+  <AsyncModal
+    loader={props.loader}
+    title={(model) => t("technical_list.model_actions.access_modal_title", [model])}
+    size="xl"
+    boxClass="max-w-[900px]"
+  >
+    {(sections) => (
+      <div class="space-y-6">
+        <For each={sections}>
+          {(section) => (
+            <AccessSectionView section={section} canOpenDetails={props.canOpenDetails} />
+          )}
+        </For>
+      </div>
+    )}
+  </AsyncModal>
+);

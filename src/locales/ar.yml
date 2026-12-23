@@ -677,12 +677,15 @@ technical_list:
     show: إظهار المعلومات التقنية
     title: القائمة التقنية
   side_panel:
+    elements_tab: "العناصر"
+    xpath_tab: "XPath"
     search_placeholder: ابحث في الحقول والأزرار...
     required_only: المطلوبة
     readonly_only: للقراءة
     fields_only: الحقول
     buttons_only: الأزرار
     exit_selection: الخروج من وضع الاختيار
+    select: "اختيار"
     select_element: اختيار عنصر
     close: إغلاق اللوحة
     fields_list: "الحقول"
@@ -756,7 +759,6 @@ technical_list:
     invisible_condition: غير مرئي إذا
   field_details:
     title: "تفاصيل الحقل - $1"
-    loading: جارٍ تحميل تفاصيل الحقل...
     not_found: الحقل غير موجود
     more_details: التفاصيل
     name: الاسم
@@ -833,7 +835,6 @@ technical_list:
     no_domain: لا يوجد قيد نطاق
     no_access_rights: لا توجد حقوق وصول محددة
     no_record_rules: لا توجد قواعد سجلات محددة
-    loading_access: جارٍ تحميل بيانات الوصول...
     granted: ممنوح
     not_granted: غير ممنوح
     permissions: الصلاحيات
@@ -842,9 +843,64 @@ technical_list:
     restrictions_desc: يتم دمج القيود معًا بعامل منطقي AND.
     no_permissions: لا توجد صلاحيات محددة
     no_restrictions: لا توجد قيود محددة
+  xpath:
+    view_label: "عرض $1"
+    show_arch: "عرض الـ arch المدمجة"
+    reload: "إعادة تحميل الـ arch"
+    placeholder: '//field[@name=''partner_id''] أو <xpath expr="..." position="after">'
+    input_label: "تعبير XPath أو مواصفة وراثة"
+    clear: "مسح"
+    pick_not_in_arch: "لم يتم العثور على هذا العنصر في arch العرض الخاص به."
+    steps: "تفاصيل التعبير"
+    steps_part: "جزء التعبير"
+    steps_found: "العناصر الموجودة"
+    did_you_mean: "هل تقصد:"
+    on_page_inside: "معروض بالداخل"
+    on_page_inside_hint: "ليس لهذا الوسم عنصر خاص به في الصفحة: يتم تمييز محتواه بدلاً منه."
+    open_tab: "فتح علامة التبويب «$1»"
+    open_tab_hint: "هذا العنصر في علامة تبويب أخرى: $1"
+    show_in_arch: "عرض في الـ arch"
+    added_by: "أضافه $1"
+    depends_hint: "يجب أن يعتمد موديولك على $1."
+    invalid: "غير صالح"
+    not_found: "غير موجود"
+    match_count: "$1 نتيجة"
+    not_elements: "يطابق التعبير أيضًا عُقدًا ليست عناصر: يحتاج Odoo إلى عنصر."
+    other_matches: "نتائج أخرى يتجاهلها Odoo: $1"
+    copy: "نسخ"
+    position: "الموضع"
+    no_xml_id: "معرّف XML للعرض المعروض غير معروف: استبدل مرجع inherit_id."
+    invalid_xml: "XML غير صالح"
+    empty_hint: "الصق تعبير xpath أو مواصفة وراثة أو عرضًا موروثًا كاملًا، أو اختر عنصرًا في الصفحة لتوليد الـ xpath الخاص به."
+    no_spec: "لم يتم العثور على مواصفة وراثة: المواصفات هي عناصر <xpath> أو عناصر لها السمة position."
+    inherit_mismatch: "هذه المواصفة ترث من $1، لكن العرض المعروض هو $2. تحقّق من أن $1 هو هذا العرض أو أحد آبائه."
+    no_view: "لا يوجد عرض للاختبار"
+    no_view_hint: "افتح عرض نموذج أو قائمة أو كانبان لاختبار تعبيرات xpath على الـ arch الخاصة به."
+    load_error: "تعذّر تحميل الـ arch"
+    processed_arch: "arch أعادها get_views (قراءة ir.ui.view تتطلب صلاحيات الإعدادات): هي معالجة مسبقًا، والعروض التي أضافت كل عقدة غير معروفة."
+    arch_title: "الـ arch المدمجة - $1"
+    card_action: "XPath"
+    back_to_main: "العودة إلى العرض الرئيسي"
+    arch_source: "الـ arch المراد عرضها"
+    arch_this_view: "العرض الذي يضيفه"
+    arch_combined: "الـ arch المدمجة"
+    node_not_located: "تعذّر تحديد موضع العقدة في هذا العرض: ربما نقلها عرض آخر أو استبدلها."
+    load: "تحميل الـ arch"
+    load_hint: "تُقرأ arch الخاصة بـ $1 من الخادم عند طلبك."
+    invalid_xml_line: "XML غير صالح، السطر $1"
+    xml_unclosed: "الوسم <$1> غير مغلق"
+    xml_unopened: "الوسم </$1> لا يغلق شيئًا"
+    view_action: "العرض"
+    views_title: "العروض التي تضيف $1"
+    arch_action: "Arch"
+    reload_action: "إعادة تحميل"
+    copy_expression: "نسخ التعبير"
+    copy_as: "نسخ كـ"
+    copy_whole_view: "العرض كاملًا"
+    found_before: "ما وجدته الخطوة السابقة: $1"
+    all_parents: "عرض كل العناصر الأصل"
   view_modal:
     title: "العروض - $1"
-    loading: جارٍ تحميل العروض...
     not_found: لا يوجد عرض
     base_view: العرض الأساسي
     inherited_views: العروض الموروثة
@@ -889,7 +945,6 @@ technical_list:
     no_elements: لا توجد عناصر تقنية
     element_count: "$1 عناصر"
   record_data:
-    loading: جارٍ تحميل بيانات السجل...
     copy_json: نسخ JSON إلى الحافظة
   info_item:
     click_to_copy: انقر للنسخ

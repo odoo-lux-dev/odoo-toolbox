@@ -1,9 +1,8 @@
-import { createResource, For, Show, type JSX } from "solid-js";
+import { For, Show, type JSX } from "solid-js";
 
-import { getFieldDetails, getGroupNames } from "@/services/content-script-rpc-service";
 import { t } from "@/utils/i18n-page";
 
-import { useSidebar, type FieldDetailsTarget } from "../sidebar-store";
+import { useSidebar } from "../sidebar-store";
 import { AsyncModal } from "./async-modal";
 import {
   CopyValue,
@@ -13,12 +12,6 @@ import {
   OptionalCopyValue,
   formatGroups,
 } from "./detail-parts";
-
-const loadFieldDetails = async ({ model, fieldName }: FieldDetailsTarget) => {
-  const details = await getFieldDetails(model, fieldName);
-  if (!details) throw new Error(t("technical_list.field_details.not_found"));
-  return { details, groupNames: await getGroupNames(details.groups) };
-};
 
 const COMPUTE_ROWS = [
   { key: "compute", label: () => t("technical_list.field_details.compute") },
@@ -48,23 +41,19 @@ const Group = (props: { children: JSX.Element }) => (
 /** Details (`ir.model.fields`) of the field opened from a panel card. */
 export const FieldDetailsModal = () => {
   const sidebar = useSidebar();
-  const [data] = createResource(sidebar.fieldDetails, loadFieldDetails);
 
   return (
     <AsyncModal
-      open={!!sidebar.fieldDetails()}
-      onClose={sidebar.closeFieldDetails}
-      title={t("technical_list.field_details.title", [sidebar.fieldDetails()?.fieldName ?? ""])}
+      loader={sidebar.fieldDetails}
+      title={({ fieldName }) => t("technical_list.field_details.title", [fieldName])}
       size="lg"
       boxClass="max-w-[700px]"
-      loadingLabel={t("technical_list.field_details.loading")}
-      data={data}
     >
-      {({ details, groupNames }) => (
+      {({ details, groupNames }, { model }) => (
         <div class="space-y-4">
           <Group>
             <DetailRow label={t("technical_list.field_details.model")}>
-              <CopyValue value={sidebar.fieldDetails()?.model ?? ""} />
+              <CopyValue value={model} />
             </DetailRow>
             <DetailRow label={t("technical_list.field_details.name")}>
               <CopyValue value={details.name} />

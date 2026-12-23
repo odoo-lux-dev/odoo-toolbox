@@ -4,7 +4,7 @@ import {
   Copy01Icon,
   ViewIcon,
 } from "@hugeicons/core-free-icons";
-import { createResource, createSignal, For, Show } from "solid-js";
+import { createSignal, For, Show } from "solid-js";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,13 +18,12 @@ import {
 import { copyWithFeedback } from "@/utils/clipboard";
 import { t } from "@/utils/i18n-page";
 
+import type { ModalLoader } from "../modal-loader";
 import { AsyncModal } from "./async-modal";
 import { CopyValue, DetailRow, OptionalCopyValue, SectionTitle } from "./detail-parts";
 import { formatXml, highlightXml } from "./xml-format";
 
-interface ViewModalProps {
-  open: boolean;
-  onClose: () => void;
+interface ViewModalTarget {
   model: string;
   viewType: string;
 }
@@ -34,7 +33,7 @@ const moduleOf = (xmlId: string | false) => {
   return xmlId && dotIndex > 0 ? xmlId.slice(0, dotIndex) : null;
 };
 
-const loadViews = async ({ model, viewType }: { model: string; viewType: string }) => {
+export const loadViews = async ({ model, viewType }: ViewModalTarget) => {
   const base = await getBaseView(model, viewType);
   if (!base) throw new Error(t("technical_list.view_modal.not_found"));
   return { base, inherited: await getInheritedViews(base.id) };
@@ -121,23 +120,18 @@ const ArchModal = (props: { view: ViewRecord | null; onClose: () => void }) => {
   );
 };
 
-export const ViewModal = (props: ViewModalProps) => {
+export const ViewModal = (props: {
+  loader: ModalLoader<ViewModalTarget, Awaited<ReturnType<typeof loadViews>>>;
+}) => {
   const [archView, setArchView] = createSignal<ViewRecord | null>(null);
-  const [views] = createResource(
-    () => props.open && { model: props.model, viewType: props.viewType },
-    loadViews,
-  );
 
   return (
     <>
       <AsyncModal
-        open={props.open}
-        onClose={props.onClose}
-        title={t("technical_list.view_modal.title", [props.model])}
+        loader={props.loader}
+        title={({ model }) => t("technical_list.view_modal.title", [model])}
         size="lg"
         boxClass="max-w-[700px]"
-        loadingLabel={t("technical_list.view_modal.loading")}
-        data={views}
       >
         {(loaded) => (
           <div class="space-y-4">

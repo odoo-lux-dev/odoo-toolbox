@@ -677,12 +677,15 @@ technical_list:
     show: Afficher les informations techniques
     title: Liste technique
   side_panel:
+    elements_tab: "Éléments"
+    xpath_tab: "XPath"
     search_placeholder: Rechercher des champs et boutons...
     required_only: Requis
     readonly_only: Lecture seule
     fields_only: Champs
     buttons_only: Boutons
     exit_selection: Quitter le mode sélection
+    select: "Sélectionner"
     select_element: Sélectionner un élément
     close: Fermer le panneau
     fields_list: Champs
@@ -756,7 +759,6 @@ technical_list:
     invisible_condition: Invisible si
   field_details:
     title: "Détails du champ - $1"
-    loading: Chargement des détails du champ...
     not_found: Champ introuvable
     more_details: Détails
     name: Nom
@@ -833,7 +835,6 @@ technical_list:
     no_domain: Aucune restriction de domaine
     no_access_rights: Aucun droit d'accès défini
     no_record_rules: Aucune règle d'enregistrement définie
-    loading_access: Chargement des données d'accès...
     granted: Accordé
     not_granted: Non accordé
     permissions: Permissions
@@ -842,9 +843,64 @@ technical_list:
     restrictions_desc: Les restrictions sont combinées avec un opérateur logique ET.
     no_permissions: Aucune permission définie
     no_restrictions: Aucune restriction définie
+  xpath:
+    view_label: "Vue $1"
+    show_arch: "Afficher l'arch combinée"
+    reload: "Recharger l'arch"
+    placeholder: '//field[@name=''partner_id''] ou <xpath expr="..." position="after">'
+    input_label: "Expression XPath ou spec d'héritage"
+    clear: "Effacer"
+    pick_not_in_arch: "Cet élément est introuvable dans l'arch de sa vue."
+    steps: "Détail de l'expression"
+    steps_part: "Partie de l'expression"
+    steps_found: "Éléments trouvés"
+    did_you_mean: "Vouliez-vous dire :"
+    on_page_inside: "Affiché à l'intérieur"
+    on_page_inside_hint: "Cette balise n'a pas d'élément propre sur la page : c'est son contenu qui est mis en évidence."
+    open_tab: "Ouvrir l'onglet « $1 »"
+    open_tab_hint: "Cet élément est dans un autre onglet : $1"
+    show_in_arch: "Afficher dans l'arch"
+    added_by: "Ajouté par $1"
+    depends_hint: "Votre module doit dépendre de $1."
+    invalid: "Invalide"
+    not_found: "Introuvable"
+    match_count: "$1 résultat(s)"
+    not_elements: "L'expression trouve aussi des nœuds qui ne sont pas des éléments : Odoo attend un élément."
+    other_matches: "$1 autre(s) résultat(s), ignoré(s) par Odoo"
+    copy: "Copier"
+    position: "Position"
+    no_xml_id: "Le XML ID de la vue affichée est inconnu : remplacez la référence inherit_id."
+    invalid_xml: "XML invalide"
+    empty_hint: "Collez une expression xpath, une spec d'héritage ou une vue héritée entière, ou choisissez un élément de la page pour générer son xpath."
+    no_spec: "Aucune spec d'héritage trouvée : les specs sont des éléments <xpath>, ou des éléments avec un attribut position."
+    inherit_mismatch: "Cette spec hérite de $1, mais la vue affichée est $2. Vérifiez que $1 est cette vue ou l'un de ses parents."
+    no_view: "Aucune vue à tester"
+    no_view_hint: "Ouvrez une vue formulaire, liste ou kanban pour tester des expressions xpath sur son arch."
+    load_error: "Impossible de charger l'arch"
+    processed_arch: "Arch renvoyée par get_views (lire ir.ui.view demande les droits Paramètres) : elle est déjà traitée, et les vues qui ont ajouté chaque nœud sont inconnues."
+    arch_title: "Arch combinée - $1"
+    card_action: "XPath"
+    back_to_main: "Revenir à la vue principale"
+    arch_source: "Arch à afficher"
+    arch_this_view: "Vue qui l'ajoute"
+    arch_combined: "Arch combinée"
+    node_not_located: "Le nœud n'a pas pu être situé dans cette vue : une autre vue l'a peut-être déplacé ou remplacé."
+    load: "Charger l'arch"
+    load_hint: "L'arch de $1 est lue sur le serveur quand vous le demandez."
+    invalid_xml_line: "XML invalide, ligne $1"
+    xml_unclosed: "<$1> n'est pas fermée"
+    xml_unopened: "</$1> ne ferme rien"
+    view_action: "Vue"
+    views_title: "Vues qui ajoutent $1"
+    arch_action: "Arch"
+    reload_action: "Recharger"
+    copy_expression: "Copier l'expression"
+    copy_as: "Copier en"
+    copy_whole_view: "Vue entière"
+    found_before: "Trouvés par l'étape précédente : $1"
+    all_parents: "Afficher tous les parents"
   view_modal:
     title: "Vues - $1"
-    loading: Chargement des vues...
     not_found: Aucune vue trouvée
     base_view: Vue de base
     inherited_views: Vues héritées
@@ -889,7 +945,6 @@ technical_list:
     no_elements: Aucun élément technique
     element_count: "$1 éléments"
   record_data:
-    loading: Chargement des données de l'enregistrement...
     copy_json: Copier le JSON dans le presse-papiers
   info_item:
     click_to_copy: Cliquez pour copier

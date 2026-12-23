@@ -109,18 +109,24 @@ export const TechnicalEntries = (props: { items: TechnicalEntry[] }) => {
   );
 };
 
-export const CardAction = (props: { icon: IconData; label: string; onClick: () => void }) => (
+export const CardAction = (props: {
+  icon: IconData;
+  label: string;
+  loading?: boolean;
+  onClick: () => void;
+}) => (
   <Button
     variant="ghost"
     size="xs"
     class="h-control-sm min-h-7 gap-1.5 border-line px-2.5 text-ui font-normal text-ink-2"
+    aria-busy={props.loading}
     onClick={(event: MouseEvent) => {
       event.stopPropagation();
-      props.onClick();
+      if (!props.loading) props.onClick();
     }}
   >
     <HugeiconsIcon icon={props.icon} size={14} strokeWidth={1.6} />
-    {props.label}
+    {props.loading ? t("common.loading") : props.label}
   </Button>
 );
 

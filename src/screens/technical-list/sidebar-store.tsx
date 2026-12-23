@@ -19,6 +19,7 @@ import { errorMessage } from "@/utils/error-message";
 import { t } from "@/utils/i18n-page";
 import { readDatasetSetting } from "@/utils/settings-schema";
 
+import { loadFieldDetails } from "./field-details";
 import {
   DEFAULT_FILTERS,
   elementPool,
@@ -27,14 +28,19 @@ import {
   type ElementFilters,
 } from "./filter-elements";
 import { HIGHLIGHT_CLASSES, createHighlighter, scrollIntoViewIfHidden } from "./highlighter";
+import { createModalLoader } from "./modal-loader";
 import { readDatabaseInfo } from "./page-info";
 import type { DatabaseInfo, ElementTarget, FieldInfo, ViewInfo } from "./types";
 import { loadOutsideFields, outsideFieldsKey, readPickedInfo, readViewInfo } from "./view-info";
 import { findPickTarget, findTargetElements, isScannedNode } from "./view-scanner";
+import { closedTabOf, findPageMatch, findXPathPickTarget } from "./xpath/arch-page-map";
+import { createXPathTool } from "./xpath/xpath-tool";
 
-export interface FieldDetailsTarget {
-  model: string;
-  fieldName: string;
+export type SidebarTab = "elements" | "xpath";
+
+export interface ViewFinderRequest {
+  target: ElementTarget;
+  elements: Element[];
 }
 
 /** Marks the panel root: clicks inside it are never picked. */
@@ -49,12 +55,12 @@ const eventTarget = (event: Event) => (event.composedPath()[0] as Element | unde
 const createSidebarStore = () => {
   const position = readDatasetSetting("technicalListPosition");
   const [isExpanded, setExpanded] = createSignal(false);
+  const [activeTab, setActiveTab] = createSignal<SidebarTab>("elements");
   const [isSelectionMode, setSelectionMode] = createSignal(false);
   const [selectedElement, setSelectedElement] = createSignal<Element | null>(null);
   const [viewInfo, setViewInfo] = createSignal<ViewInfo | null>(null);
   const [error, setError] = createSignal<string | null>(null);
   const [dbInfo, setDbInfo] = createSignal<DatabaseInfo | null>(null);
-  const [fieldDetails, setFieldDetails] = createSignal<FieldDetailsTarget | null>(null);
 
   const [filters, setFilters] = createSignal<ElementFilters>(DEFAULT_FILTERS);
   const [outsideFields, setOutsideFields] = createSignal<FieldInfo[]>([]);
@@ -71,8 +77,18 @@ const createSidebarStore = () => {
   const hoverHighlight = createHighlighter(HIGHLIGHT_CLASSES.hover);
   const selectedHighlight = createHighlighter(HIGHLIGHT_CLASSES.selected);
 
+  const xpath = createXPathTool();
+  const fieldDetails = createModalLoader(loadFieldDetails);
+  const viewFinder = createModalLoader(({ target, elements }: ViewFinderRequest) =>
+    xpath.findOccurrences(target, elements),
+  );
+  const isXPathTab = () => activeTab() === "xpath";
+
   const isWebsite = () => viewInfo()?.websiteInfo != null;
-  const canSelect = () => !isWebsite() && !!viewInfo()?.technicalFields.length;
+  const canSelect = () =>
+    !isWebsite() && (isXPathTab() ? !!xpath.current() : !!viewInfo()?.technicalFields.length);
+  const pickTarget = (start: Element) =>
+    isXPathTab() ? findXPathPickTarget(start) : findPickTarget(start);
   const elementCount = () =>
     (viewInfo()?.technicalFields.length ?? 0) + (viewInfo()?.technicalButtons.length ?? 0);
   const hiddenCount = () =>
@@ -145,6 +161,7 @@ const createSidebarStore = () => {
       const info = readViewInfo();
       setViewInfo(info);
       if (outsideKey() && outsideKey() !== outsideFieldsKey(info)) forgetOutsideFields();
+      xpath.refreshView();
     } catch (err) {
       Logger.error("Failed to get view info:", err);
       setError(errorMessage(err, t("technical_list.errors.failed_view")));
@@ -171,9 +188,16 @@ const createSidebarStore = () => {
     else if (canSelect()) setSelectionMode(true);
   };
 
-  const closePanel = () => {
+  const leaveCards = () => {
+    setRevealed(null);
+    fieldDetails.cancel();
+    viewFinder.cancel();
     cardHighlight.clear();
     exitSelectionMode();
+  };
+
+  const closePanel = () => {
+    leaveCards();
     setExpanded(false);
   };
 
@@ -184,11 +208,37 @@ const createSidebarStore = () => {
 
   const togglePanel = () => (isExpanded() ? closePanel() : openPanel());
 
-  const highlight = (target: ElementTarget) => {
-    const elements = findTargetElements(target);
+  /** Tracks the rescans of the page, as opening a notebook tab changes the match. */
+  const pageMatch = (archElement: Element) => {
+    viewInfo();
+    return findPageMatch(archElement);
+  };
+
+  const highlightElements = (elements: Element[]) => {
     cardHighlight.show(elements);
     scrollIntoViewIfHidden(elements[0]);
   };
+
+  const [revealed, setRevealed] = createSignal<Element | null>(null);
+  let openedTab: Element | null = null;
+  const reveal = (archElement: Element) => {
+    openedTab = null;
+    setRevealed(archElement);
+  };
+  createEffect(() => {
+    const archElement = revealed();
+    if (!archElement) return;
+    const match = pageMatch(archElement);
+    const closedTab = closedTabOf(match);
+    if (!closedTab) {
+      setRevealed(null);
+      if (match.kind === "exact" || match.kind === "inside") highlightElements(match.elements);
+      else cardHighlight.clear();
+    } else if (closedTab !== openedTab) {
+      openedTab = closedTab;
+      closedTab.click();
+    }
+  });
 
   const handleEscape = (event: KeyboardEvent) => {
     if (event.key !== "Escape") return;
@@ -223,14 +273,14 @@ const createSidebarStore = () => {
 
     const onMouseOver = (event: MouseEvent) => {
       const start = eventTarget(event);
-      const target = start && findPickTarget(start);
+      const target = start && pickTarget(start);
       if (target && target !== selectedElement()) hoverHighlight.show([target]);
     };
     const onMouseOut = () => hoverHighlight.clear();
     const onClick = (event: MouseEvent) => {
       const start = eventTarget(event);
       if (!start || start.closest(`[${PANEL_ATTRIBUTE}]`)) return;
-      const target = findPickTarget(start);
+      const target = pickTarget(start);
       if (!target) {
         refresh();
         return;
@@ -238,7 +288,12 @@ const createSidebarStore = () => {
       event.preventDefault();
       event.stopPropagation();
       hoverHighlight.clear();
-      setSelectedElement(target);
+      if (isXPathTab()) {
+        xpath.pick(target);
+        exitSelectionMode();
+      } else {
+        setSelectedElement(target);
+      }
     };
 
     document.addEventListener("mouseover", onMouseOver, true);
@@ -278,6 +333,25 @@ const createSidebarStore = () => {
   return {
     position,
     isExpanded,
+    activeTab,
+    setActiveTab: (tab: SidebarTab) => {
+      const selected = selectedElement();
+      leaveCards();
+      setActiveTab(tab);
+      if (tab !== "xpath") return;
+      if (selected) xpath.pick(selected);
+      else xpath.load();
+    },
+    openInXPath: (target: ElementTarget, selected: boolean) => {
+      const element = selected ? selectedElement() : findTargetElements(target)[0];
+      leaveCards();
+      setActiveTab("xpath");
+      if (element) xpath.pick(element);
+      else xpath.load();
+    },
+    xpath,
+    pageMatch,
+    reveal,
     isSelectionMode,
     viewInfo,
     error,
@@ -316,10 +390,21 @@ const createSidebarStore = () => {
     togglePanel,
     closePanel,
     toggleSelectionMode,
-    highlight,
+    highlight: (target: ElementTarget) => highlightElements(findTargetElements(target)),
+    highlightElements,
     clearHighlight: cardHighlight.clear,
-    openFieldDetails: setFieldDetails,
-    closeFieldDetails: () => setFieldDetails(null),
+    viewFinder,
+    isFindingViews: (target: ElementTarget) => {
+      const pending = viewFinder.pending()?.target;
+      return pending?.kind === target.kind && pending.name === target.name;
+    },
+    openViewFinder: (target: ElementTarget, selected: boolean) => {
+      const element = selected ? selectedElement() : null;
+      void viewFinder.open({
+        target,
+        elements: element ? [element] : findTargetElements(target),
+      });
+    },
   };
 };
 

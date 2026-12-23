@@ -1,12 +1,17 @@
 /** Reads the technical context exposed by the Odoo web client (`window.odoo`). */
 import type { ModelField } from "@/services/content-script-rpc-service";
-import { getOdooInfoFromWindow, resolveDoActionFunction } from "@/services/owl-runtime";
+import {
+  getOdooInfoFromWindow,
+  resolveDoActionFunction,
+  retrieveMatchingOwlComponentRecursively,
+} from "@/services/owl-runtime";
 import type { OwlComponentNode } from "@/types";
 import { t } from "@/utils/i18n-page";
 import { getCurrentController, isOnSpecificRecordPage } from "@/utils/odoo-page";
 
 import type { ControllerInfo, DatabaseInfo, DebugMode } from "./types";
 import type { ViewArch } from "./view-arch";
+import type { DisplayedView } from "./xpath/arch-source";
 
 const DEBUG_MODES: Record<string, DebugMode> = {
   "1": "enabled",
@@ -136,4 +141,57 @@ export const readViewArch = (model: string | undefined): ViewArch | null => {
     values: record?.data ?? {},
     recordId: record?.resId || undefined,
   };
+};
+
+interface ViewConfig {
+  viewId?: number | false;
+  viewType?: string;
+}
+
+const viewConfigOf = (node: OwlComponentNode): ViewConfig | undefined =>
+  (node.component as { env?: { config?: ViewConfig } } | undefined)?.env?.config;
+
+const findViewConfig = (node: OwlComponentNode | undefined): ViewConfig | undefined => {
+  if (!node) return undefined;
+  if (viewConfigOf(node)?.viewType) return viewConfigOf(node);
+  for (const child of Object.values(node.children ?? {})) {
+    const config = findViewConfig(child);
+    if (config) return config;
+  }
+  return undefined;
+};
+
+export const readDisplayedView = (): DisplayedView | null => {
+  const controller = getCurrentController();
+  const model = controller?.props?.resModel;
+  if (!model) return null;
+  const container = retrieveMatchingOwlComponentRecursively(
+    window.odoo?.__WOWL_DEBUG__?.root?.__owl__,
+    /^ControllerComponent$/,
+  ) as OwlComponentNode | undefined;
+  const config = findViewConfig(container);
+  const viewType = config?.viewType ?? controller?.view?.type;
+  if (!viewType) return null;
+  return { model, viewType, viewId: config?.viewId || null };
+};
+
+const rootElementOf = (node: OwlComponentNode): Element | null => {
+  const first = (node.bdom as { firstNode?: () => Node | null } | undefined)?.firstNode?.();
+  return first instanceof Element ? first : null;
+};
+
+/** Also finds the views of dialogs, such as x2many record forms. */
+export const findViewOfElement = (element: Element): DisplayedView | null => {
+  let found: DisplayedView | null = null;
+  const visit = (node: OwlComponentNode | undefined) => {
+    if (!node) return;
+    const config = viewConfigOf(node);
+    const model = node.props?.resModel;
+    if (config?.viewType && typeof model === "string" && rootElementOf(node)?.contains(element)) {
+      found = { model, viewType: config.viewType, viewId: config.viewId || null };
+    }
+    for (const child of Object.values(node.children ?? {})) visit(child);
+  };
+  visit(window.odoo?.__WOWL_DEBUG__?.root?.__owl__);
+  return found;
 };

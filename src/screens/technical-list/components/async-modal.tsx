@@ -1,45 +1,46 @@
-import { Match, Switch, type JSX, type Resource } from "solid-js";
+import { Show, type JSX } from "solid-js";
 
 import { Alert } from "@/components/ui/alert";
 import { Modal, type ModalSize } from "@/components/ui/modal";
 import { errorMessage } from "@/utils/error-message";
 
-interface AsyncModalProps<T> {
-  open: boolean;
-  onClose: () => void;
-  title: string;
+import type { ModalLoader } from "../modal-loader";
+
+interface AsyncModalProps<T, D> {
+  loader: ModalLoader<T, D>;
+  title: (target: T) => string;
   size: ModalSize;
   boxClass: string;
-  loadingLabel: string;
-  data: Resource<T>;
-  children: (data: T) => JSX.Element;
+  children: (data: D, target: T) => JSX.Element;
 }
 
-/** Modal showing data fetched when it opens, with its loading and error states. */
-export const AsyncModal = <T,>(props: AsyncModalProps<T>) => (
-  <Modal
-    open={props.open}
-    onClose={props.onClose}
-    title={props.title}
-    size={props.size}
-    boxClass={props.boxClass}
-  >
-    <div class="mt-3 max-h-[70vh] overflow-auto">
-      <Switch>
-        <Match when={props.data.loading}>
-          <Alert color="info" variant="outline" class="items-start">
-            <span class="text-sm">{props.loadingLabel}</span>
-          </Alert>
-        </Match>
-        <Match when={props.data.error as unknown}>
-          {(error) => (
-            <Alert color="error" variant="outline" class="items-start">
-              <span class="text-sm">{errorMessage(error(), String(error()))}</span>
-            </Alert>
-          )}
-        </Match>
-        <Match when={props.data()}>{(data) => props.children(data())}</Match>
-      </Switch>
-    </div>
-  </Modal>
-);
+export const AsyncModal = <T, D>(props: AsyncModalProps<T, D>) => {
+  const title = () => {
+    const loaded = props.loader.loaded();
+    return loaded ? props.title(loaded.target) : undefined;
+  };
+
+  return (
+    <Modal
+      open={!!props.loader.loaded()}
+      onClose={props.loader.close}
+      title={title()}
+      size={props.size}
+      boxClass={props.boxClass}
+    >
+      <div class="mt-3 max-h-[70vh] overflow-auto">
+        <Show when={props.loader.loaded()} keyed>
+          {(loaded) =>
+            "error" in loaded ? (
+              <Alert color="error" variant="outline" class="items-start">
+                <span class="text-sm">{errorMessage(loaded.error, String(loaded.error))}</span>
+              </Alert>
+            ) : (
+              props.children(loaded.data, loaded.target)
+            )
+          }
+        </Show>
+      </div>
+    </Modal>
+  );
+};
