@@ -192,8 +192,12 @@ const createSidebarStore = () => {
 
   const handleEscape = (event: KeyboardEvent) => {
     if (event.key !== "Escape") return;
-    // Escape in an open modal only closes that modal.
-    if (event.composedPath().some((node) => node instanceof HTMLDialogElement)) return;
+    // Escape in an open modal only closes that modal. The lists of Odoo 20 listen on the window and
+    // prevent the default action, which is what closes a native dialog.
+    if (event.composedPath().some((node) => node instanceof HTMLDialogElement)) {
+      event.stopPropagation();
+      return;
+    }
     event.preventDefault();
     if (selectedElement()) setSelectedElement(null);
     else if (isSelectionMode()) exitSelectionMode();

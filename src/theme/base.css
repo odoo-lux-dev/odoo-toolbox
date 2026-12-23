@@ -138,6 +138,25 @@
   }
 }
 
+/* DaisyUI fades the box and its backdrop out at different speeds: close them as one. */
+@layer utilities {
+  @layer daisyui.modal-exit {
+    .modal:not([open]) {
+      transition:
+        overlay 150ms allow-discrete,
+        visibility 150ms allow-discrete,
+        background-color 150ms ease-out;
+    }
+
+    .modal:not([open]) > .modal-box {
+      transition:
+        opacity 150ms ease-out,
+        translate 150ms ease-out,
+        scale 150ms ease-out;
+    }
+  }
+}
+
 @keyframes recordSearchIn {
   0% {
     opacity: 0;
