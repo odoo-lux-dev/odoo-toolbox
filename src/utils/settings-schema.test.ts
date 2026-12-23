@@ -21,6 +21,12 @@ describe("sanitizeSettings", () => {
     });
   });
 
+  test("starts with the default popup links, and keeps an emptied list", () => {
+    const names = (input: object) => sanitizeSettings(input).popupLinks.map(({ name }) => name);
+    expect(names({})).toEqual(["Runbot", "Odoo.sh"]);
+    expect(names({ popupLinks: [] })).toEqual([]);
+  });
+
   test("replaces values of the wrong type or outside an enum by the default", () => {
     const result = sanitizeSettings({
       enableDebugMode: "banana",

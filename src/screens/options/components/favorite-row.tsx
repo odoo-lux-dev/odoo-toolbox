@@ -25,12 +25,23 @@ export const FavoriteRow = (props: {
   isOtherRowEditing: boolean;
   handleRef: (el: HTMLButtonElement) => void;
   onMove: (direction: -1 | 1) => void;
-  onEditTaskLink: (favorite: Favorite) => void;
+  onEditLinks: () => void;
   onEdition: (isEditing: boolean) => void;
 }) => {
   const label = () => favoriteLabel(props.favorite);
   const [isEditing, setIsEditing] = createSignal(false);
   const [displayName, setDisplayName] = createSignal(label());
+
+  const linksSummary = () => {
+    const count = props.favorite.links?.length ?? 0;
+    return [
+      props.favorite.taskLink && t("options.favorites_list.task_link_set"),
+      count === 1 && t("options.favorites_list.links_one"),
+      count > 1 && t("options.favorites_list.links_other", [count]),
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  };
 
   const rename = (name: string) => favoritesService.renameFavorite(props.favorite.name, name);
 
@@ -142,17 +153,11 @@ export const FavoriteRow = (props: {
 
       <span
         class={cx(
-          "inline-flex items-center gap-1 text-meta whitespace-nowrap max-sm:hidden",
-          props.favorite.taskLink ? "text-accent" : "text-ink-4",
+          "text-meta whitespace-nowrap max-sm:hidden",
+          linksSummary() ? "text-accent" : "text-ink-4",
         )}
-        title={props.favorite.taskLink || undefined}
       >
-        <Show when={props.favorite.taskLink}>
-          <HugeiconsIcon icon={Link01Icon} size={11} strokeWidth={1.8} />
-        </Show>
-        {props.favorite.taskLink
-          ? t("options.favorites_list.task_link_set")
-          : t("options.favorites_list.task_link_none")}
+        {linksSummary() || t("options.favorites_list.no_links")}
       </span>
 
       <div class="flex items-center gap-px transition-opacity duration-150 group-focus-within/row:opacity-100 group-hover/row:opacity-100 sm:opacity-70 pointer-coarse:opacity-100">
@@ -175,9 +180,9 @@ export const FavoriteRow = (props: {
         />
         <ToolButton
           size="sm"
-          label={t("options.favorites.edit_task_link", [label()])}
+          label={t("options.links.edit_project", [label()])}
           icon={<HugeiconsIcon icon={Link01Icon} size={15} strokeWidth={1.8} />}
-          onClick={() => props.onEditTaskLink(props.favorite)}
+          onClick={() => props.onEditLinks()}
           disabled={isEditing() || props.isOtherRowEditing}
         />
         <ToolButton

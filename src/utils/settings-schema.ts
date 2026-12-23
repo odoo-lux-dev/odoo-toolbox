@@ -14,6 +14,8 @@ import {
   TECHNICAL_LIST_POSITIONS,
   type IgnoredDebugPath,
 } from "@/types/settings.types";
+import { ODOO_SH_PROJECTS_URL, RUNBOT_URL } from "@/utils/constants";
+import { isCustomLink } from "@/utils/custom-links";
 
 /**
  * Schema of the stored settings: the single source of truth for their type,
@@ -111,6 +113,10 @@ const SETTINGS = {
   copyBuildUrl: bool(false),
   showOdooShLoginButton: bool(false, "showOdooShLoginButton"),
   runbotAutoLogin: bool(false, "runbotAutoLogin"),
+  popupLinks: listOf(isCustomLink, [
+    { name: "Runbot", url: RUNBOT_URL },
+    { name: "Odoo.sh", url: ODOO_SH_PROJECTS_URL },
+  ]),
   hideHomeMenuBackground: bool(false, "hideHomeMenuBackground"),
   sideChatterControls: bool(false, "sideChatterControls"),
   hideChatterByDefault: bool(false, "hideChatterByDefault"),

@@ -57,7 +57,8 @@ describe("favoritesService", () => {
 
   test("stores only what the user customized", async () => {
     const links = [{ name: "Runbot", url: "https://runbot.example.com" }];
-    await favoritesService.set([{ name: "a", links }]);
+    await favoritesService.addToFavorites("a");
+    await favoritesService.setProjectLinks("a", links);
     await favoritesService.renameFavorite("a", "Project A");
     await favoritesService.setProjectTaskUrl("a", "https://odoo.com/{{task_id}}");
     expect(await favoritesService.get()).toEqual([

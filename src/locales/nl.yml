@@ -450,6 +450,7 @@ options:
     appearance_desc: "Thema en toegankelijkheid van de extensiepagina's"
     odoo_desc: "Backendhulpmiddelen en ontwikkelaarstools"
     odoosh_desc: "Branchlinks, toegankelijkheid en logtools"
+    popup_desc: "Links in de popup van de extensie"
     shortcuts_desc: "Sneltoetsen voor de opdrachten van de extensie"
     interface_title: "Interfacedetails"
     interface_desc: "Optionele weergavekeuzes die de werking van Odoo niet veranderen"
@@ -465,13 +466,16 @@ options:
     toolbar_hint: "Sleep rijen om ze te ordenen. Hernoem, koppel of verwijder een project via de rijacties."
     auto_saved: "Automatisch opgeslagen"
     task_link_set: "Taaklink"
-    task_link_none: "Geen taaklink"
+    no_links: "Geen links"
+    links_one: "1 link"
+    links_other: "$1 links"
     footnote: "Favorieten worden gedeeld met de pop-up van de extensie. De projectvolgorde wordt met je configuratie opgeslagen."
   sidebar:
     appearance: "Weergave"
     title: Odoo Toolbox
     odoo: Odoo
     odoo_sh: Odoo.sh
+    popup: "Popup"
     shortcuts: "Sneltoetsen"
     documentation: Documentatie
     report_bug: Een bug melden
@@ -483,13 +487,26 @@ options:
     delete_desc: Weet u zeker dat u "$1" uit favorieten wilt verwijderen?
     edit_name: $1 naam bewerken
     save_changes: Wijzigingen opslaan
-    edit_task_link: $1 taak-koppeling bewerken
     reset_changes: Wijzigingen herstellen
     delete_favorite: $1 uit favorieten verwijderen
-    task_link_title: Taak-koppeling bewerken voor $1
-    task_link_desc: Stel een aangepaste taak-koppeling in voor dit project.
     task_link_placeholder: "https://www.odoo.com/odoo/project.task/{{task_id}}"
     link_incorrect: Koppeling lijkt onjuist. Controleer a.u.b.
+  links:
+    title: "Popuplinks"
+    desc: "Worden in deze volgorde in de kop van de popup getoond."
+    project_title: "Links van $1"
+    popup_section: "In de popup"
+    project_desc: "Worden in deze volgorde onder het project getoond."
+    branches_section: "Op de branchpagina's van Odoo.sh"
+    branches_desc: "{{task_id}} wordt vervangen door het nummer in de branchnaam. Laat leeg om de taaklink uit de instellingen te gebruiken."
+    edit_project: "Links van $1 bewerken"
+    name: "Naam"
+    url: "URL"
+    add: "Toevoegen"
+    edit_item: "$1 bewerken"
+    delete_item: "$1 verwijderen"
+    delete_title: "Link verwijderen?"
+    delete_desc: "Weet u zeker dat u '$1' wilt verwijderen?"
   backup:
     importing: Uw instellingen importeren...
     export: Exporteren
@@ -641,16 +658,13 @@ browser_context_menu:
   domain_path: Debugmodus negeren op dit pad (dit domein)
 popup:
   search_label: "Projecten zoeken"
-  open_sh: "Odoo.sh-projecten openen"
-  open_runbot: "Runbot openen"
   title: "Projecten"
   search_placeholder: "Zoek een project"
   no_match: "Geen resultaat"
   no_match_hint: "Probeer een andere projectnaam."
   results_count_one: "1 project"
   results_count_other: "$1 projecten"
-  header_sh: Odoo.sh
-  header_runbot: Runbot
+  links: "Links"
   footer:
     light_theme: Overschakelen naar licht thema
     dark_theme: Overschakelen naar donker thema

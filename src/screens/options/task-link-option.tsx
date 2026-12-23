@@ -1,5 +1,5 @@
 import { FloppyDiskIcon, Link01Icon } from "@hugeicons/core-free-icons";
-import { createSignal, For, Show } from "solid-js";
+import { createSignal, Show } from "solid-js";
 
 import { Button } from "@/components/ui/button";
 import { HugeiconsIcon } from "@/components/ui/hugeicons-icon";
@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Note } from "@/components/ui/status";
 import { useSettings } from "@/hooks/use-settings";
 import { OptionCard, type SettingCard } from "@/screens/options/components/option-card";
+import { TaskIdText } from "@/screens/options/components/task-id-text";
 import { t } from "@/services/i18n-service";
 import { settingsService } from "@/services/settings-service";
 import { isUrlOrEmpty } from "@/utils/constants";
@@ -77,27 +78,6 @@ const SettingTextField = (props: {
   );
 };
 
-const TASK_ID_PLACEHOLDER = "{{task_id}}";
-
-/** Hint sentence with the `{{task_id}}` placeholder highlighted. */
-const TaskIdHint = () => {
-  const parts = () => t("options.settings.task_link_hint").split(TASK_ID_PLACEHOLDER);
-  return (
-    <For each={parts()}>
-      {(part, index) => (
-        <>
-          {part}
-          <Show when={index() < parts().length - 1}>
-            <code class="border-0 bg-transparent p-0 font-mono text-meta text-accent">
-              {TASK_ID_PLACEHOLDER}
-            </code>
-          </Show>
-        </>
-      )}
-    </For>
-  );
-};
-
 const TaskLinkCard = () => (
   <OptionCard
     card={TaskLinkOption}
@@ -108,7 +88,7 @@ const TaskLinkCard = () => (
     keywords="task link branch url regex tracker"
   >
     <Note tone="info">
-      <TaskIdHint />
+      <TaskIdText text={t("options.settings.task_link_hint")} />
     </Note>
     <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
       <SettingTextField

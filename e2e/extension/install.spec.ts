@@ -210,7 +210,9 @@ updateTest("migrates the favorites of an older version in their order", async ({
 
   const { page, errors } = await extension.openPage("popup.html");
   await expect(page.getByRole("listitem").first()).toContainText("project-99");
-  await expect(page.getByRole("link", { name: /Renamed/ })).toContainText("project-7");
+  await expect(page.getByRole("listitem").filter({ hasText: "Renamed" })).toContainText(
+    "project-7",
+  );
   expect(errors).toEqual([]);
 });
 

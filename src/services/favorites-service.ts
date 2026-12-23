@@ -3,7 +3,7 @@ import { storage } from "wxt/utils/storage";
 import { Logger } from "@/services/logger";
 import { mergeFavorites, repairFavorites, syncedFavorites } from "@/services/synced-favorites";
 import { createSyncedStore } from "@/services/synced-store";
-import type { Favorite } from "@/types";
+import type { CustomLink, Favorite } from "@/types";
 import { LEGACY_FAVORITES_KEY } from "@/utils/constants";
 import { normalizeFavorites, parseFavorites } from "@/utils/favorites";
 import { sameValue } from "@/utils/three-way-merge";
@@ -83,6 +83,9 @@ export const favoritesService = {
 
   setProjectTaskUrl: (projectName: string, taskUrl: string) =>
     updateFavorite(projectName, { taskLink: taskUrl }),
+
+  setProjectLinks: (projectName: string, links: CustomLink[]) =>
+    updateFavorite(projectName, { links }),
 
   reorderFavorites: (orderedFavorites: Favorite[]) => store.set(orderedFavorites),
 };

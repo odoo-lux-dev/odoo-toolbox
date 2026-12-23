@@ -450,6 +450,7 @@ options:
     appearance_desc: "Theme und Barrierefreiheit der Erweiterungsseiten"
     odoo_desc: "Backend-Helfer und Entwicklerwerkzeuge"
     odoosh_desc: "Branch-Links, Barrierefreiheit und Log-Werkzeuge"
+    popup_desc: "Im Popup der Erweiterung angezeigte Links"
     shortcuts_desc: "Tastenkombinationen der Befehle der Erweiterung"
     interface_title: "Oberflächendetails"
     interface_desc: "Optionale Anzeigeoptionen, die die Funktionsweise von Odoo nicht ändern"
@@ -465,13 +466,16 @@ options:
     toolbar_hint: "Zeilen zum Sortieren ziehen. Projekte über die Zeilenaktionen umbenennen, verknüpfen oder entfernen."
     auto_saved: "Automatisch gespeichert"
     task_link_set: "Aufgabenlink"
-    task_link_none: "Kein Aufgabenlink"
+    no_links: "Keine Links"
+    links_one: "1 Link"
+    links_other: "$1 Links"
     footnote: "Favoriten werden mit dem Popup der Erweiterung geteilt. Die Projektreihenfolge wird mit deiner Konfiguration gespeichert."
   sidebar:
     appearance: "Darstellung"
     title: Odoo Toolbox
     odoo: Odoo
     odoo_sh: Odoo.sh
+    popup: "Popup"
     shortcuts: "Tastenkombinationen"
     documentation: Dokumentation
     report_bug: Fehler melden
@@ -483,13 +487,26 @@ options:
     delete_desc: Möchten Sie wirklich "$1" aus den Favoriten löschen?
     edit_name: $1-Namen bearbeiten
     save_changes: Änderungen speichern
-    edit_task_link: $1-Task-Link bearbeiten
     reset_changes: Änderungen zurücksetzen
     delete_favorite: $1 aus Favoriten löschen
-    task_link_title: Task-Link für $1 bearbeiten
-    task_link_desc: Legen Sie einen benutzerdefinierten Task-Link für dieses Projekt fest.
     task_link_placeholder: "https://www.odoo.com/odoo/project.task/{{task_id}}"
     link_incorrect: Link scheint falsch zu sein. Bitte überprüfen.
+  links:
+    title: "Popup-Links"
+    desc: "Werden in dieser Reihenfolge in der Kopfzeile des Popups angezeigt."
+    project_title: "Links von $1"
+    popup_section: "Im Popup"
+    project_desc: "Werden in dieser Reihenfolge unter dem Projekt angezeigt."
+    branches_section: "Auf den Branch-Seiten von Odoo.sh"
+    branches_desc: "{{task_id}} wird durch die Nummer im Branch-Namen ersetzt. Leer lassen, um den Task-Link der Einstellungen zu verwenden."
+    edit_project: "Links von $1 bearbeiten"
+    name: "Name"
+    url: "URL"
+    add: "Hinzufügen"
+    edit_item: "$1 bearbeiten"
+    delete_item: "$1 löschen"
+    delete_title: "Link löschen?"
+    delete_desc: "Möchten Sie „$1“ wirklich löschen?"
   backup:
     importing: Ihre Einstellungen werden importiert...
     export: Exportieren
@@ -641,16 +658,13 @@ browser_context_menu:
   domain_path: Debug-Modus auf diesem Pfad ignorieren (diese Domäne)
 popup:
   search_label: "Projekte suchen"
-  open_sh: "Odoo.sh-Projekte öffnen"
-  open_runbot: "Runbot öffnen"
   title: "Projekte"
   search_placeholder: "Projekt suchen"
   no_match: "Kein Treffer"
   no_match_hint: "Versuche einen anderen Projektnamen."
   results_count_one: "1 Projekt"
   results_count_other: "$1 Projekte"
-  header_sh: Odoo.sh
-  header_runbot: Runbot
+  links: "Links"
   footer:
     light_theme: Zum hellen Design wechseln
     dark_theme: Zum dunklen Design wechseln

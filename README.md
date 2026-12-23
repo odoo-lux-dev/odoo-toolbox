@@ -40,6 +40,7 @@ This extension aims to enhance the experience of Odoo developers and Odoo.SH use
 - **Advanced DevTools panel for Odoo RPC testing and data exploration**
 - **Technical sidebar with field inspection and database context information**
 - **Star project on odoo SH, order the favorites list and ability to rename them**
+- **Add custom links to the popup and to each favorite project**
 - **Enable (or not) debug mode by default on Odoo websites**
 - **Toggle debug mode from the extension's popup**
 - **Show technical printing options (PDF/HTML)**

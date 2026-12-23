@@ -450,6 +450,7 @@ options:
     appearance_desc: "एक्सटेंशन पेजों की थीम और सुलभता"
     odoo_desc: "बैकएंड सहायक और डेवलपर टूल"
     odoosh_desc: "ब्रांच लिंक, सुलभता और लॉग टूल"
+    popup_desc: "एक्सटेंशन के पॉपअप में दिखाए गए लिंक"
     shortcuts_desc: "एक्सटेंशन commands के कीबोर्ड shortcuts"
     interface_title: "इंटरफ़ेस विवरण"
     interface_desc: "वैकल्पिक प्रदर्शन विकल्प जो Odoo के काम करने का तरीका नहीं बदलते"
@@ -465,13 +466,16 @@ options:
     toolbar_hint: "क्रम बदलने के लिए पंक्तियाँ खींचें। पंक्ति की क्रियाओं से प्रोजेक्ट का नाम बदलें, लिंक करें या हटाएँ।"
     auto_saved: "स्वतः सहेजा गया"
     task_link_set: "टास्क लिंक"
-    task_link_none: "कोई टास्क लिंक नहीं"
+    no_links: "कोई लिंक नहीं"
+    links_one: "1 लिंक"
+    links_other: "$1 लिंक"
     footnote: "पसंदीदा एक्सटेंशन पॉपअप के साथ साझा किए जाते हैं। प्रोजेक्ट का क्रम आपके कॉन्फ़िगरेशन के साथ सहेजा जाता है।"
   sidebar:
     appearance: "रूप-रंग"
     title: Odoo Toolbox
     odoo: Odoo
     odoo_sh: Odoo.sh
+    popup: "पॉपअप"
     shortcuts: "Shortcuts"
     documentation: दस्तावेज़ीकरण
     report_bug: Bug रिपोर्ट करें
@@ -483,13 +487,26 @@ options:
     delete_desc: क्या आप वाकई "$1" को favorites से हटाना चाहते हैं?
     edit_name: $1 नाम संपादित करें
     save_changes: परिवर्तन सेव करें
-    edit_task_link: $1 task link संपादित करें
     reset_changes: परिवर्तन रीसेट करें
     delete_favorite: $1 को favorites से हटाएं
-    task_link_title: $1 के लिए task link संपादित करें
-    task_link_desc: इस प्रोजेक्ट के लिए एक कस्टम task link सेट करें।
     task_link_placeholder: "https://www.odoo.com/odoo/project.task/{{task_id}}"
     link_incorrect: Link गलत प्रतीत होता है। कृपया सत्यापित करें।
+  links:
+    title: "पॉपअप लिंक"
+    desc: "पॉपअप के हेडर में इसी क्रम में दिखाए जाते हैं।"
+    project_title: "$1 के लिंक"
+    popup_section: "पॉपअप में"
+    project_desc: "प्रोजेक्ट के नीचे इसी क्रम में दिखाए जाते हैं।"
+    branches_section: "Odoo.sh के branch पेजों पर"
+    branches_desc: "{{task_id}} की जगह branch के नाम में मिली संख्या आती है। सेटिंग्स का टास्क लिंक इस्तेमाल करने के लिए खाली छोड़ें।"
+    edit_project: "$1 के लिंक संपादित करें"
+    name: "नाम"
+    url: "URL"
+    add: "जोड़ें"
+    edit_item: "$1 संपादित करें"
+    delete_item: "$1 हटाएं"
+    delete_title: "लिंक हटाएं?"
+    delete_desc: "क्या आप वाकई “$1” हटाना चाहते हैं?"
   backup:
     importing: आपकी सेटिंग्स import हो रही हैं...
     export: Export करें
@@ -641,16 +658,13 @@ browser_context_menu:
   domain_path: इस पथ पर डिबग मोड अनदेखा करें (यह डोमेन)
 popup:
   search_label: "प्रोजेक्ट खोजें"
-  open_sh: "Odoo.sh प्रोजेक्ट खोलें"
-  open_runbot: "Runbot खोलें"
   title: "प्रोजेक्ट"
   search_placeholder: "प्रोजेक्ट खोजें"
   no_match: "कोई मेल नहीं"
   no_match_hint: "कोई दूसरा प्रोजेक्ट नाम आज़माएँ।"
   results_count_one: "1 प्रोजेक्ट"
   results_count_other: "$1 प्रोजेक्ट"
-  header_sh: Odoo.sh
-  header_runbot: Runbot
+  links: "लिंक"
   footer:
     light_theme: हल्की theme पर स्विच करें
     dark_theme: गहरी theme पर स्विच करें

@@ -1,13 +1,30 @@
-import { Bug01Icon, Settings02Icon, SidebarRightIcon, StarIcon } from "@hugeicons/core-free-icons";
+import {
+  Bug01Icon,
+  Link01Icon,
+  Settings02Icon,
+  SidebarRightIcon,
+  StarIcon,
+} from "@hugeicons/core-free-icons";
 
 import type { Command } from "@/components/ui/command-registry";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useSettings } from "@/hooks/use-settings";
-import { openFavoriteInTab, toggleTechnicalList } from "@/screens/popup/actions";
+import { openFavoriteInTab, openInTab, toggleTechnicalList } from "@/screens/popup/actions";
 import { appearanceCommands } from "@/screens/shared/appearance-commands";
 import { DEBUG_MODES, applyDebugMode } from "@/screens/shared/debug-modes";
 import { t } from "@/services/i18n-service";
+import type { CustomLink } from "@/types";
 import { favoriteLabel } from "@/utils/favorites";
+
+const linkCommand = (link: CustomLink, id: string, project?: string): Command => ({
+  id,
+  label: project ? `${project}: ${link.name}` : link.name,
+  hint: link.url,
+  group: t("commands.group_links"),
+  icon: Link01Icon,
+  external: true,
+  run: () => openInTab(link.url),
+});
 
 /**
  * Popup registry: favorites and the footer tools. The DevTools panel is another
@@ -30,6 +47,14 @@ export const popupCommands = (): Command[] => {
         external: true,
         run: () => openFavoriteInTab(favorite.name),
       })),
+    ...settings.popupLinks.map((link, index) => linkCommand(link, `link:${index}`)),
+    ...useFavorites()
+      .favorites()
+      .flatMap((favorite) =>
+        (favorite.links ?? []).map((link, index) =>
+          linkCommand(link, `link:${favorite.name}:${index}`, favoriteLabel(favorite)),
+        ),
+      ),
     ...DEBUG_MODES.filter(({ value }) => value !== settings.enableDebugMode).map(
       ({ value, labelKey }): Command => ({
         id: `debug:${value}`,
