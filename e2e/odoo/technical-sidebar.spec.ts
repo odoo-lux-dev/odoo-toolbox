@@ -167,6 +167,32 @@ test("selects a field by clicking it in the form", async ({ page, odoo }) => {
   await expect(page).toHaveURL(/\/odoo\/sales\/\d+/);
 });
 
+test("frames the whole field of the hovered card", async ({ page, odoo }) => {
+  await openFirstRecord(page, odoo, "/odoo/sales");
+  await page.locator('.o_notebook_headers [name="other_information"]').click();
+  await openPanel(page);
+  await panel(page).getByRole("combobox", { name: "Search fields and buttons..." }).fill("user_id");
+
+  await fieldName(page, "user_id").hover();
+
+  const field = page.locator('.o_form_view .o_field_widget[name="user_id"]');
+  const frame = page.locator("#x-odoo-technical-list-highlight-overlay > *");
+  await expect(field).toHaveClass(/x-odoo-field-highlighted/);
+  await expect(async () => {
+    // A card crossed by the pointer may have started a scroll to another field.
+    await field.scrollIntoViewIfNeeded();
+    const [inner, outer] = [await field.boundingBox(), await frame.boundingBox()];
+    expect(outer!.x).toBeCloseTo(inner!.x - 3, 0);
+    expect(outer!.y).toBeCloseTo(inner!.y - 3, 0);
+    expect(outer!.width).toBeCloseTo(inner!.width + 6, 0);
+    expect(outer!.height).toBeCloseTo(inner!.height + 6, 0);
+  }).toPass({ timeout: 5_000 });
+
+  await panel(page).getByRole("button", { name: "Close panel" }).click();
+  await expect(frame).toHaveCount(0);
+  await expect(field).not.toHaveClass(/x-odoo-field-highlighted/);
+});
+
 test("shows how many records an x2many field holds", async ({ page, odoo }) => {
   const recordId = await openFirstRecord(page, odoo, "/odoo/sales");
   const count = await odoo.call("sale.order.line", "search_count", [[["order_id", "=", recordId]]]);

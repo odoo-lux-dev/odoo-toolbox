@@ -38,7 +38,7 @@ and `sidebar-store.tsx` listens to it.
 | `filter-elements.ts`                                      | Filters the elements (search, kind, required/readonly/invisible only or excluded, field type) and adds the hidden and outside ones                                                                             |
 | `search-tokens.ts`                                        | Search query language: parses the tokens (`is:invisible`, `-is:readonly`, `show:hidden`, `type:m2o`...), lists the active ones and suggests completions                                                        |
 | `view-info.ts`                                            | Builds the view info from the page (scan, controller, arch) and loads the fields outside the view                                                                                                              |
-| `highlighter.ts`, `highlight-styles.ts`                   | Adds classes to Odoo elements to highlight them: card hover, pointer hover, selection (`HIGHLIGHT_CLASSES`). The palette is in the theme                                                                       |
+| `highlighter.ts`, `highlight-*.ts`                        | Highlights Odoo elements: card hover, pointer hover, selection (`HIGHLIGHT_CLASSES`). The frames are drawn in a fixed layer that follows them. The palette is in the theme                                     |
 | `panel-layout.ts`                                         | Pads the Odoo body on the panel side while the panel is open (desktop), and moves the floating button. On narrow screens the panel covers the page                                                             |
 | `sidebar-store.tsx`                                       | Solid context: scanned elements, filters, selection, expanded state, scroll into view                                                                                                                          |
 | `components/`                                             | Sidebar, floating button, cards, field and button items, record info, database and website info, field details modal, access modal (ACLs, record rules), view modal, record data viewer, XML formatting        |
@@ -51,8 +51,9 @@ and `sidebar-store.tsx` listens to it.
   reason, and keep the fallbacks (`name` and `data-name`).
 - The scan runs again when relevant nodes are added or removed (`SCANNED_NODE_SELECTOR`), so
   keep the scanner cheap and free of side effects.
-- Highlight classes are added to Odoo's own elements: remove them on clear, and never leave
-  one behind when the sidebar unmounts.
+- Highlight classes are added to Odoo's own elements as markers only: never style them (Odoo's
+  `overflow` and layout would cut or move the frame). Remove them and their frames on clear, and
+  never leave one behind when the sidebar unmounts.
 - The sidebar lives in a shadow root, so it cannot use the extension's fonts. The theme
   falls back to the system font stacks (see `src/theme/README.md`).
 - Keep the panel accessible: keyboard use, focus and announcements come from the shared
@@ -70,6 +71,6 @@ and `sidebar-store.tsx` listens to it.
 
 ## Tests
 
-`view-scanner.test.ts`, `view-arch.test.ts`, `filter-elements.test.ts`, `search-tokens.test.ts`, `highlighter.test.ts`,
+`view-scanner.test.ts`, `view-arch.test.ts`, `filter-elements.test.ts`, `search-tokens.test.ts`, `highlighter.test.ts`, `highlight-geometry.test.ts`,
 `highlight-styles.test.ts` and `components/xml-format.test.ts` cover the pure parts. The sidebar
 itself is checked in a loaded extension on an Odoo page: `e2e/odoo/technical-sidebar.spec.ts`.
