@@ -1,5 +1,6 @@
 import { t } from "@/utils/i18n-page";
 
+import { FRAME_ATTRIBUTE, OVERLAY_ID } from "./highlight-overlay";
 import { HIGHLIGHT_CLASSES } from "./highlighter";
 
 const HIGHLIGHT_STYLE_ID = "x-odoo-technical-list-highlight-styles";
@@ -15,64 +16,40 @@ const HIGHLIGHT_LABEL_STYLE_ID = "x-odoo-technical-list-highlight-label";
  *
  * Card and hover highlights are dashed, the picked element is solid.
  */
-const card = `.${HIGHLIGHT_CLASSES.card}`;
-const hover = `.${HIGHLIGHT_CLASSES.hover}`;
-const selected = `.${HIGHLIGHT_CLASSES.selected}`;
+const frame = `#${OVERLAY_ID} > [${FRAME_ATTRIBUTE}]`;
+const selected = `#${OVERLAY_ID} > [${FRAME_ATTRIBUTE}="${HIGHLIGHT_CLASSES.selected}"]`;
 
+// The z-index is above Odoo's dialogs and popovers, just below the sidebar (9999).
 const highlightStyles = `
-${card},
-${hover},
+#${OVERLAY_ID} {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+}
+${frame} {
+    position: absolute;
+    box-sizing: border-box;
+    border: 2px dashed var(--x-odoo-tl-accent, #017e84);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--x-odoo-tl-accent, #017e84) 12%, transparent);
+}
 ${selected} {
-    position: relative !important;
-    border-radius: 6px !important;
-}
-${card},
-${hover} {
-    background: color-mix(in srgb, var(--x-odoo-tl-accent, #017e84) 12%, transparent) !important;
-}
-${selected} {
-    background: color-mix(in srgb, var(--x-odoo-tl-accent, #017e84) 18%, transparent) !important;
-}
-${card}::before,
-${hover}::before,
-${selected}::before {
-    content: "";
-    position: absolute !important;
-    top: -3px !important;
-    left: -3px !important;
-    right: -3px !important;
-    bottom: -3px !important;
-    border: 2px dashed var(--x-odoo-tl-accent, #017e84) !important;
-    border-radius: 8px !important;
-    pointer-events: none !important;
-    z-index: 9999 !important;
-}
-${selected}::before {
-    border-style: solid !important;
-}
-${card}.o_field_cell::before,
-${hover}.o_field_cell::before,
-${selected}.o_field_cell::before {
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    border-radius: 6px !important;
+    border-style: solid;
+    background: color-mix(in srgb, var(--x-odoo-tl-accent, #017e84) 18%, transparent);
 }
 ${selected}::after {
     content: var(--x-odoo-tl-selected-label, "✓");
-    position: absolute !important;
-    top: -24px !important;
-    left: 0 !important;
-    background: var(--x-odoo-tl-accent, #017e84) !important;
-    color: var(--x-odoo-tl-accent-content, #ffffff) !important;
-    padding: 2px 8px !important;
-    border-radius: 4px !important;
-    font-size: 12px !important;
-    font-weight: 500 !important;
-    white-space: nowrap !important;
-    z-index: 1002 !important;
-    pointer-events: none !important;
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    background: var(--x-odoo-tl-accent, #017e84);
+    color: var(--x-odoo-tl-accent-content, #ffffff);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
 }
 `;
 
