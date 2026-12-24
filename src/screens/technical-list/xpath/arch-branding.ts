@@ -1,17 +1,57 @@
 const BRANDING_ATTRIBUTES = ["data-oe-id", "data-oe-model", "data-oe-field", "data-oe-xpath"];
 
+const REMOVAL_MARK = "apply-inheritance-specs-node-removal";
+
+const isRemovalMark = (node: Node): node is ProcessingInstruction =>
+  node.nodeType === Node.PROCESSING_INSTRUCTION_NODE &&
+  (node as ProcessingInstruction).target === REMOVAL_MARK;
+
+const isElement = (node: Node): node is Element => node.nodeType === Node.ELEMENT_NODE;
+
+const brandedPath = (element: Element) =>
+  element.getAttribute("data-oe-xpath") ??
+  // Only the root of a primary view has an owner but no path, even once another view wraps it.
+  (element.hasAttribute("data-oe-id") ? `/${element.tagName}` : null);
+
+/**
+ * Odoo brands only the nodes a view inserts: their descendants are found by position, as in
+ * `distribute_branding` (ir_ui_view.py). Branded siblings were not at that place in the arch of
+ * the view, while a replaced node was: Odoo leaves a processing instruction holding its tag.
+ */
+const readSourcePaths = (root: Element) => {
+  const paths = new Map<Element, string>();
+  const visit = (element: Element, path: string) => {
+    paths.set(element, path);
+    const positions = new Map<string, number>();
+    const nextPosition = (tag: string) => {
+      const position = (positions.get(tag) ?? 0) + 1;
+      positions.set(tag, position);
+      return position;
+    };
+    for (const child of element.childNodes) {
+      if (isRemovalMark(child)) {
+        nextPosition(child.data);
+      } else if (isElement(child)) {
+        const { tagName } = child;
+        visit(child, brandedPath(child) ?? `${path}/${tagName}[${nextPosition(tagName)}]`);
+      }
+    }
+  };
+  visit(root, brandedPath(root) ?? `/${root.tagName}`);
+  return paths;
+};
+
 /** Expressions must see the arch as Odoo's lxml does, without the branding. */
 const extractBranding = (doc: XMLDocument) => {
+  const paths = readSourcePaths(doc.documentElement);
   const owners = new Map<Element, number>();
-  const paths = new Map<Element, string>();
-  for (const element of doc.querySelectorAll("[data-oe-id]")) {
-    owners.set(element, Number(element.getAttribute("data-oe-id")));
-    const path = element.getAttribute("data-oe-xpath");
-    if (path) paths.set(element, path);
-  }
-  for (const element of doc.querySelectorAll("*")) {
+  for (const element of paths.keys()) {
+    const owner = element.getAttribute("data-oe-id");
+    if (owner) owners.set(element, Number(owner));
     for (const attribute of BRANDING_ATTRIBUTES) element.removeAttribute(attribute);
+    for (const mark of [...element.childNodes].filter(isRemovalMark)) mark.remove();
   }
+  doc.normalize();
   return { owners, paths };
 };
 
@@ -23,36 +63,11 @@ const ownerIdOf = (owners: Map<Element, number>, element: Element) => {
   return null;
 };
 
-/**
- * Odoo brands only the nodes a view inserts: their descendants are found by position, counting
- * only the siblings of the same view, as the others were not in its arch.
- */
-const sourcePath = (
-  element: Element,
-  owners: Map<Element, number>,
-  paths: Map<Element, string>,
-): string | null => {
-  const own = paths.get(element);
-  if (own) return own;
-  const parent = element.parentElement;
-  if (!parent) return `/${element.tagName}`;
-  const parentPath = sourcePath(parent, owners, paths);
-  if (!parentPath) return null;
-  const owner = ownerIdOf(owners, element);
-  const position =
-    [...parent.children]
-      .filter(
-        (sibling) => sibling.tagName === element.tagName && ownerIdOf(owners, sibling) === owner,
-      )
-      .indexOf(element) + 1;
-  return `${parentPath}/${element.tagName}[${position}]`;
-};
-
 export const readBranding = (doc: XMLDocument) => {
   const { owners, paths } = extractBranding(doc);
   return {
     viewIds: new Set(owners.values()),
     ownerIdOf: (element: Element) => ownerIdOf(owners, element),
-    ownerPathOf: (element: Element) => sourcePath(element, owners, paths),
+    ownerPathOf: (element: Element) => paths.get(element) ?? null,
   };
 };
