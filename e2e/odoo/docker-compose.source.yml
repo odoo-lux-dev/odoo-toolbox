@@ -18,7 +18,7 @@ services:
       - --addons-path=/mnt/odoo-src/addons
       - --database=odoo18
       - --db-filter=^odoo18$
-      - --init=sale_management
+      - "--init=sale_management${E2E_ODOO_WEBSITE:+,website}"
 
   odoo-19:
     <<: *source
@@ -30,7 +30,7 @@ services:
       - --addons-path=/mnt/odoo-src/addons
       - --database=odoo19
       - --db-filter=^odoo19$
-      - --init=sale_management
+      - "--init=sale_management${E2E_ODOO_WEBSITE:+,website}"
       - --with-demo
 
   odoo-20:
@@ -43,5 +43,5 @@ services:
       - --addons-path=/mnt/odoo-src/addons
       - --database=odoo20
       - --db-filter=^odoo20$
-      - --init=sale_management
+      - "--init=sale_management${E2E_ODOO_WEBSITE:+,website}"
       - --with-demo

@@ -5,6 +5,7 @@ import {
   installHighlightStyles,
   syncHighlightPalette,
 } from "@/screens/technical-list/highlight-styles";
+import { readTemplateSurface } from "@/screens/technical-list/xpath/template-surface";
 import { Logger } from "@/services/logger";
 import { applyTheme, onSystemColorSchemeChange } from "@/theme/apply-theme";
 import { readDatasetSettings } from "@/utils/settings-schema";
@@ -43,7 +44,13 @@ const injectTechnicalListStyles = (root: ShadowRoot): void => {
 
 /** Mounts the technical list (the content script injects this script only when it is enabled). */
 export const initTechnicalList = (): void => {
-  if (!window.odoo || isSignDocumentPage() || document.getElementById(HOST_ID)) return;
+  // A standalone report is an Odoo page without `window.odoo`.
+  if (
+    !(window.odoo || readTemplateSurface()?.kind === "report") ||
+    isSignDocumentPage() ||
+    document.getElementById(HOST_ID)
+  )
+    return;
   try {
     const host = document.createElement("div");
     host.id = HOST_ID;

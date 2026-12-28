@@ -33,8 +33,9 @@ export const createHighlighter = (className: string): Highlighter => {
   return {
     show: (elements) => {
       clear();
-      for (const element of elements) element.classList.add(className);
-      current = elements;
+      // A page in an iframe may be under edition: the website editor would save the class.
+      current = elements.filter((element) => element.ownerDocument === document);
+      for (const element of current) element.classList.add(className);
       removeFrames = drawFrames(elements, className);
     },
     clear,
@@ -44,7 +45,7 @@ export const createHighlighter = (className: string): Highlighter => {
 export const scrollIntoViewIfHidden = (element: Element | undefined) => {
   if (!element) return;
   const rect = element.getBoundingClientRect();
-  if (rect.top < 0 || rect.bottom > window.innerHeight) {
+  if (rect.top < 0 || rect.bottom > (element.ownerDocument.defaultView ?? window).innerHeight) {
     element.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 };

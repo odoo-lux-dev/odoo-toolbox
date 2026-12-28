@@ -270,13 +270,45 @@ export const getDefaultViewId = async (model: string, viewType: string) => {
   return view?.id ?? null;
 };
 
-export const getBrandedCombinedArch = (viewId: number) =>
+export const getBrandedCombinedArch = (viewId: number, websiteId: number | null = null) =>
   call<string>("ir.ui.view", "get_combined_arch", [[viewId]], {
-    context: { inherit_branding: true },
+    // Without the website, Odoo ignores the views that belong to it.
+    context: { inherit_branding: true, ...(websiteId ? { website_id: websiteId } : {}) },
   });
 
 export const getViewSummaries = (ids: number[]) =>
   searchRead<ViewSummary>("ir.ui.view", [["id", "in", ids]], ["name", "xml_id", "inherit_id"]);
+
+export interface TemplateRecord {
+  id: number;
+  key: string | false;
+  xml_id: string | false;
+  website_id?: Many2one;
+}
+
+/** `keys` also takes view ids, as strings. The model has no `website_id` without `website`. */
+export const getTemplates = (keys: string[], websiteId: number | null) => {
+  const ids = keys.filter((key) => /^\d+$/.test(key)).map(Number);
+  const byKey: Domain = ["|", ["key", "in", keys], ["id", "in", ids]];
+  return websiteId
+    ? searchRead<TemplateRecord>(
+        "ir.ui.view",
+        [["website_id", "in", [false, websiteId]], ...byKey],
+        ["key", "xml_id", "website_id"],
+      )
+    : searchRead<TemplateRecord>("ir.ui.view", byKey, ["key", "xml_id"]);
+};
+
+export const getReportLayoutKeys = async (): Promise<string[]> => {
+  const companies = await searchRead<{ external_report_layout_id: Many2one }>(
+    "res.company",
+    [["external_report_layout_id", "!=", false]],
+    ["external_report_layout_id"],
+  );
+  const ids = companies.map(({ external_report_layout_id: layout }) => String(layout && layout[0]));
+  const records = ids.length > 0 ? await getTemplates(ids, null) : [];
+  return records.map((record) => record.key).filter((key) => key !== false);
+};
 
 /** Arch as the web client receives it: readable by any user, but already processed. */
 export const getProcessedArch = async (

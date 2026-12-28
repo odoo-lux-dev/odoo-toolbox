@@ -1,5 +1,6 @@
 import {
   Alert02Icon,
+  ArrowDown01Icon,
   ArrowRight01Icon,
   Copy01Icon,
   RefreshIcon,
@@ -32,7 +33,7 @@ import { moduleOf } from "../xpath/inherit-snippet";
 import type { XmlError } from "../xpath/parser-error";
 import { replaceSpecExpression } from "../xpath/spec-rewrite";
 import { generateXPath } from "../xpath/xpath-generator";
-import type { SpecResult } from "../xpath/xpath-tool";
+import { isTemplate, type SpecResult } from "../xpath/xpath-tool";
 import type { TracedPart, XPathTrace } from "../xpath/xpath-trace";
 import { ArchTrail } from "./arch-trail";
 import { ArchViewerModal } from "./arch-viewer-modal";
@@ -58,6 +59,79 @@ const Chevron = (props: { expanded: boolean }) => (
 
 const isElement = (node: Node): node is Element => node.nodeType === Node.ELEMENT_NODE;
 
+const VIEW_NAME_CLASS = "m-0 min-w-0 truncate font-mono text-ui font-normal text-ink";
+
+const TemplateTitle = () => {
+  const sidebar = useSidebar();
+  const key = () => sidebar.xpath.current()?.model;
+  const keys = () => sidebar.xpath.templates.keys();
+  return (
+    <Show
+      when={keys().length > 1}
+      fallback={
+        <h3 class={VIEW_NAME_CLASS} title={key()}>
+          {key()}
+        </h3>
+      }
+    >
+      <div class="relative flex max-w-full min-w-0 items-center rounded-tight hover:bg-surface-3">
+        <select
+          class="-my-0.5 field-sizing-content max-w-full min-w-0 cursor-pointer appearance-none truncate border-0 bg-transparent py-0.5 pe-5 font-mono text-ui text-ink"
+          aria-label={t("technical_list.xpath.template_label")}
+          title={key()}
+          value={key()}
+          onChange={(event) => sidebar.xpath.selectTemplate(event.currentTarget.value)}
+        >
+          <For each={keys()}>
+            {(option) => (
+              <option value={option} selected={option === key()}>
+                {option}
+              </option>
+            )}
+          </For>
+        </select>
+        <HugeiconsIcon
+          icon={ArrowDown01Icon}
+          size={13}
+          {...iconProps}
+          class="pointer-events-none absolute inset-e-1 text-ink-3"
+        />
+      </div>
+    </Show>
+  );
+};
+
+const PickCandidates = () => {
+  const sidebar = useSidebar();
+  const others = () => {
+    const target = sidebar.xpath.results()[0]?.trace.matches[0];
+    return sidebar.xpath.pickCandidates().filter(({ element }) => element !== target);
+  };
+  return (
+    <Show when={others().length > 0}>
+      <Note tone="warning">
+        {t("technical_list.xpath.pick_ambiguous")}
+        <span class="mt-1 flex flex-wrap gap-1">
+          <For each={others()}>
+            {(candidate) => {
+              const label = `${candidate.view.model}: ${shortTag(candidate.element)}`;
+              return (
+                <ChipButton
+                  label={label}
+                  title={label}
+                  onClick={() => sidebar.xpath.targetCandidate(candidate)}
+                >
+                  {shortTag(candidate.element)}
+                </ChipButton>
+              );
+            }}
+          </For>
+        </span>
+      </Note>
+    </Show>
+  );
+};
+
 const ViewHeader = (props: { loaded: LoadedArch; onShowArch: () => void }) => {
   const sidebar = useSidebar();
   const view = () => props.loaded.view;
@@ -66,15 +140,19 @@ const ViewHeader = (props: { loaded: LoadedArch; onShowArch: () => void }) => {
   return (
     <div>
       <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <div class="flex max-w-full min-w-0 items-center gap-2">
-          <h3
-            class="m-0 min-w-0 truncate font-mono text-ui font-normal text-ink"
-            title={view()?.name}
-          >
-            {view()?.xml_id || view()?.name || current()?.model}
-          </h3>
-          <span class="shrink-0 text-ui text-ink-3">{current()?.viewType}</span>
-        </div>
+        <Show
+          when={isTemplate(current())}
+          fallback={
+            <div class="flex max-w-full min-w-0 items-center gap-2">
+              <h3 class={VIEW_NAME_CLASS} title={view()?.name}>
+                {view()?.xml_id || view()?.name || current()?.model}
+              </h3>
+              <span class="shrink-0 text-ui text-ink-3">{current()?.viewType}</span>
+            </div>
+          }
+        >
+          <TemplateTitle />
+        </Show>
         <div class="ms-auto flex shrink-0 items-center gap-1">
           <Button
             variant="ghost"
@@ -98,7 +176,7 @@ const ViewHeader = (props: { loaded: LoadedArch; onShowArch: () => void }) => {
           </Button>
         </div>
       </div>
-      <Show when={sidebar.xpath.isOtherView()}>
+      <Show when={sidebar.xpath.isOtherView() && !isTemplate(current())}>
         <div class="flex items-center gap-2 text-ui text-ink-3">
           <span class="min-w-0 truncate font-mono">{current()?.model}</span>
           <Button
@@ -168,6 +246,8 @@ const XPathInput = (props: { loaded: LoadedArch }) => {
       <Show when={sidebar.xpath.pickError()}>
         <Note tone="warning">{t("technical_list.xpath.pick_not_in_arch")}</Note>
       </Show>
+      <PickCandidates />
+      <OtherTemplates />
     </div>
   );
 };
@@ -391,6 +471,32 @@ const Disclosure = (props: { label: string; children: JSX.Element }) => {
   );
 };
 
+const OtherTemplates = () => {
+  const sidebar = useSidebar();
+  const others = () => sidebar.xpath.otherTemplates();
+  return (
+    <Show when={others().length > 0}>
+      <Disclosure label={t("technical_list.xpath.other_templates", [others().length])}>
+        <ul class="m-0 flex max-h-40 list-none flex-col items-start gap-1 overflow-y-auto p-0">
+          <For each={others()}>
+            {({ key }) => (
+              <li class="max-w-full">
+                <ChipButton
+                  label={key}
+                  title={key}
+                  onClick={() => sidebar.xpath.selectTemplate(key)}
+                >
+                  {key}
+                </ChipButton>
+              </li>
+            )}
+          </For>
+        </ul>
+      </Disclosure>
+    </Show>
+  );
+};
+
 const OtherMatch = (props: MatchProps & { target: Element }) => {
   const sidebar = useSidebar();
   const location = () => branchFrom(props.target, props.element).map(locationLabel);
@@ -453,8 +559,9 @@ const OtherMatches = (
 );
 
 const DependencyHint = (props: { element: Element; loaded: LoadedArch }) => {
+  const sidebar = useSidebar();
   const module = () => moduleOf(props.loaded.ownerOf(props.element)?.xml_id ?? false);
-  const viewModule = () => moduleOf(props.loaded.view?.xml_id ?? false);
+  const viewModule = () => moduleOf(sidebar.xpath.inheritRefOfCurrent());
   return (
     <Show when={module() && module() !== viewModule() && module()}>
       {(name) => (
@@ -642,7 +749,7 @@ const XPathResults = (props: { loaded: LoadedArch; onShowInArch: (element: Eleme
   };
   const inheritMismatch = () => {
     const ref = specs()?.inheritRef;
-    const viewXmlId = props.loaded.view?.xml_id;
+    const viewXmlId = sidebar.xpath.inheritRefOfCurrent();
     return ref && viewXmlId && ref !== viewXmlId ? { ref, viewXmlId } : null;
   };
 
@@ -695,6 +802,8 @@ export const XPathPanel = () => {
     sidebar.xpath.results().flatMap((result) => result.trace.matches.filter(isElement)),
   );
 
+  const isTemplateUnknown = () => sidebar.xpath.templates.surface() !== null;
+
   const showArch = (focus: Element | null) => {
     setArchFocus(focus);
     setArchOpen(true);
@@ -706,8 +815,16 @@ export const XPathPanel = () => {
         <div class="px-4 py-3">
           <StateMessage
             icon={<HugeiconsIcon icon={SourceCodeIcon} size={20} {...iconProps} />}
-            title={t("technical_list.xpath.no_view")}
-            description={t("technical_list.xpath.no_view_hint")}
+            title={t(
+              isTemplateUnknown()
+                ? "technical_list.xpath.unknown_template"
+                : "technical_list.xpath.no_view",
+            )}
+            description={t(
+              isTemplateUnknown()
+                ? "technical_list.xpath.unknown_template_hint"
+                : "technical_list.xpath.no_view_hint",
+            )}
           />
         </div>
       </Match>

@@ -10,6 +10,7 @@ import { Logger } from "@/services/logger";
 import { readBranding } from "./arch-branding";
 
 export interface DisplayedView {
+  /** The key of the template when `viewType` is "qweb". */
   model: string;
   viewType: string;
   viewId: number | null;
@@ -30,25 +31,39 @@ const parseArch = (arch: string): XMLDocument => {
   return doc;
 };
 
-const loadCombined = async (viewId: number): Promise<LoadedArch> => {
-  const doc = parseArch(await getBrandedCombinedArch(viewId));
-  const branding = readBranding(doc);
-  const summaries = await getViewSummaries([...new Set([viewId, ...branding.viewIds])]);
+export interface CombinedArch {
+  viewId: number;
+  doc: XMLDocument;
+  branding: ReturnType<typeof readBranding>;
+}
+
+export const fetchCombinedArch = async (
+  viewId: number,
+  websiteId: number | null = null,
+): Promise<CombinedArch> => {
+  const doc = parseArch(await getBrandedCombinedArch(viewId, websiteId));
+  return { viewId, doc, branding: readBranding(doc) };
+};
+
+/** Takes all the archs of a page at once, to read the views they come from in one request. */
+export const describeArchs = async (archs: CombinedArch[]): Promise<LoadedArch[]> => {
+  const viewIds = new Set(archs.flatMap(({ viewId, branding }) => [viewId, ...branding.viewIds]));
+  const summaries = await getViewSummaries([...viewIds]);
   const byId = new Map(summaries.map((summary) => [summary.id, summary]));
-  return {
+  return archs.map(({ viewId, doc, branding }) => ({
     doc,
     combined: true,
     view: byId.get(viewId) ?? null,
     ownerOf: (element) => byId.get(branding.ownerIdOf(element) ?? -1) ?? null,
     ownerPathOf: branding.ownerPathOf,
-  };
+  }));
 };
 
 export const loadArch = async (displayed: DisplayedView): Promise<LoadedArch> => {
   try {
     const viewId =
       displayed.viewId ?? (await getDefaultViewId(displayed.model, displayed.viewType));
-    if (viewId) return await loadCombined(viewId);
+    if (viewId) return (await describeArchs([await fetchCombinedArch(viewId)]))[0];
   } catch (error) {
     Logger.debug("Combined arch unavailable, falling back to get_views:", error);
   }

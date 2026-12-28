@@ -64,4 +64,12 @@ describe("parseSpecs", () => {
   test("reports invalid XML", () => {
     expect("error" in parseSpecs("<xpath expr='//a'>")).toBe(true);
   });
+
+  test("reads the specs of an inherited template", () => {
+    expect(
+      parseSpecs(
+        `<template id="x" inherit_id="website.layout"><xpath expr="//footer" position="inside"/></template>`,
+      ),
+    ).toMatchObject({ inheritRef: "website.layout", specs: [{ expr: "//footer" }] });
+  });
 });

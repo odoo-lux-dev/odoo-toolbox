@@ -105,19 +105,10 @@ const SidePanelHeader = () => {
 
   return (
     <header class="flex min-h-12 flex-none items-stretch justify-between gap-2.5 border-b border-solid border-line pe-3">
-      <h2
-        id={PANEL_TITLE_ID}
-        class={
-          sidebar.isWebsite()
-            ? "m-0 min-w-0 self-center truncate ps-4 font-display text-title font-medium text-ink"
-            : "sr-only"
-        }
-      >
+      <h2 id={PANEL_TITLE_ID} class="sr-only">
         {t("technical_list.floating_button.title")}
       </h2>
-      <Show when={!sidebar.isWebsite()}>
-        <SidePanelTabs />
-      </Show>
+      <SidePanelTabs />
       <div class="flex flex-none items-center gap-1">
         <Show when={sidebar.canSelect()}>
           <SelectButton />
@@ -385,8 +376,8 @@ export const SidePanel = () => {
 
       <div
         id={TAB_PANEL_ID}
-        role={sidebar.isWebsite() ? undefined : "tabpanel"}
-        aria-labelledby={sidebar.isWebsite() ? undefined : tabId(sidebar.activeTab())}
+        role="tabpanel"
+        aria-labelledby={tabId(sidebar.activeTab())}
         class="flex min-h-0 flex-1 flex-col overflow-y-auto pb-3 *:shrink-0"
       >
         <Switch>
@@ -397,7 +388,7 @@ export const SidePanel = () => {
               </div>
             )}
           </Match>
-          <Match when={sidebar.activeTab() === "xpath" && !sidebar.isWebsite()}>
+          <Match when={sidebar.activeTab() === "xpath"}>
             <XPathPanel />
           </Match>
           <Match when={sidebar.isSelectionMode()}>

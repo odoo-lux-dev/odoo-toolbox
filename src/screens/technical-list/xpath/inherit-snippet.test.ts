@@ -44,4 +44,24 @@ describe("buildInheritedView", () => {
       `ref="module.view_xml_id"`,
     );
   });
+
+  it("extends a template with a <template> tag", () => {
+    expect(
+      buildInheritedView({
+        inheritRef: "website.layout",
+        model: "website.layout",
+        viewType: "qweb",
+        expr: "//footer",
+        position: "inside",
+      }),
+    ).toBe(
+      [
+        `<template id="layout_inherit" inherit_id="website.layout">`,
+        `    <xpath expr="//footer" position="inside">`,
+        ``,
+        `    </xpath>`,
+        `</template>`,
+      ].join("\n"),
+    );
+  });
 });

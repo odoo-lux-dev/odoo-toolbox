@@ -11,6 +11,9 @@ export interface GeneratedXPath {
 }
 
 const IDENTIFYING_ATTRIBUTES = ["name", "id"];
+/** What a node of a QWeb template is about: rarely changed, unlike its classes. */
+const TEMPLATE_ATTRIBUTES = ["t-field", "t-call", "t-snippet-call", "t-set", "t-foreach"];
+const LAST_TEMPLATE_ATTRIBUTES = ["t-out", "t-esc", "t-if", "t-elif"];
 
 const classesOf = (element: Element) =>
   (element.getAttribute("class") ?? "").split(/\s+/).filter(Boolean);
@@ -44,11 +47,24 @@ const chainToXPath = (chain: Step[]) => chain.map((step) => `//${stepToXPath(ste
 
 const SUBVIEW_TAGS = new Set(["list", "tree", "form", "kanban"]);
 
-const namedStep = (element: Element): Step | null => {
-  for (const attribute of IDENTIFYING_ATTRIBUTES) {
+const isInTemplate = (element: Element) => element.ownerDocument.documentElement.tagName === "t";
+
+const attributeStep = (element: Element, attributes: string[]): Step | null => {
+  for (const attribute of attributes) {
     const value = element.getAttribute(attribute);
     if (value) return { tag: element.tagName, test: { attribute, value } };
   }
+  return null;
+};
+
+const namedStep = (element: Element): Step | null => {
+  const step = attributeStep(
+    element,
+    isInTemplate(element)
+      ? [...IDENTIFYING_ATTRIBUTES, ...TEMPLATE_ATTRIBUTES]
+      : IDENTIFYING_ATTRIBUTES,
+  );
+  if (step) return step;
   const isSubview = SUBVIEW_TAGS.has(element.tagName) && element.parentElement?.tagName === "field";
   return isSubview ? { tag: element.tagName, test: null } : null;
 };
@@ -78,7 +94,11 @@ const ancestorsOf = (element: Element) => {
 export const generateXPath = (target: Element): GeneratedXPath => {
   const doc = target.ownerDocument;
   const targetStep = namedStep(target) ??
-    classStep(doc, target) ?? { tag: target.tagName, test: null };
+    classStep(doc, target) ??
+    (isInTemplate(target) ? attributeStep(target, LAST_TEMPLATE_ATTRIBUTES) : null) ?? {
+      tag: target.tagName,
+      test: null,
+    };
   const ancestors = ancestorsOf(target);
   const used = new Map<Element, Step>();
   const chain = () => [

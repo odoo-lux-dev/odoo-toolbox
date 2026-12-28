@@ -33,7 +33,6 @@ const requireOdoo = () => {
 };
 
 export const readControllerInfo = (): ControllerInfo => {
-  requireOdoo();
   const controller = getCurrentController();
   const action = controller?.action;
   const localState = isOnSpecificRecordPage() ? controller?.getLocalState?.() : undefined;

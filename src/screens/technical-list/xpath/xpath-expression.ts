@@ -69,6 +69,17 @@ export const toStandardXPath = (expr: string): string =>
     return `(${tests.join(" and ")})`;
   });
 
+export const evaluatorFor = (doc: XMLDocument) => (expr: string) => {
+  const result = doc.evaluate(
+    toStandardXPath(expr),
+    doc.documentElement,
+    null,
+    XPathResult.ORDERED_NODE_SNAPSHOT_TYPE,
+    null,
+  );
+  return Array.from({ length: result.snapshotLength }, (_, index) => result.snapshotItem(index)!);
+};
+
 export const xpathLiteral = (value: string): string => {
   if (!value.includes("'")) return `'${value}'`;
   if (!value.includes('"')) return `"${value}"`;

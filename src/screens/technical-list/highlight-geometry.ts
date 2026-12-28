@@ -46,7 +46,7 @@ export const clippingAncestors = (element: Element): Element[] => {
   let { position } = getComputedStyle(element);
   for (
     let node = element.parentElement;
-    node && node !== document.body && position !== "fixed";
+    node && node !== element.ownerDocument.body && position !== "fixed";
     node = node.parentElement
   ) {
     const style = getComputedStyle(node);
@@ -58,4 +58,19 @@ export const clippingAncestors = (element: Element): Element[] => {
     }
   }
   return ancestors;
+};
+
+export const frameOf = (element: Element): Element | null =>
+  element.ownerDocument === document
+    ? null
+    : (element.ownerDocument.defaultView?.frameElement ?? null);
+
+export const outOfFrame = (box: Box, iframe: Element): Box | null => {
+  const { left, top } = iframe.getBoundingClientRect();
+  const x = left + iframe.clientLeft;
+  const y = top + iframe.clientTop;
+  return intersect(
+    { left: box.left + x, top: box.top + y, right: box.right + x, bottom: box.bottom + y },
+    { left: x, top: y, right: x + iframe.clientWidth, bottom: y + iframe.clientHeight },
+  );
 };

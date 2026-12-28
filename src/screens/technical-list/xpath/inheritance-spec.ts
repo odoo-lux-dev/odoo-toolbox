@@ -15,7 +15,7 @@ export type ParsedSpecs =
   | { error: XmlError };
 
 const WRAPPER_TAG = "x-root";
-const CONTAINER_TAGS = new Set(["odoo", "openerp", "data"]);
+const CONTAINER_TAGS = new Set(["odoo", "openerp", "data", "template"]);
 
 const openingTag = (element: Element) => {
   const attributes = [...element.attributes].map((attr) => ` ${attr.name}="${attr.value}"`);
@@ -61,9 +61,11 @@ const collectSpecs = (parent: Element, specs: Element[]) => {
 };
 
 const findInheritRef = (root: Element) =>
+  root.querySelector("template[inherit_id]")?.getAttribute("inherit_id") ??
   [...root.querySelectorAll("record > field")]
     .find((field) => field.getAttribute("name") === "inherit_id")
-    ?.getAttribute("ref") ?? null;
+    ?.getAttribute("ref") ??
+  null;
 
 export const parseSpecs = (input: string): ParsedSpecs => {
   const text = input.trim();

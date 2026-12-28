@@ -4,7 +4,6 @@ import { cx } from "@/components/ui/cx";
 import { t } from "@/utils/i18n-page";
 
 import { useSidebar } from "../sidebar-store";
-import { findPageMatch } from "../xpath/arch-page-map";
 import { attributeLabel, openingTag, pathTo, shortTag } from "../xpath/element-tag";
 
 const VISIBLE_PARENTS = 5;
@@ -65,7 +64,7 @@ const TrailChip = (props: TrailChipProps) => {
         props.disabled || isTarget() ? undefined : chipHoverClass,
       )}
       onClick={() => props.onSelect(props.element)}
-      onMouseEnter={() => sidebar.highlightElements(findPageMatch(props.element).elements)}
+      onMouseEnter={() => sidebar.highlightElements(sidebar.pageMatch(props.element).elements)}
       onMouseLeave={sidebar.clearHighlight}
     >
       <span class={cx("shrink-0 px-1.5 py-px", classes().tag)}>{props.element.tagName}</span>
