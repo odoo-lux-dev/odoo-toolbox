@@ -33,8 +33,13 @@ import { readDatabaseInfo } from "./page-info";
 import type { DatabaseInfo, ElementTarget, FieldInfo, ViewInfo } from "./types";
 import { loadOutsideFields, outsideFieldsKey, readPickedInfo, readViewInfo } from "./view-info";
 import { findPickTarget, findTargetElements, isScannedNode } from "./view-scanner";
-import { closedTabOf, findPageMatch, findXPathPickTarget } from "./xpath/arch-page-map";
-import { createXPathTool } from "./xpath/xpath-tool";
+import {
+  closedTabOf,
+  findPageMatch,
+  findXPathPickTarget,
+  type PageMatch,
+} from "./xpath/arch-page-map";
+import { createXPathTool, isTemplate } from "./xpath/xpath-tool";
 
 export type SidebarTab = "elements" | "xpath";
 
@@ -88,9 +93,12 @@ const createSidebarStore = () => {
 
   const isWebsite = () => viewInfo()?.websiteInfo != null;
   const canSelect = () =>
-    !isWebsite() && (isXPathTab() ? !!xpath.current() : !!viewInfo()?.technicalFields.length);
-  const pickTarget = (start: Element) =>
-    isXPathTab() ? findXPathPickTarget(start) : findPickTarget(start);
+    isXPathTab() ? !!xpath.current() : !isWebsite() && !!viewInfo()?.technicalFields.length;
+  const isOnTemplate = () => isTemplate(xpath.current());
+  const pickTarget = (start: Element) => {
+    if (!isXPathTab()) return findPickTarget(start);
+    return isOnTemplate() ? xpath.templates.pickTarget(start) : findXPathPickTarget(start);
+  };
   const elementCount = () =>
     (viewInfo()?.technicalFields.length ?? 0) + (viewInfo()?.technicalButtons.length ?? 0);
   const hiddenCount = () =>
@@ -172,6 +180,11 @@ const createSidebarStore = () => {
 
   onMount(() => {
     refresh();
+    // A standalone report has no web client.
+    if (!window.odoo) {
+      setActiveTab("xpath");
+      return;
+    }
     try {
       setDbInfo(readDatabaseInfo());
     } catch (err) {
@@ -186,8 +199,12 @@ const createSidebarStore = () => {
   };
 
   const toggleSelectionMode = () => {
-    if (isSelectionMode()) exitSelectionMode();
-    else if (canSelect()) setSelectionMode(true);
+    if (isSelectionMode()) {
+      exitSelectionMode();
+    } else if (canSelect()) {
+      xpath.refreshView();
+      setSelectionMode(true);
+    }
   };
 
   const leaveCards = () => {
@@ -211,9 +228,11 @@ const createSidebarStore = () => {
   const togglePanel = () => (isExpanded() ? closePanel() : openPanel());
 
   /** Tracks the rescans of the page, as opening a notebook tab changes the match. */
-  const pageMatch = (archElement: Element) => {
+  const pageMatch = (archElement: Element): PageMatch => {
     viewInfo();
-    return findPageMatch(archElement);
+    return isOnTemplate()
+      ? (xpath.templates.pageMatch(archElement) ?? { kind: "none", elements: [] })
+      : findPageMatch(archElement);
   };
 
   const highlightElements = (elements: Element[]) => {
@@ -298,17 +317,29 @@ const createSidebarStore = () => {
       }
     };
 
-    document.addEventListener("mouseover", onMouseOver, true);
-    document.addEventListener("mouseout", onMouseOut, true);
-    document.addEventListener("click", onClick, true);
+    // The events of a page in an iframe do not reach this one.
+    const pages = new Set([document, xpath.templates.surface()?.doc ?? document]);
+    for (const page of pages) {
+      page.addEventListener("mouseover", onMouseOver, true);
+      page.addEventListener("mouseout", onMouseOut, true);
+      page.addEventListener("click", onClick, true);
+    }
     document.body.style.cursor = "crosshair";
     onCleanup(() => {
-      document.removeEventListener("mouseover", onMouseOver, true);
-      document.removeEventListener("mouseout", onMouseOut, true);
-      document.removeEventListener("click", onClick, true);
+      for (const page of pages) {
+        page.removeEventListener("mouseover", onMouseOver, true);
+        page.removeEventListener("mouseout", onMouseOut, true);
+        page.removeEventListener("click", onClick, true);
+      }
       document.body.style.cursor = "";
     });
   });
+
+  const handleFrameLoad = (event: Event) => {
+    if (isExpanded() && (event.target as Node).nodeName === "IFRAME") refresh();
+  };
+  document.addEventListener("load", handleFrameLoad, true);
+  onCleanup(() => document.removeEventListener("load", handleFrameLoad, true));
 
   // Rescan when Odoo re-renders fields or buttons while the panel is in use.
   createEffect(() => {

@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from "vitest";
 
-import { boxOf, clippingAncestors, intersect } from "./highlight-geometry";
+import { boxOf, clippingAncestors, intersect, outOfFrame } from "./highlight-geometry";
 
 const mount = (html: string) => {
   document.body.innerHTML = html;
@@ -58,5 +58,17 @@ describe("clippingAncestors", () => {
   test("skips the containers an absolute or fixed element escapes", () => {
     expect(nested("absolute")).toEqual(["outer"]);
     expect(nested("fixed")).toEqual([]);
+  });
+});
+
+test("outOfFrame places a box of an iframe on the page and cuts what is scrolled out", () => {
+  const iframe = mount(`<div id="f"></div>`)("f");
+  place(iframe, 100, 50, 300, 200);
+  Object.defineProperties(iframe, { clientWidth: { value: 300 }, clientHeight: { value: 200 } });
+  expect(outOfFrame({ left: 10, top: -20, right: 60, bottom: 30 }, iframe)).toEqual({
+    left: 110,
+    top: 50,
+    right: 160,
+    bottom: 80,
   });
 });

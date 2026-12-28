@@ -31,7 +31,20 @@ export const buildXPathBlock = (expr: string, position: Position): string =>
     `</xpath>`,
   ].join("\n");
 
-export const buildInheritedView = (input: InheritedViewInput): string =>
+const buildInheritedTemplate = ({
+  inheritRef,
+  model,
+  viewType,
+  expr,
+  position,
+}: InheritedViewInput) =>
+  [
+    `<template id="${recordId(inheritRef, model, viewType)}" inherit_id="${inheritRef ?? INHERIT_REF_PLACEHOLDER}">`,
+    buildXPathBlock(expr, position).replace(/^(?=.)/gm, " ".repeat(4)),
+    `</template>`,
+  ].join("\n");
+
+const buildInheritedRecord = (input: InheritedViewInput) =>
   [
     `<record id="${recordId(input.inheritRef, input.model, input.viewType)}" model="ir.ui.view">`,
     `    <field name="name">${input.model}.${input.viewType}.inherit</field>`,
@@ -42,3 +55,6 @@ export const buildInheritedView = (input: InheritedViewInput): string =>
     `    </field>`,
     `</record>`,
   ].join("\n");
+
+export const buildInheritedView = (input: InheritedViewInput): string =>
+  input.viewType === "qweb" ? buildInheritedTemplate(input) : buildInheritedRecord(input);

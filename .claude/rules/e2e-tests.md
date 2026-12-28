@@ -25,6 +25,8 @@ paths:
   branches), `e2e/odoo/docker-compose.source.yml` runs Odoo from those checkouts; the images
   only provide the dependencies. The weekly CI workflow (`e2e-odoo-branches.yml`, Tuesday) clones the heads of the stable
   branches this way, to catch a change of Odoo's standard code; pull requests use the images.
+- `E2E_ODOO_WEBSITE=1` also installs `website`: the website tests of `xpath-templates.spec.ts` are
+  skipped without it. CI does not set it.
 - The setup project also warms each Odoo up (bundles, templates): a cold Odoo answering the
   parallel tests first would make them wait past their timeout.
 - UI mode (`bun run test:e2e:ui`) runs the setup project first, as the UI does not run project

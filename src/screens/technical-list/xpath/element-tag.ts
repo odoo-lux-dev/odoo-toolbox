@@ -1,4 +1,20 @@
-const IDENTIFYING_ATTRIBUTES = ["name", "id", "for", "t-name", "class", "string"];
+const IDENTIFYING_ATTRIBUTES = [
+  "name",
+  "id",
+  "for",
+  "t-name",
+  "class",
+  "string",
+  "t-field",
+  "t-call",
+  "t-snippet-call",
+  "t-set",
+  "t-foreach",
+  "t-out",
+  "t-esc",
+  "t-if",
+  "t-elif",
+];
 
 export const openingTag = (element: Element) =>
   `<${element.tagName}${[...element.attributes]

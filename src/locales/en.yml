@@ -892,7 +892,7 @@ technical_list:
     no_spec: "No inheritance spec found: specs are <xpath> elements, or elements with a position attribute."
     inherit_mismatch: "This spec inherits $1, but the displayed view is $2. Check that $1 is this view or one of its parents."
     no_view: "No view to test"
-    no_view_hint: "Open a form, list or kanban view to test xpath expressions on its arch."
+    no_view_hint: "Open a form, list or kanban view, a website page or an HTML report to test xpath expressions on its arch."
     load_error: "Could not load the arch"
     processed_arch: "Arch returned by get_views (reading ir.ui.view requires the Settings rights): it is already processed, and the views that added each node are unknown."
     arch_title: "Combined arch - $1"
@@ -916,6 +916,11 @@ technical_list:
     copy_whole_view: "Whole view"
     found_before: "Found by the previous step: $1"
     all_parents: "Show all the parents"
+    template_label: "Template to test"
+    pick_ambiguous: "Several nodes may render this element. Other possible nodes:"
+    other_templates: "$1 other matching view(s)"
+    unknown_template: "Unknown template"
+    unknown_template_hint: "Odoo only names the template of this page to website designers: log in with the Editor and Designer rights, then reload the page."
   view_modal:
     title: "Views - $1"
     not_found: No view found

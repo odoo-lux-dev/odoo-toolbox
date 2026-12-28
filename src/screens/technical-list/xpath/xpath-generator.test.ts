@@ -86,3 +86,17 @@ test("findArchElement finds a column without a name by its first field", () => {
   const target = { tag: "column" as const, name: "product_id", fieldPath: [] };
   expect(findArchElement(doc, target)?.tagName).toBe("column");
 });
+
+test("generateXPath names the nodes of a template by what they are about", () => {
+  const template = new DOMParser().parseFromString(
+    `<t><t t-call="web.external_layout"><span t-field="doc.name" class="h1"/><t t-if="doc.note"/><t t-elif="doc.ref"/></t>
+     <div class="row"><p/></div><p/></t>`,
+    "text/xml",
+  );
+  const exprOf = (selector: string) => generateXPath(template.querySelector(selector)!).expr;
+  expect(exprOf("[t-call]")).toBe("//t[@t-call='web.external_layout']");
+  expect(exprOf("span")).toBe("//span[@t-field='doc.name']");
+  expect(exprOf("[t-if]")).toBe("//t[@t-if='doc.note']");
+  expect(exprOf("[t-elif]")).toBe("//t[@t-elif='doc.ref']");
+  expect(exprOf("p")).toBe("//div[hasclass('row')]//p");
+});

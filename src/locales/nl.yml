@@ -891,7 +891,7 @@ technical_list:
     no_spec: "Geen overervingsspec gevonden: specs zijn <xpath>-elementen, of elementen met een position-attribuut."
     inherit_mismatch: "Deze spec erft van $1, maar de getoonde weergave is $2. Controleer of $1 deze weergave of een van haar ouders is."
     no_view: "Geen weergave om te testen"
-    no_view_hint: "Open een formulier-, lijst- of kanbanweergave om xpath-expressies op de arch te testen."
+    no_view_hint: "Open een formulier-, lijst- of kanbanweergave, een websitepagina of een HTML-rapport om xpath-expressies op de arch te testen."
     load_error: "Kan de arch niet laden"
     processed_arch: "Arch teruggegeven door get_views (ir.ui.view lezen vereist de rechten Instellingen): ze is al verwerkt, en de weergaven die elke node toevoegden zijn onbekend."
     arch_title: "Gecombineerde arch - $1"
@@ -915,6 +915,11 @@ technical_list:
     copy_whole_view: "Hele weergave"
     found_before: "Gevonden door de vorige stap: $1"
     all_parents: "Alle bovenliggende elementen tonen"
+    template_label: "Te testen sjabloon"
+    pick_ambiguous: "Meerdere knooppunten kunnen dit element weergeven. Andere mogelijke knooppunten:"
+    other_templates: "$1 andere overeenkomende weergave(n)"
+    unknown_template: "Onbekend sjabloon"
+    unknown_template_hint: "Odoo noemt het sjabloon van deze pagina alleen aan websiteontwerpers: log in met de rechten Editor en Ontwerper en herlaad de pagina."
   view_modal:
     title: "Weergaven - $1"
     not_found: Geen weergave gevonden

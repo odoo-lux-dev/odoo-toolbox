@@ -9,7 +9,7 @@ fields, buttons, record and view information, database and website metadata. Rea
 1. The global content script injects `odoo-technical-list.js` only when `showTechnicalList` is
    on. Position (`technicalListPosition`: left or right) and theme come from the page dataset.
 2. `page-features/technical-list/index.tsx` (`initTechnicalList`) stops if there is no
-   `window.odoo`, if the page is a Sign document viewer (`o_sign_document_body`), or if the
+   `window.odoo` (except on a standalone HTML report, which has none), if the page is a Sign document viewer (`o_sign_document_body`), or if the
    host already exists.
 3. It creates the host element `x-odoo-technical-list-shadow-host` with an open shadow root.
    The Tailwind and component CSS is adopted as a `CSSStyleSheet`. The `@property` rules are
@@ -52,7 +52,8 @@ and `sidebar-store.tsx` listens to it.
   reason, and keep the fallbacks (`name` and `data-name`).
 - The scan runs again when relevant nodes are added or removed (`SCANNED_NODE_SELECTOR`), so
   keep the scanner cheap and free of side effects.
-- Highlight classes are added to Odoo's own elements as markers only: never style them (Odoo's
+- Highlight classes are added to Odoo's own elements as markers only, never in an iframe (the
+  website editor would save them): never style them (Odoo's
   `overflow` and layout would cut or move the frame). Remove them and their frames on clear, and
   never leave one behind when the sidebar unmounts.
 - The sidebar lives in a shadow root, so it cannot use the extension's fonts. The theme
@@ -107,6 +108,29 @@ tab works on the arch:
   attribute of a label: the name as is, `#id`, `.class`, `"string"`, or `for=` written out.
 - `arch-print.ts`: the arch viewer's indented lines, with the line range of each element.
 
+### Website pages and HTML reports
+
+These pages are rendered on the server by QWeb templates that call each other: an inheritance spec
+applies to one of them, not to the page. The tab therefore has a template menu, and a picked element
+selects both its template and its node. PDF reports are not covered: open the HTML version.
+
+- `template-surface.ts`: finds the page (this one, or a same-origin iframe of the web client) and the
+  template it starts from. Reports have it in their URL. Website pages have it in `data-view-xmlid`,
+  which Odoo only writes for website designers.
+- `template-source.ts`: loads the combined arch of that template and of those it calls, with the
+  website in the context so that its own copies of the views are used.
+- `template-search.ts`: a typed expression is searched in all these templates, without a request. The
+  tab moves to one that matches (the chosen one first, then one displayed on the page) and lists the
+  others. When none matches, it moves to the one where the expression goes the furthest.
+- `template-slots.ts`: walks the templates as QWeb does (`t-call`, `t-out="0"`, `t-set` blocks,
+  loops) without evaluating anything: it lists the nodes that may render at some place.
+- `template-align.ts`: Odoo leaves few links from the page to the templates, so the elements are
+  aligned with those nodes, in order, by tag, classes, attributes, text and children. When other
+  nodes fit as well, they are offered as candidates: the match is a guess.
+- `template-page-map.ts`: runs the alignment on the whole page and answers in both directions. The
+  content of a field widget (an address...) leads to the node of the field.
+- `template-tool.ts`: state of the above for the tab.
+
 A selected element follows the switch to the XPath tab, and the field and button cards have an
 "XPath" action that opens the tab on their element. Their "View" action
 (`components/view-finder-modal.tsx`) lists the views that add the element, wherever it appears on
@@ -118,5 +142,5 @@ the main view; fields outside the view have no such action.
 `view-scanner.test.ts`, `view-arch.test.ts`, `filter-elements.test.ts`, `search-tokens.test.ts`, `highlighter.test.ts`, `highlight-geometry.test.ts`,
 `highlight-styles.test.ts`, `components/xml-format.test.ts` and `xpath/*.test.ts` cover the pure parts
 (happy-dom has no XPath: the trace tests answer the evaluated prefixes themselves). The sidebar
-itself is checked in a loaded extension on an Odoo page: `e2e/odoo/technical-sidebar.spec.ts` and
-`e2e/odoo/xpath-tab.spec.ts`.
+itself is checked in a loaded extension on an Odoo page: `e2e/odoo/technical-sidebar.spec.ts`,
+`e2e/odoo/xpath-tab.spec.ts` and `e2e/odoo/xpath-templates.spec.ts`.

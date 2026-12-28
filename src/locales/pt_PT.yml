@@ -891,7 +891,7 @@ technical_list:
     no_spec: "Nenhuma spec de herança encontrada: as specs são elementos <xpath>, ou elementos com um atributo position."
     inherit_mismatch: "Esta spec herda de $1, mas a vista apresentada é $2. Verifique se $1 é esta vista ou um dos seus pais."
     no_view: "Nenhuma vista para testar"
-    no_view_hint: "Abra uma vista de formulário, lista ou kanban para testar expressões xpath na sua arch."
+    no_view_hint: "Abra uma vista de formulário, lista ou kanban, uma página do website ou um relatório HTML para testar expressões xpath na sua arch."
     load_error: "Não foi possível carregar a arch"
     processed_arch: "Arch devolvida por get_views (ler ir.ui.view exige os direitos de Definições): já está processada, e as vistas que adicionaram cada nó são desconhecidas."
     arch_title: "Arch combinada - $1"
@@ -915,6 +915,11 @@ technical_list:
     copy_whole_view: "Vista inteira"
     found_before: "Encontrados pelo passo anterior: $1"
     all_parents: "Mostrar todos os pais"
+    template_label: "Template a testar"
+    pick_ambiguous: "Vários nós podem gerar este elemento. Outros nós possíveis:"
+    other_templates: "$1 outra(s) vista(s) correspondente(s)"
+    unknown_template: "Template desconhecido"
+    unknown_template_hint: "O Odoo só indica o template desta página aos designers do website: inicie sessão com os direitos de Editor e Designer e recarregue a página."
   view_modal:
     title: "Vistas - $1"
     not_found: Nenhuma vista encontrada

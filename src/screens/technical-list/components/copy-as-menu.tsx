@@ -52,7 +52,7 @@ export const CopyAsMenu = (props: { expr: string; loaded: LoadedArch }) => {
       label: t("technical_list.xpath.copy_whole_view"),
       build: (position: Position) =>
         buildInheritedView({
-          inheritRef: props.loaded.view?.xml_id || null,
+          inheritRef: sidebar.xpath.inheritRefOfCurrent(),
           model: sidebar.xpath.current()?.model ?? "",
           viewType: sidebar.xpath.current()?.viewType ?? "",
           expr: props.expr,
@@ -114,7 +114,7 @@ export const CopyAsMenu = (props: { expr: string; loaded: LoadedArch }) => {
               )}
             </For>
           </ul>
-          <Show when={!props.loaded.view?.xml_id}>
+          <Show when={!sidebar.xpath.inheritRefOfCurrent()}>
             <p class="m-0 max-w-64 border-t border-solid border-line-soft px-2 py-1.5 text-ui text-ink-3">
               {t("technical_list.xpath.no_xml_id")}
             </p>

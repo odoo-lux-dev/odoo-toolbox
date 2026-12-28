@@ -1,4 +1,12 @@
-import { type Box, boxOf, clippingAncestors, inflate, intersect } from "./highlight-geometry";
+import {
+  type Box,
+  boxOf,
+  clippingAncestors,
+  frameOf,
+  inflate,
+  intersect,
+  outOfFrame,
+} from "./highlight-geometry";
 
 export const OVERLAY_ID = "x-odoo-technical-list-highlight-overlay";
 export const FRAME_ATTRIBUTE = "data-x-odoo-highlight";
@@ -7,6 +15,8 @@ const FRAME_MARGIN = 3;
 interface Frame {
   element: Element;
   clips: Element[];
+  iframe: Element | null;
+  iframeClips: Element[];
   margin: number;
   node: HTMLElement;
   drawn: string;
@@ -35,7 +45,9 @@ const isBehindDialog = (element: Element, box: Box) => {
 const measure = (frame: Frame, clipBox: (clip: Element) => Box, hasDialog: boolean) => {
   let box = boxOf(frame.element);
   for (const clip of frame.clips) box = box && intersect(box, clipBox(clip));
-  if (!box || (hasDialog && isBehindDialog(frame.element, box))) return null;
+  if (box && frame.iframe) box = outOfFrame(box, frame.iframe);
+  for (const clip of frame.iframeClips) box = box && intersect(box, clipBox(clip));
+  if (!box || (hasDialog && isBehindDialog(frame.iframe ?? frame.element, box))) return null;
   // Added after the clipping: a frame around an element as tall as its scroll container stays whole.
   return inflate(box, frame.margin);
 };
@@ -76,9 +88,12 @@ const createFrame = (element: Element, kind: string): Frame => {
   const node = document.createElement("div");
   node.setAttribute(FRAME_ATTRIBUTE, kind);
   node.hidden = true;
+  const iframe = frameOf(element);
   return {
     element,
     clips: clippingAncestors(element),
+    iframe,
+    iframeClips: iframe ? clippingAncestors(iframe) : [],
     // Cells touch each other: their frames must not overlap.
     margin: element.classList.contains("o_field_cell") ? 0 : FRAME_MARGIN,
     node,

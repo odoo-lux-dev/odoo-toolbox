@@ -36,17 +36,34 @@ services:
   odoo-18:
     <<: *odoo
     image: odoo:18.0
-    command: [--database=odoo18, --db-filter=^odoo18$, --init=sale_management]
+    command:
+      [
+        --database=odoo18,
+        --db-filter=^odoo18$,
+        "--init=sale_management${E2E_ODOO_WEBSITE:+,website}",
+      ]
     ports: ["127.0.0.1:8018:8069"]
 
   odoo-19:
     <<: *odoo
     image: odoo:19.0
-    command: [--database=odoo19, --db-filter=^odoo19$, --init=sale_management, --with-demo]
+    command:
+      [
+        --database=odoo19,
+        --db-filter=^odoo19$,
+        "--init=sale_management${E2E_ODOO_WEBSITE:+,website}",
+        --with-demo,
+      ]
     ports: ["127.0.0.1:8019:8069"]
 
   odoo-20:
     <<: *odoo
     image: odoo:20.0
-    command: [--database=odoo20, --db-filter=^odoo20$, --init=sale_management, --with-demo]
+    command:
+      [
+        --database=odoo20,
+        --db-filter=^odoo20$,
+        "--init=sale_management${E2E_ODOO_WEBSITE:+,website}",
+        --with-demo,
+      ]
     ports: ["127.0.0.1:8020:8069"]
